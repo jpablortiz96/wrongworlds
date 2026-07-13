@@ -1,6 +1,6 @@
 # Domain Model
 
-Status: **Milestone 2 implemented baseline**. Authority boundaries remain locked; transport and persistence remain future work.
+Status: **Milestone 3 implemented baseline**. Authority boundaries remain locked; transport and persistence remain future work.
 
 ## Bounded contexts and source locations
 
@@ -171,3 +171,13 @@ There is no REST route, MCP server, embed protocol, authentication, or durable r
 - Locale changes preserve domain state and logical clock.
 - Evidence facts cite recorded action/observation IDs; missing evidence is never guessed.
 - Simulation results are independent of UI, locale, prose, network, time, and random state.
+
+## Milestone 3 language and transfer companions
+
+`BeliefModel@1.0.0` is a validated interpretation of learner prose, not a truth record. It stores bounded claims, variables, reasoning-pattern labels, uncertainty language, and a concise mirror. The original initial/revised text remains separately owned by `LearningSession`. Each successful interpretation carries `belief-model.v1`, configured model/mode, latency, and SHA-256 input/output hashes.
+
+`ReasoningChangeMap@1.0.0` is produced by a pure reconciliation function. Initial and revised models propose the claims to compare; only recorded one-factor comparisons may place a claim in `claimsSupportedByEvidence`. Untested factors remain explicitly unsupported/unresolved. Both experience surfaces receive the same `BeliefConstellationModel`; switching surface is presentation state only.
+
+Bloom Station is the single transfer exhibit. Its validated manifest owns baseline `80`, irrigation `+12`, wet rainfall `+32`, and glasshouse zone `+18`. `BloomTransferSession` uses reproducible `bloom-step-N` actions and requires a committed hypothesis, an irrigation-controlled comparison, a meaningful conclusion, and transparent conceptual selections. Its success predicate is pure and never calls the language model.
+
+`Milestone3EvidenceCard@3.0.0` is a companion projection over the existing evidence contract. It distinguishes original prose from interpretation, records AI/fixture provenance, reasoning change, Bloom actions/result, limitations, and Signal/Bloom/scenario/engine/policy versions without mutating the base session.

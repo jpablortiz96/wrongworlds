@@ -2,7 +2,7 @@
 
 > Don’t tell learners why they’re wrong. Let them explore a world where their wrong answer is right.
 
-WrongWorlds is a gamified Data & AI Literacy platform for OpenAI Build Week 2026. **Milestone 2: Make Signal City Feel Alive** is executable: one bilingual journey with a dynamically loaded immersive diorama, equivalent accessible 2D view, manifest-driven simulation, action-based progression, and reproducible evidence projection.
+WrongWorlds is a gamified Data & AI Literacy platform for OpenAI Build Week 2026. **Milestone 3: Make the World Think Back** is executable: learner explanations become a bilingual Belief Constellation, deterministic evidence reshapes it, and Bloom Station tests transfer without giving AI authority over causal truth.
 
 ## Run locally
 
@@ -14,6 +14,13 @@ npm run dev
 ```
 
 Open `http://localhost:3000`.
+
+By default the app visibly uses deterministic fixture interpretation. To enable the server-only OpenAI Responses integration, set both variables before starting; the configured model is never silently replaced:
+
+```bash
+OPENAI_API_KEY=...
+OPENAI_MODEL=gpt-5.6
+```
 
 Quality commands:
 
@@ -28,24 +35,28 @@ npm run test:e2e
 npm run verify
 ```
 
-## Implemented through Milestone 2
+## Implemented through Milestone 3
 
 - Next.js App Router, React, strict TypeScript, CSS, and Zustand client orchestration.
 - `ScenarioManifest@1.0.0` with runtime validation.
 - Generic pure Simulation Engine independent of Signal City IDs and React.
 - Signal City v1.1 truth: campaign `+10`, festival `+40`, coastal district `+20`, compound observed change `+70`.
 - Deterministic comparisons, typed errors, canonical IDs, and eight-state invariant suite.
-- Golden-path state machine with immutable belief, logical action clock, fracture eligibility, structured reconstruction, and school transfer fixture.
+- Golden-path state machine with immutable belief, logical action clock, fracture eligibility, meaningful reconstruction, and a complete Bloom Station transfer investigation.
 - English/Spanish accessible 2D museum interface with keyboard operation, visible focus, semantic landmarks, textual world values, live status, responsive layout, and reduced motion.
 - React Three Fiber/Three.js isometric Signal City with campaign, festival, coast, commerce, Belief Core, Evidence Tray, and fracture/reconstruction treatments driven only by the shared read model.
 - Typed accessible/immersive parity adapters, visible view switch, dynamic loading, limited camera, demand rendering under reduced motion, and automatic WebGL fallback.
 - Deterministic Learning Evidence Card and `EvidenceManifest@1.0.0`; no numeric educational score.
+- Strict `BeliefModel@1.0.0` Structured Outputs through the server-only Responses API, Zod validation, bounded retry/timeout, hashes, and model/prompt provenance.
+- Explicit deterministic fixture mode, recoverable live-provider errors, and no silent model fallback or loss of deterministic work.
+- Shared DOM/SVG and 3D orbital Belief Constellation with deterministic `ReasoningChangeMap` reconciliation.
+- Bloom Station `ScenarioManifest@1.0.0`: growth `80→142`, with irrigation `+12`, rainfall `+32`, and glasshouse zone `+18`; transfer success is a pure action-based rubric.
 - Protocol-neutral Integration Layer contracts without public endpoints.
 - Vitest unit/invariant/boundary tests and Playwright E2E/axe checks.
 
 ## Intentionally not implemented
 
-OpenAI/GPT, Supabase, PWA, public REST, MCP, embed route, authentication, external analytics, generated assets, a second world, teacher dashboard, and scores. See [`SCOPE_LOCK.md`](SCOPE_LOCK.md) and [`LIMITATIONS.md`](LIMITATIONS.md).
+Supabase, PWA, public REST, MCP, embed route, authentication, external analytics, generated assets, arbitrary/additional worlds, teacher dashboard, and scores. See [`SCOPE_LOCK.md`](SCOPE_LOCK.md) and [`LIMITATIONS.md`](LIMITATIONS.md).
 
 ## Architecture
 
@@ -58,6 +69,8 @@ OpenAI/GPT, Supabase, PWA, public REST, MCP, embed route, authentication, extern
 7. `src/scenarios/signal-city/` — all scenario-specific values and fixtures.
 
 No causal arithmetic exists in React components or Zustand stores.
+
+The AI and transfer additions preserve that direction: `src/core/ai/` performs pure validation/reconciliation, `src/integrations/openai/` is the server-only provider boundary, and `src/scenarios/bloom-station/` plus `src/core/transfer/` own transfer truth and success rules.
 
 ## Documentation map
 
@@ -77,4 +90,4 @@ No causal arithmetic exists in React components or Zustand stores.
 
 ## Recommended next milestone — not started
 
-**Milestone 3: Accessibility and performance hardening.** Run manual screen-reader, zoom/reflow, forced-colors, physical mobile/touch, and representative GPU checks; establish measured canvas budgets and correct verified findings. Do not start AI, persistence, public integrations, or a second world as part of that hardening pass.
+**Milestone 4: Accessibility, privacy, and live-model evaluation hardening.** Run manual screen-reader/zoom/forced-colors/device checks, bilingual human review, prompt-injection and privacy review, and a labeled live GPT-5.6 evaluation set. Do not start persistence or broad platform features in that pass.

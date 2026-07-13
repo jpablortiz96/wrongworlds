@@ -161,6 +161,38 @@ function BeliefCore({ confidence }: { readonly confidence: Confidence }) {
   );
 }
 
+function BeliefOrbit({ readModel }: { readonly readModel: ExperienceReadModel }) {
+  if (!readModel.constellation) return null;
+  const positions = [
+    [-1.35, 2.75, 0.1], [-0.5, 3.45, 0.15], [0.55, 3.45, 0.15], [1.4, 2.75, 0.1], [0, 2.25, 0.15],
+  ] as const;
+  return <group>
+    {readModel.constellation.nodes.map((node, index) => {
+      const position = positions[index]!;
+      const evidence = node.status === "evidence";
+      const claimed = node.status === "claimed";
+      return <group key={node.id} position={position}>
+        <mesh>
+          <sphereGeometry args={[node.id === "sales" ? 0.22 : 0.14, 16, 16]} />
+          <meshStandardMaterial
+            color={evidence ? "#83edf2" : claimed ? "#bba8ff" : "#75838d"}
+            emissive={evidence ? "#36c9da" : claimed ? "#7157c8" : "#253845"}
+            emissiveIntensity={evidence ? 1.4 : 0.55}
+          />
+        </mesh>
+        {evidence && <mesh position={[0, 0.28, 0]}>
+          <octahedronGeometry args={[0.08]} />
+          <meshStandardMaterial color="#ffad8d" emissive="#ff725f" emissiveIntensity={1.2} />
+        </mesh>}
+      </group>;
+    })}
+    {[-1.35, -0.5, 0.55, 1.4].map((x) => <mesh key={x} position={[x / 2, 2.58 + Math.abs(x) * 0.1, 0.12]} rotation={[0, 0, x * -0.48]}>
+      <cylinderGeometry args={[0.012, 0.012, 1.25, 8]} />
+      <meshBasicMaterial color="#6b8094" transparent opacity={0.5} />
+    </mesh>)}
+  </group>;
+}
+
 function WorldResponse({
   observationId,
   reduceMotion,
@@ -270,6 +302,7 @@ function SignalCityWorld({ readModel, reduceMotion, confidence, fractureSequence
         <FestivalLayer active={festivalActive} />
         <Coast active={coastalActive} reduceMotion={reduceMotion} />
         {beliefConfidence && <BeliefCore confidence={beliefConfidence} />}
+        <BeliefOrbit readModel={readModel} />
       </WorldResponse>
       <FractureField
         visible={readModel.phase === "fracture"}

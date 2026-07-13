@@ -1,5 +1,5 @@
 import type { ScenarioComparison, ScenarioManifest } from "../simulation/types";
-import type { TransferEvidenceChoice } from "../../scenarios/signal-city/transfer-fixture";
+import type { TransferEvidenceChoice } from "../../scenarios/bloom-station/transfer-fixture";
 
 export type Locale = "en" | "es";
 export type Confidence = "low" | "medium" | "high";

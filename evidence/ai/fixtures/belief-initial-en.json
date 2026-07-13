@@ -1,0 +1,13 @@
+{
+  "input": { "text": "The campaign probably caused sales to rise after launch.", "locale": "en", "stage": "initial" },
+  "output": {
+    "schemaVersion": "1.0.0", "language": "en",
+    "primaryClaim": "The campaign probably caused sales to rise after launch.",
+    "claimedCause": "campaign", "claimedEffect": "sales", "causalStrength": "probable",
+    "mentionedVariables": ["campaign", "sales", "time"],
+    "omittedRelevantVariables": ["festival", "district"],
+    "reasoningPatterns": ["before_after_causation", "single_cause_assumption"],
+    "uncertaintyLanguage": ["probably"],
+    "conciseMirror": "Your initial explanation presents the campaign as the probable cause of the sales increase."
+  }
+}

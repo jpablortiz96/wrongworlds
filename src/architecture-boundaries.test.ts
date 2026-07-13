@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const projectRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
-const forbiddenPackages = ["openai", "@supabase", "@modelcontextprotocol"];
+const forbiddenPackages = ["@supabase", "@modelcontextprotocol"];
 
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory).flatMap((entry) => {
@@ -17,7 +17,7 @@ function sourceFiles(directory: string): string[] {
   });
 }
 
-describe("Milestone 2 architecture boundary", () => {
+describe("Milestone 3 architecture boundary", () => {
   it("does not declare or import forbidden future-scope packages", () => {
     const packageJson = readFileSync(join(projectRoot, "package.json"), "utf8");
     const sources = sourceFiles(join(projectRoot, "src"))
@@ -28,6 +28,23 @@ describe("Milestone 2 architecture boundary", () => {
       expect(packageJson.toLowerCase()).not.toContain(`"${forbidden}`);
       expect(sources.toLowerCase()).not.toContain(`from "${forbidden}`);
       expect(sources.toLowerCase()).not.toContain(`from '${forbidden}`);
+    }
+  });
+
+  it("keeps the OpenAI SDK inside the server-only integration boundary", () => {
+    const sourceEntries = sourceFiles(join(projectRoot, "src"))
+      .filter((file) => !file.endsWith(".test.ts"))
+      .map((file) => ({
+        file,
+        source: readFileSync(file, "utf8").toLowerCase(),
+      }));
+    const imports = sourceEntries.filter(({ source }) =>
+      source.includes('from "openai') || source.includes("from 'openai"),
+    );
+
+    expect(imports.length).toBeGreaterThan(0);
+    for (const entry of imports) {
+      expect(entry.file.replaceAll("\\", "/")).toContain("/src/integrations/openai/");
     }
   });
 

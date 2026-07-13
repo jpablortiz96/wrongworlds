@@ -5,7 +5,7 @@ import { canonicalJson } from "../simulation/canonical";
 import { LearningError } from "./errors";
 import { createLearningSession, transitionLearningSession } from "./state-machine";
 import { createCompletedTestSession } from "./test-fixtures";
-import type { LearningSession } from "./types";
+import { requiredReconstructionConcepts, type LearningSession } from "./types";
 
 function startLab(): LearningSession {
   let session = createLearningSession({
@@ -22,6 +22,18 @@ function startLab(): LearningSession {
 }
 
 describe("learning state machine", () => {
+  it("rejects a trivial revised explanation", () => {
+    let session = createLearningSession({ sessionId: "trivial", locale: "en", manifest: signalCityManifest });
+    session = transitionLearningSession(session, { type: "BEGIN_INVESTIGATION" });
+    session = transitionLearningSession(session, { type: "COMMIT_BELIEF", belief: "The campaign caused it.", confidence: "high" });
+    session = transitionLearningSession(session, { type: "RECORD_EXPERIMENT", comparison: runSignalCityExperiment("isolate-campaign") });
+    session = transitionLearningSession(session, { type: "RECORD_EXPERIMENT", comparison: runSignalCityExperiment("isolate-festival") });
+    session = transitionLearningSession(session, { type: "OPEN_FRACTURE" });
+    session = transitionLearningSession(session, { type: "ACKNOWLEDGE_FRACTURE" });
+    expect(() => transitionLearningSession(session, {
+      type: "SUBMIT_REBUILD", reflection: "ok", concepts: requiredReconstructionConcepts,
+    })).toThrowError(LearningError);
+  });
   it("does not unlock fracture from a temporal comparison alone", () => {
     const session = transitionLearningSession(startLab(), {
       type: "RECORD_EXPERIMENT",

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { canonicalJson } from "../../core/simulation/canonical";
+import { createBeliefConstellation } from "../../core/ai/constellation";
+import { createFixtureBeliefModel } from "../../core/ai/fixture-interpreter";
 import { createLearningSession } from "../../core/learning/state-machine";
 import { requiredReconstructionConcepts } from "../../core/learning/types";
 import { signalCityManifest } from "../../scenarios/signal-city/manifest";
@@ -36,8 +38,8 @@ const sequence: readonly ExperienceIntent[] = [
     type: "LEARNING_COMMAND",
     command: {
       type: "SUBMIT_TRANSFER",
-      evidenceChoice: "controlled_tutor_access",
-      explanation: "Compare tutoring access while holding other changes comparable.",
+      evidenceChoice: "isolate-irrigation",
+      explanation: "Compare irrigation while holding rainfall and zone constant.",
     },
   },
 ];
@@ -88,5 +90,22 @@ describe("immersive parity adapter", () => {
     );
     expect(immersive.fractureUnlocked).toBe(true);
     expect(immersive.phase).toBe("evidence_card");
+  });
+
+  it("projects the same constellation without mutating session state", () => {
+    const session = replay(accessibleExperienceAdapter);
+    const before = canonicalJson(session);
+    const interpretation = {
+      beliefModel: createFixtureBeliefModel(session.initialBelief!.text, "en", "initial"),
+      provenance: {
+        promptVersion: "belief-model.v1", model: "fixture-belief-v1", mode: "fixture",
+        latencyMs: 0, inputHash: "a".repeat(64), outputHash: "b".repeat(64),
+      },
+    } as const;
+    const constellation = createBeliefConstellation(interpretation, undefined, session.experiments);
+    const accessibleRead = accessibleExperienceAdapter.read(session, { constellation });
+    const immersiveRead = immersiveExperienceAdapter.read(session, { constellation });
+    expect(canonicalJson(accessibleRead.constellation)).toBe(canonicalJson(immersiveRead.constellation));
+    expect(canonicalJson(session)).toBe(before);
   });
 });

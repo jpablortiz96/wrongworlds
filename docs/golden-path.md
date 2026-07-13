@@ -1,6 +1,6 @@
 # Golden Path
 
-Status: **Milestone 2 implemented acceptance path**. The immersive experience is primary when WebGL is available; accessible 2D remains a complete equivalent path.
+Status: **Milestone 3 implemented acceptance path**. The immersive experience is primary when WebGL is available; accessible 2D remains a complete equivalent path.
 
 ## 1. Intro
 
@@ -12,7 +12,7 @@ Acceptance: semantic landmarks and one page `h1`; keyboard-operable language/mot
 
 The case shows sales moving from 100 before to 170 after. Before seeing factor controls, the learner writes an explanation and selects low, medium, or high confidence.
 
-Acceptance: free text and confidence are required; errors preserve input; commitment is immutable; no AI interprets or grades the prose.
+Acceptance: free text and confidence are required; errors preserve input; commitment is immutable. The server-only interpreter produces a validated BeliefModel or a visible recoverable error; it never grades or changes progression.
 
 In immersive mode, confidence changes the appearance of a glass Belief Core only. This visual response does not alter commitment validation or evidence.
 
@@ -46,17 +46,15 @@ The immutable initial belief remains visible. The learner writes a new explanati
 - Before/after does not establish the primary cause.
 - Campaign may contribute without explaining the whole increase.
 
-Free text is stored but not keyword-scored. The structured concepts are deterministically recorded; selecting all four marks this reconstruction as supported without producing a global score.
+Free text is stored and parsed after a meaningful minimum check, but not keyword-scored. The structured concepts are deterministically recorded; selecting all four marks this reconstruction as supported without producing a global score. Initial and revised layers remain visible in the Belief Constellation and deterministic Reasoning Change Map.
 
 ## 6. Transfer
 
-The fixture changes domains: an AI tutoring tool, reduced class sizes, and increased exam preparation coincide with improved results. The learner chooses needed evidence and explains why. The supported selection compares similar students who differ in tutor access while class size/preparation remain comparable.
-
-The fixture is static, versioned, and evaluated without AI.
+Bloom Station changes domains and silhouette: growth rises from 80 to 142 while irrigation, rainfall, and greenhouse zone change. The learner commits a hypothesis, chooses comparisons, inspects changed/held variables, and submits a structured conclusion. Before/after alone remains insufficient; irrigation isolation plus recognition of alternatives/uncertainty satisfies the deterministic rubric.
 
 ## 7. Evidence Card
 
-The card reports initial hypothesis/confidence, executed experiments, controlled comparisons, identified confounders, final reflection, transfer result, demonstrated facts/behaviors, unresolved behaviors, limitations, and scenario provenance.
+The card reports initial/revised belief and model provenance, constellation/reasoning change, executed Signal City experiments/facts, Bloom actions/result, demonstrated and unresolved behaviors, limitations, and scenario/engine/policy versions.
 
 Facts cite deterministic action and observation IDs. The card explicitly says it is not a grade, mastery score, or proof of lasting learning.
 
@@ -81,4 +79,4 @@ Facts cite deterministic action and observation IDs. The card explicitly says it
 
 ## Demo stopping rule
 
-Do not add 3D, AI, persistence, public integrations, PWA, authentication, or a second world to this milestone. Correctness, bilingual parity, keyboard access, evidence traceability, and deterministic replay take precedence.
+Do not add persistence, public integrations, PWA, authentication, teacher tooling, or additional worlds to this milestone. Correctness, bilingual parity, keyboard access, evidence traceability, and deterministic replay take precedence.

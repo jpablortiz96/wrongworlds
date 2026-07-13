@@ -1,6 +1,6 @@
 # Limitations and Non-Claims
 
-Status: Milestone 2 build limitations. These are not release claims for the full MVP.
+Status: Milestone 3 build limitations. These are not release claims for the full MVP.
 
 ## What the product does not claim
 
@@ -27,8 +27,8 @@ WrongWorlds does **not** claim that:
 - Immersive and accessible views share tested commands and state, but the diorama has been automated only with Playwright Chromium/SwiftShader on one Windows environment. No representative low-end GPU, Safari/WebKit, Firefox, battery, thermal, or memory profile has been measured.
 - WebGL absence falls back automatically to 2D. Context loss after successful startup and dynamic-chunk failure do not yet have dedicated recovery UI beyond browser/runtime failure behavior.
 - There is no PWA installation/offline behavior, embed route, REST API, or MCP server.
-- There is no OpenAI/model call. Free text is stored but not interpreted or graded; reconstruction and transfer use explicit structured selections.
-- Signal City values, narrative, bilingual copy, and the school transfer fixture still require human subject-matter and fluent-language review.
+- OpenAI interpretation runs only when both environment variables are configured. The verified default path uses a visibly labeled deterministic fixture; the current test suite does not establish live GPT-5.6 quality, availability, fairness, or bilingual equivalence.
+- Signal City values, Bloom Station values, narrative, bilingual copy, fixture heuristics, and prompt behavior still require human subject-matter and fluent-language review.
 - Automated Playwright/axe checks ran in Chromium only. No manual NVDA, VoiceOver, forced-colors, 400% zoom, touch-device, or full WCAG 2.2 AA conformance audit has been completed.
 - Responsive CSS exists, but the mobile layout has not received a documented physical-device review.
 - The limited orbit camera is optional and progression uses DOM controls; pointer/touch camera ergonomics and canvas contrast still require manual review. Screenshot baselines are platform-specific (`chromium-win32`).
@@ -39,7 +39,9 @@ WrongWorlds does **not** claim that:
 
 ## Model-related limitations
 
-No model is used through Milestone 2. A later natural-language interpreter may fail on ambiguity, code-switching, spelling, dialect, indirect reasoning, prompt injection, or model drift. Structured Outputs constrain shape, not truth. The current editable structured selections must remain the deterministic completion path.
+The language interpreter may fail on ambiguity, code-switching, spelling, dialect, indirect reasoning, prompt injection, or model drift. Structured Outputs constrain shape, not truth. Fixture mode is intentionally simple keyword/phrase matching and is not a proxy evaluation of GPT-5.6. Provider retry is bounded, but there is no circuit breaker, quota UI, moderation workflow, consent flow, retention policy, or production telemetry. The current structured selections and recorded comparisons remain the deterministic completion path.
+
+Input/output hashes prove only that the local code hashed particular serialized values; they are not signatures or provider attestations. Live calls request `store: false`, but a production privacy/legal review is still required before sending learner text externally.
 
 ## Data and evidence limitations
 

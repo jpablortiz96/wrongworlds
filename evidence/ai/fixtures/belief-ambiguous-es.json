@@ -1,0 +1,13 @@
+{
+  "input": { "text": "No s\u00e9 todav\u00eda; no hay suficiente informaci\u00f3n para identificar una causa.", "locale": "es", "stage": "revised" },
+  "output": {
+    "schemaVersion": "1.0.0", "language": "es",
+    "primaryClaim": "No s\u00e9 todav\u00eda; no hay suficiente informaci\u00f3n para identificar una causa.",
+    "claimedCause": "unclear", "claimedEffect": "sales", "causalStrength": "unclear",
+    "mentionedVariables": [],
+    "omittedRelevantVariables": ["campaign", "festival", "district", "time"],
+    "reasoningPatterns": ["insufficient_information"],
+    "uncertaintyLanguage": ["no hay suficiente"],
+    "conciseMirror": "Tu explicaci\u00f3n revisada conserva incertidumbre porque la evidencia disponible no identifica una causa."
+  }
+}

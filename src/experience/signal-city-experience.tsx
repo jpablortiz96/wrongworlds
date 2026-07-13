@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { interpretBeliefAction } from "../app/actions/interpret-belief";
+import { createBeliefConstellation } from "../core/ai/constellation";
+import { createMilestone3EvidenceCard } from "../core/evidence/milestone3-projector";
+import type { BloomConclusionConcept } from "../core/transfer/bloom-transfer";
 import type {
   Confidence,
   ReconstructionConcept,
@@ -13,16 +17,14 @@ import {
   type SignalCityExperimentId,
 } from "../scenarios/signal-city/experiments";
 import {
-  signalCityTransferFixture,
-  type TransferEvidenceChoice,
-} from "../scenarios/signal-city/transfer-fixture";
-import {
   translate,
   translateDynamic,
   type Locale,
   type TranslationKey,
 } from "../i18n/translations";
 import { CityScene } from "./components/city-scene";
+import { BeliefConstellation } from "./components/belief-constellation";
+import { BloomStationTransfer } from "./components/bloom-station-transfer";
 import { ProgressRail } from "./components/progress-rail";
 import {
   accessibleExperienceAdapter,
@@ -66,6 +68,15 @@ export function SignalCityExperience() {
   const webglStatus = useLearningStore((state) => state.webglStatus);
   const setViewMode = useLearningStore((state) => state.setViewMode);
   const setWebGLStatus = useLearningStore((state) => state.setWebGLStatus);
+  const initialInterpretation = useLearningStore((state) => state.initialInterpretation);
+  const revisedInterpretation = useLearningStore((state) => state.revisedInterpretation);
+  const interpretationStatus = useLearningStore((state) => state.interpretationStatus);
+  const interpretationError = useLearningStore((state) => state.interpretationError);
+  const reasoningChangeMap = useLearningStore((state) => state.reasoningChangeMap);
+  const beginInterpretation = useLearningStore((state) => state.beginInterpretation);
+  const receiveInterpretation = useLearningStore((state) => state.receiveInterpretation);
+  const bloom = useLearningStore((state) => state.bloom);
+  const dispatchBloom = useLearningStore((state) => state.dispatchBloom);
   const locale = session.locale as Locale;
   const phaseHeadingRef = useRef<HTMLHeadingElement>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -75,15 +86,27 @@ export function SignalCityExperience() {
     useState<SignalCityExperimentId>("before-after");
   const [reflection, setReflection] = useState("");
   const [concepts, setConcepts] = useState<ReconstructionConcept[]>([]);
-  const [transferChoice, setTransferChoice] =
-    useState<TransferEvidenceChoice>("compare_previous_year");
-  const [transferExplanation, setTransferExplanation] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
   const [fractureSequence, setFractureSequence] = useState(true);
+  const constellation = createBeliefConstellation(
+    initialInterpretation, revisedInterpretation, session.experiments, reasoningChangeMap,
+  );
+  const milestone3Evidence = createMilestone3EvidenceCard({
+    session,
+    ...(initialInterpretation ? { initial: initialInterpretation } : {}),
+    ...(revisedInterpretation ? { revised: revisedInterpretation } : {}),
+    ...(reasoningChangeMap ? { changeMap: reasoningChangeMap } : {}),
+    bloom,
+    aiError: interpretationStatus === "error",
+  });
   const readModel = (viewMode === "immersive"
     ? immersiveExperienceAdapter
     : accessibleExperienceAdapter
-  ).read(session);
+  ).read(session, {
+    constellation,
+    bloom,
+    ...(milestone3Evidence ? { milestone3Evidence } : {}),
+  });
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -91,7 +114,7 @@ export function SignalCityExperience() {
   }, [locale]);
 
   useEffect(() => {
-    phaseHeadingRef.current?.focus();
+    phaseHeadingRef.current?.focus({ preventScroll: true });
   }, [session.phase]);
 
   useEffect(() => {
@@ -130,9 +153,35 @@ export function SignalCityExperience() {
     );
   };
 
+  const requestInterpretation = async (stage: "initial" | "revised", text: string) => {
+    beginInterpretation();
+    try {
+      const result = await interpretBeliefAction({ text, locale, stage });
+      receiveInterpretation(stage, result);
+      setStatusMessage(result.status === "success"
+        ? (result.interpretation.provenance.mode === "fixture"
+          ? (locale === "es" ? "Interpretaci\u00f3n fixture determinista activa." : "Deterministic fixture interpretation is active.")
+          : (locale === "es" ? "Interpretaci\u00f3n estructurada recibida." : "Structured interpretation received."))
+        : (locale === "es" ? "La interpretaci\u00f3n fall\u00f3; tu trabajo determinista se conserv\u00f3." : "Interpretation failed; your deterministic work was preserved."));
+    } catch {
+      receiveInterpretation(stage, {
+        status: "error", code: "PROVIDER_UNAVAILABLE", recoverable: true,
+        mode: "openai", messageKey: "ai.error.provider",
+      });
+      setStatusMessage(locale === "es" ? "La interpretaci\u00f3n fall\u00f3; tu trabajo se conserv\u00f3." : "Interpretation failed; your work was preserved.");
+    }
+  };
+
   const submitBelief = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    dispatch({ type: "COMMIT_BELIEF", belief, confidence });
+    if (dispatch({ type: "COMMIT_BELIEF", belief, confidence })) void requestInterpretation("initial", belief);
+  };
+
+  const submitRebuild = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (dispatch({ type: "SUBMIT_REBUILD", reflection, concepts })) {
+      void requestInterpretation("revised", reflection);
+    }
   };
 
   const submitExperiment = (event: FormEvent<HTMLFormElement>) => {
@@ -320,6 +369,24 @@ export function SignalCityExperience() {
               </h2>
               <p>{translate(locale, "lab.body")}</p>
             </div>
+
+            <aside className={`aiStatus ${interpretationStatus}`} aria-live="polite">
+              <strong>{locale === "es" ? "Espejo de creencia" : "Belief mirror"}</strong>
+              {interpretationStatus === "loading" && <p>{locale === "es" ? "Interpretando la estructura de tu explicaci\u00f3n…" : "Interpreting the structure of your explanation…"}</p>}
+              {initialInterpretation && <>
+                <p>{initialInterpretation.beliefModel.conciseMirror}</p>
+                <span className="modeBadge">{initialInterpretation.provenance.mode === "fixture" ? "DETERMINISTIC FIXTURE" : initialInterpretation.provenance.model}</span>
+              </>}
+              {interpretationStatus === "error" && <>
+                <p>{locale === "es" ? "El servicio no respondi\u00f3. Ninguna acci\u00f3n ni evidencia se perdi\u00f3." : "The service did not respond. No action or evidence was lost."}</p>
+                <button type="button" className="secondaryButton" onClick={() => session.initialBelief && void requestInterpretation("initial", session.initialBelief.text)}>
+                  {locale === "es" ? "Reintentar interpretaci\u00f3n" : "Retry interpretation"}
+                </button>
+                <small>{interpretationError?.status === "error" ? interpretationError.code : ""}</small>
+              </>}
+            </aside>
+
+            <BeliefConstellation model={constellation} locale={locale} />
 
             {viewMode === "immersive" && webglStatus === "supported" ? (
               <>
@@ -528,11 +595,9 @@ export function SignalCityExperience() {
               <span>{translate(locale, "rebuild.original")}</span>
               <p>{session.initialBelief.text}</p>
             </blockquote>
+            <BeliefConstellation model={constellation} locale={locale} />
             <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                dispatch({ type: "SUBMIT_REBUILD", reflection, concepts });
-              }}
+              onSubmit={submitRebuild}
             >
               <label htmlFor="reflection">{translate(locale, "rebuild.reflection.label")}</label>
               <p id="reflection-hint" className="fieldHint">{translate(locale, "rebuild.reflection.hint")}</p>
@@ -563,48 +628,22 @@ export function SignalCityExperience() {
         )}
 
         {session.phase === "transfer" && (
-          <section className="phasePanel formPanel transferPanel" aria-labelledby="phase-heading">
-            <p className="kicker">{translate(locale, "transfer.kicker")}</p>
-            <h2 id="phase-heading" ref={phaseHeadingRef} tabIndex={-1}>
-              {translate(locale, "transfer.heading")}
-            </h2>
-            <p className="transferCase">{translate(locale, "transfer.prompt")}</p>
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                dispatch({
-                  type: "SUBMIT_TRANSFER",
-                  evidenceChoice: transferChoice,
-                  explanation: transferExplanation,
-                });
-              }}
-            >
-              <fieldset className="transferChoices">
-                <legend>{translate(locale, "transfer.question")}</legend>
-                {signalCityTransferFixture.evidenceChoices.map((choice) => (
-                  <label key={choice}>
-                    <input
-                      type="radio"
-                      name="transfer-choice"
-                      value={choice}
-                      checked={transferChoice === choice}
-                      onChange={() => setTransferChoice(choice)}
-                    />
-                    <span>{translate(locale, `transfer.choice.${choice}`)}</span>
-                  </label>
-                ))}
-              </fieldset>
-              <label htmlFor="transfer-explanation">{translate(locale, "transfer.explanation.label")}</label>
-              <textarea
-                id="transfer-explanation"
-                value={transferExplanation}
-                onChange={(event) => setTransferExplanation(event.target.value)}
-                required
-                rows={4}
-              />
-              <button className="primaryButton" type="submit">{translate(locale, "transfer.submit")}</button>
-            </form>
-          </section>
+          <BloomStationTransfer
+            locale={locale}
+            session={bloom}
+            commitHypothesis={(text) => dispatchBloom({ type: "COMMIT_HYPOTHESIS", hypothesis: text })}
+            runComparison={(experimentId) => dispatchBloom({ type: "RUN_COMPARISON", experimentId })}
+            beginConclusion={() => dispatchBloom({ type: "BEGIN_CONCLUSION" })}
+            complete={(text, selectedConcepts: readonly BloomConclusionConcept[]) => {
+              if (!dispatchBloom({ type: "SUBMIT_CONCLUSION", conclusion: text, concepts: selectedConcepts })) return false;
+              const completedBloom = useLearningStore.getState().bloom;
+              return dispatch({
+                type: "SUBMIT_TRANSFER",
+                evidenceChoice: completedBloom.successful ? "isolate-irrigation" : "before-after",
+                explanation: text,
+              });
+            }}
+          />
         )}
 
         {session.phase === "evidence_card" && evidence && (
@@ -614,6 +653,28 @@ export function SignalCityExperience() {
               {translate(locale, "evidence.heading")}
             </h2>
             <p className="evidenceDisclaimer">{translate(locale, "evidence.disclaimer")}</p>
+            <BeliefConstellation model={constellation} locale={locale} />
+            {revisedInterpretation && <article className="aiEvidenceBlock">
+              <span>{locale === "es" ? "Interpretaci\u00f3n revisada" : "Revised interpretation"}</span>
+              <p>{revisedInterpretation.beliefModel.conciseMirror}</p>
+              <small>{revisedInterpretation.provenance.mode} · {revisedInterpretation.provenance.model} · prompt {revisedInterpretation.provenance.promptVersion}</small>
+            </article>}
+            {initialInterpretation && <article className="aiEvidenceBlock">
+              <span>{locale === "es" ? "Procedencia del modelo inicial" : "Initial model provenance"}</span>
+              <p>{initialInterpretation.provenance.mode} · {initialInterpretation.provenance.model} · prompt {initialInterpretation.provenance.promptVersion}</p>
+              <small>input {initialInterpretation.provenance.inputHash.slice(0, 12)}… · output {initialInterpretation.provenance.outputHash.slice(0, 12)}… · {initialInterpretation.provenance.latencyMs} ms</small>
+            </article>}
+            {reasoningChangeMap && <article className="aiEvidenceBlock">
+              <span>{locale === "es" ? "Mapa de cambio de razonamiento" : "Reasoning Change Map"}</span>
+              <p>{reasoningChangeMap.humanReadableSummary}</p>
+              <small>{locale === "es" ? "Afirmaciones a\u00fan no respaldadas" : "Claims not yet supported"}: {reasoningChangeMap.claimsNotYetSupported.join(", ") || "—"}</small>
+            </article>}
+            {readModel.milestone3Evidence && <section className="claimStateLedger">
+              <h3>{locale === "es" ? "Estados expl\u00edcitos de afirmaciones" : "Explicit claim states"}</h3>
+              <ul>{readModel.milestone3Evidence.claimStates.map((entry, index) => <li key={`${entry.claim}-${index}`}>
+                <strong>{entry.state.replaceAll("_", " ")}</strong>: {entry.claim}
+              </li>)}</ul>
+            </section>}
             <div className="evidenceSummary">
               <article>
                 <span>{translate(locale, "evidence.initial")}</span>
@@ -660,6 +721,15 @@ export function SignalCityExperience() {
               <h3>{translate(locale, "evidence.limitations")}</h3>
               <ul>{evidence.card.limitations.map((limitation) => <li key={limitation}>{translateDynamic(locale, limitation)}</li>)}</ul>
             </aside>
+            <section className="bloomEvidence" aria-labelledby="bloom-evidence-heading">
+              <h3 id="bloom-evidence-heading">Bloom Station · {locale === "es" ? "rastro de transferencia" : "transfer trace"}</h3>
+              <p>{locale === "es" ? "Estado" : "State"}: <strong>{readModel.milestone3Evidence?.bloomTransfer.state ?? "not_started"}</strong></p>
+              <p>{locale === "es" ? "Hip\u00f3tesis" : "Hypothesis"}: {bloom.hypothesis}</p>
+              <p>{locale === "es" ? "Comparaciones" : "Comparisons"}: {bloom.comparisons.map((item) => `${item.sourceId} (${formatSigned(item.outcomeDelta)})`).join(", ")}</p>
+              <p>{locale === "es" ? "Conclusi\u00f3n" : "Conclusion"}: {bloom.conclusion}</p>
+              <small>Bloom Station {bloom.scenarioVersion} · {bloom.seed} · {bloom.actions.map((action) => action.logicalTimestamp).join(", ")}</small>
+              <p><small>Simulation engine {readModel.milestone3Evidence?.versions.simulationEngine} · learning policy {readModel.milestone3Evidence?.versions.learningPolicy}</small></p>
+            </section>
             <p className="provenance">
               {translate(locale, "provenance.label")}: {evidence.manifest.scenarioId}@{evidence.manifest.scenarioVersion} · {evidence.manifest.seed} · step {evidence.manifest.logicalClock}
             </p>
@@ -671,7 +741,11 @@ export function SignalCityExperience() {
         </div>
         {errorCode && (
           <p className="errorMessage" role="alert">
-            {translate(locale, errorCode === "INVALID_INPUT" ? "error.required" : "error.generic")}
+            {errorCode === "INVALID_INPUT" && session.phase === "rebuild"
+              ? (locale === "es"
+                ? "Desarrolla tu explicaci\u00f3n con una afirmaci\u00f3n significativa y al menos una idea estructurada; no necesitas usar palabras exactas."
+                : "Elaborate with a meaningful claim and at least one structured idea; no exact wording is required.")
+              : translate(locale, errorCode === "INVALID_INPUT" ? "error.required" : "error.generic")}
           </p>
         )}
       </main>

@@ -30,7 +30,7 @@ export function createCompletedTestSession(): LearningSession {
   });
   return transitionLearningSession(session, {
     type: "SUBMIT_TRANSFER",
-    evidenceChoice: "controlled_tutor_access",
-    explanation: "Compare similar students while changing only tutoring access.",
+    evidenceChoice: "isolate-irrigation",
+    explanation: "Compare similar plots while changing only irrigation access.",
   });
 }

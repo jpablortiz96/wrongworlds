@@ -4,7 +4,7 @@ WrongWorlds turns a misconception into an explorable world. Instead of telling a
 
 ## Current repository state
 
-**Milestone 1 is an executable deterministic vertical slice.** It includes a Next.js application, runtime-validated scenario manifest, generic pure simulation, action-driven learning state machine, bilingual accessible 2D experience, deterministic Evidence Card/manifest, and automated unit/E2E/accessibility checks. It intentionally excludes AI, persistence, 3D, PWA, REST, MCP, authentication, and external analytics.
+**Milestone 3 is an executable AI-assisted, deterministic learning slice.** Signal City now includes immersive and accessible views of a shared Belief Constellation, schema-bound bilingual interpretation, deterministic evidence reconciliation, and a genuine Bloom Station transfer investigation. AI mirrors language; local engines still own every value, unlock, evidence label, and success decision. Fixture mode makes the complete judging path reproducible without credentials.
 
 ## Five-minute review path
 
@@ -28,12 +28,16 @@ WrongWorlds turns a misconception into an explorable world. Instead of telling a
 
 The opening observation moves from inland/no campaign/no festival at 100 sales units to coastal/campaign/festival at 170. The `+70` change combines campaign `+10`, festival `+40`, and coastal district `+20`. A controlled comparison shows the campaign contributed, but the temporal difference alone cannot estimate that contribution or establish it as the primary cause. The complete manifest and test oracles live in `docs/signal-city-spec.md`.
 
-## How to evaluate Milestone 1
+## How to evaluate Milestone 3
 
 - Run `npm install`, `npm run dev`, and open `http://localhost:3000`.
-- Complete the accessible 2D golden path using only the keyboard; switch language mid-run and confirm state is preserved.
+- Complete the golden path using only the keyboard; confirm the fixture indicator, watch the constellation respond to recorded comparisons, revise meaningfully, and complete Bloom Station.
+- Switch between Immersive and Accessible 2D after parsing a belief; the session, constellation, AI provenance, actions, and logical clock must remain unchanged.
+- In Bloom Station, first run before/after only: conclusion remains locked. Isolate irrigation, then submit a conclusion acknowledging the insufficiency of temporal evidence and an alternative contributor or uncertainty.
 - Repeat identical interventions and verify identical results.
 - Inspect the Evidence Card: every statement should cite an action/fact, and no mastery score should appear.
 - Run `npm run verify` to execute lint, typecheck, unit tests, production build, Playwright keyboard tests, reduced-motion verification, and axe scans.
+
+For a live provider demonstration set `OPENAI_API_KEY` and `OPENAI_MODEL`. A provider failure is visible and retryable; it never silently changes to fixture mode. See `docs/AI_ROLE.md` and `docs/PROMPT_CONTRACTS.md`.
 
 Automated accessibility checks do not establish WCAG conformance; manual assistive-technology review remains required.

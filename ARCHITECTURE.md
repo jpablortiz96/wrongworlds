@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **MVP architecture baseline with Milestone 2 immersive parity implemented**. Locked boundaries are identified below; internal module layout remains reversible.
+Status: **MVP architecture baseline with Milestone 3 language interpretation and deterministic transfer implemented**. Locked boundaries are identified below; internal module layout remains reversible.
 
 ## Architectural goals
 
@@ -100,7 +100,7 @@ Owns:
 - Transfer Challenge definition/evaluation.
 - Learning Evidence Card projection.
 
-Milestone 1 uses no AI: free text is stored without interpretation and transparent structured choices complete reconstruction/transfer. A later AI adapter may assist only within the locked validation boundary; the deterministic path must remain completable.
+Milestone 3 parses initial and revised text into `BeliefModel@1.0.0`, then deterministically reconciles those interpretations with recorded comparisons. Structured selections and action rules still determine reconstruction and transfer; model output cannot unlock or grade.
 
 ### 3. Experience UI — locked boundary
 
@@ -142,12 +142,12 @@ It translates protocols to application commands/queries. Milestone 1 implements 
 - Optimistic concurrency uses a monotonically increasing `stateRevision`.
 - Commands are idempotent by `(runId, clientEventId)`.
 - Records that depend on content or logic include `worldVersion`, `engineVersion`, `learningPolicyVersion`, and `schemaVersion`.
-- AI records include provider, requested model/deployment identifier, response ID when available, prompt-template version, schema version, latency, outcome, and validation status. Raw prompts/responses must follow the later-approved privacy policy.
+- AI records include configured model, prompt-template version, schema version, latency, mode, and input/output hashes. Raw text remains only in the existing local session; keys and full provider payloads are not stored in evidence.
 - Timestamps support ordering and operations; they never affect simulation results.
 
 ## AI failure and safety behavior
 
-- Timeout, unavailable model, invalid JSON, unknown reveal ID, stale state, or failed validation invokes a deterministic fallback.
+- Missing `OPENAI_API_KEY` or `OPENAI_MODEL` selects visibly labeled deterministic fixture mode before a call. Once enabled, timeout, unavailable model, invalid output, or failed validation becomes a recoverable error; it never silently changes model or mode.
 - Free-form model text is not executable and cannot become database queries, simulation inputs, or HTML.
 - Reveal selection is an intersection: `model suggestion ∩ deterministically eligible reveal IDs`.
 - Correctness is computed by a rubric over structured claims, actions, and simulation facts. AI feedback cannot change the result.

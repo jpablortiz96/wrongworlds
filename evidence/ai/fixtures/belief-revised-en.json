@@ -1,0 +1,13 @@
+{
+  "input": { "text": "The campaign may have contributed, while festival and district changes require controlled comparisons.", "locale": "en", "stage": "revised" },
+  "output": {
+    "schemaVersion": "1.0.0", "language": "en",
+    "primaryClaim": "The campaign may have contributed, while festival and district changes require controlled comparisons.",
+    "claimedCause": "multiple", "claimedEffect": "sales", "causalStrength": "possible",
+    "mentionedVariables": ["campaign", "festival", "district", "sales"],
+    "omittedRelevantVariables": ["time"],
+    "reasoningPatterns": ["confounder_awareness", "controlled_comparison_awareness"],
+    "uncertaintyLanguage": ["may"],
+    "conciseMirror": "Your revised explanation considers multiple contributors and the need for controlled evidence."
+  }
+}

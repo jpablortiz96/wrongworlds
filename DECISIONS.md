@@ -102,6 +102,16 @@ Short ADRs record consequential decisions. Status values are `Accepted (locked)`
 - Layout note: the small procedural diorama remains in one scene module plus a dynamic stage wrapper instead of one file per visual layer. This keeps the milestone asset-free and the render boundary easy to scan; split layers only when independent assets or materially different lifecycle behavior justify it.
 - Verification: adapter replay parity, visual-boundary scans, immersive DOM-control E2E, view-switch preservation, WebGL fallback, reduced-motion, and four screenshot states.
 
+## ADR-015 — Schema-bound language interpretation with deterministic reconciliation
+
+- Status: **Accepted (locked)** — 2026-07-13; explicitly approved by the human product owner for Milestone 3.
+- Decision: Use the OpenAI Responses API with the environment-selected `OPENAI_MODEL` to interpret initial and revised learner explanations into versioned Zod schemas. AI output remains advisory and is reconciled with recorded deterministic evidence before any claim is labeled supported, contradicted, untested, or unresolved.
+- Model boundary: The application never substitutes a different model. Missing `OPENAI_API_KEY` or `OPENAI_MODEL` selects a visible deterministic fixture mode. API errors remain recoverable errors and never silently become fixture responses.
+- Privacy/provenance: Calls are server-only and request `store: false`. Records retain prompt version, configured model, mode, latency, and input/output hashes; the existing session remains the sole owner of raw learner text. API keys and raw prompts are not logged.
+- Transfer boundary: Bloom Station is `Exhibit 02`, the single approved Transfer Challenge inside the Signal City learning run, not a second complete WrongWorlds world. Its values live in a separate validated manifest and its success rubric is pure and observable.
+- Consequence: AI can mirror language and phrase non-leading summaries. It cannot calculate outcomes, choose successful comparisons, unlock fracture, mutate `LearningSession`, or decide transfer success. Both experience surfaces consume the same AI and transfer read models.
+- Verification: schema/fixture validation, bilingual and ambiguous fixtures, provider failure/recovery, deterministic reconciliation, false-positive prevention, Bloom invariants/rubric tests, cross-view equality, and fixture-mode E2E.
+
 ## Open human decisions
 
 - Production hosting topology, Supabase region, and data retention/deletion policy.

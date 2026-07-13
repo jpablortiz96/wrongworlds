@@ -126,7 +126,7 @@ Manifest intervention definitions specify which factors may change and their cla
 | `world_lab` | Run and record comparisons | Manifest-backed observations; factor controls |
 | `fracture` | Review the mixed-effect contradiction | Only evidence the learner generated |
 | `rebuild` | Reformulate and complete transparent structured self-assessment | Generated evidence history |
-| `transfer` | Choose needed evidence for the school fixture | Fixed transfer facts and choices |
+| `transfer` | Investigate Bloom Station and submit an evidence-based conclusion | Bloom manifest facts and recorded comparisons |
 | `evidence_card` | Review action-derived evidence and limitations | Demonstrated and unresolved behaviors |
 
 Phase transitions are monotonic and deterministic. Locale changes do not produce learning actions or change domain state.
@@ -145,7 +145,7 @@ Running campaign isolation plus festival isolation is sufficient. Running campai
 
 ## Reconstruction rules
 
-Free text is stored but not keyword-graded in Milestone 1. The learner uses explicit structured self-assessment choices alongside it. A supported reconstruction selects all of:
+Free text is interpreted into a schema-bound BeliefModel but is not keyword-graded. A meaningful minimum rejects empty/trivial responses. The learner uses explicit structured self-assessment choices alongside it. A supported reconstruction selects all of:
 
 - `multiple_causes`: more than one changed factor can contribute.
 - `controlled_comparison_needed`: estimate one effect by changing it while holding the others constant.
@@ -154,13 +154,11 @@ Free text is stored but not keyword-graded in Milestone 1. The learner uses expl
 
 The Learning Engine validates these conceptual IDs against the action record. It does not infer them from words or produce a numeric score.
 
-## Transfer fixture
+## Bloom Station transfer exhibit
 
-A fixed, versioned school scenario changes domain vocabulary:
+Bloom Station changes domain vocabulary and visual form. Plant growth moves from `80` to `142` while irrigation (`+12`), wet rainfall (`+32`), and glasshouse zone (`+18`) change together. Values live in `src/scenarios/bloom-station/manifest.ts` and use the generic Simulation Engine unchanged.
 
-> A school introduced an AI tutoring tool at the same time that class sizes were reduced and exam preparation hours increased. Exam results improved.
-
-The learner must identify that a before/after comparison alone cannot isolate the tutoring tool and choose evidence that changes tutoring access while holding class size and preparation hours comparable. The correct evidence choice is versioned in the fixture; no AI generates or evaluates it.
+The learner commits a transfer hypothesis, executes comparisons, and submits a conclusion. Before/after alone cannot open the conclusion step. Success requires a recorded irrigation-controlled comparison, a meaningful statement, explicit recognition that temporal evidence is insufficient, and either an alternative contributor or remaining uncertainty. No exact wording or model judgment determines success.
 
 ## Evidence Card boundary
 

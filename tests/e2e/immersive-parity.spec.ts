@@ -54,15 +54,24 @@ test("completes the immersive golden path through accessible DOM controls", asyn
     await activate(page, "checkbox", concept);
   }
   await activate(page, "button", "Continue to transfer challenge");
-  await activate(
-    page,
-    "radio",
-    "Compare similar students who differ in tutoring access while class size and preparation hours remain comparable.",
+  await expect(page.getByRole("heading", { name: "Bloom Station" })).toBeFocused();
+  await expect(page.locator(".bloomTransfer")).toHaveScreenshot("bloom-station-entry.png", {
+    animations: "disabled",
+    timeout: 15_000,
+  });
+  await page.getByRole("textbox", { name: "What do you think produced the increase?" }).fill(
+    "The irrigation system probably produced the observed plant growth increase.",
   );
-  await page.getByRole("textbox", { name: "Why is that evidence useful?" }).fill(
-    "It isolates access while the other explanations remain comparable.",
+  await activate(page, "button", "Commit transfer hypothesis");
+  await activate(page, "radio", "Irrigation off vs. on");
+  await activate(page, "button", "Run comparison");
+  await activate(page, "button", "Build conclusion");
+  await page.getByRole("textbox", { name: "What does your evidence support?" }).fill(
+    "Irrigation contributed, while rainfall and zone changes remain alternative explanations.",
   );
-  await activate(page, "button", "Generate my Evidence Card");
+  await activate(page, "checkbox", "Before-and-after alone is insufficient");
+  await activate(page, "checkbox", "Another factor may contribute");
+  await activate(page, "button", "Complete transfer and build Evidence Card");
 
   await expect(page.getByRole("heading", { name: "What your actions demonstrate" })).toBeVisible();
   await expect(page.getByText("Changing only the campaign changed sales by +10 units in this comparison.")).toBeVisible();

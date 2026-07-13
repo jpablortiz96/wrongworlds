@@ -1,4 +1,5 @@
-import { signalCityTransferFixture } from "../../scenarios/signal-city/transfer-fixture";
+import { bloomStationTransferFixture } from "../../scenarios/bloom-station/transfer-fixture";
+import { evaluateMeaningfulExplanation } from "../ai/meaningful-text";
 import { deterministicHash } from "../simulation/canonical";
 import { hasRelevantFractureEvidence, isSupportedReconstruction } from "./evidence-rules";
 import { LearningError } from "./errors";
@@ -168,7 +169,7 @@ export function transitionLearningSession(
     requirePhase(session, "rebuild", command.type);
     const reflection = command.reflection.trim();
     const concepts = uniqueConcepts(command.concepts);
-    if (reflection.length === 0 || concepts.length === 0) {
+    if (!evaluateMeaningfulExplanation(reflection).accepted || concepts.length === 0) {
       throw new LearningError(
         "INVALID_INPUT",
         "A reflection and at least one structured concept are required.",
@@ -194,9 +195,9 @@ export function transitionLearningSession(
   if (explanation.length === 0) {
     throw new LearningError("INVALID_INPUT", "A transfer explanation is required.");
   }
-  const supported = command.evidenceChoice === signalCityTransferFixture.supportedChoice;
+  const supported = command.evidenceChoice === bloomStationTransferFixture.supportedChoice;
   const { action, clock } = appendAction(session, "transfer_submitted", {
-    fixtureId: signalCityTransferFixture.id,
+    fixtureId: bloomStationTransferFixture.id,
     evidenceChoice: command.evidenceChoice,
     supported,
     explanation,
@@ -207,7 +208,7 @@ export function transitionLearningSession(
     logicalClock: clock,
     actions: [...session.actions, action],
     transferResponse: {
-      fixtureId: signalCityTransferFixture.id,
+      fixtureId: bloomStationTransferFixture.id,
       evidenceChoice: command.evidenceChoice,
       explanation,
       supported,

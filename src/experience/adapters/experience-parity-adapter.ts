@@ -1,4 +1,7 @@
 import { createEvidenceCard, createEvidenceManifest } from "../../core/evidence/projector";
+import type { BeliefConstellationModel } from "../../core/ai/constellation";
+import type { Milestone3EvidenceCard } from "../../core/evidence/milestone3-projector";
+import type { BloomTransferSession } from "../../core/transfer/bloom-transfer";
 import type { EvidenceCard, EvidenceManifest } from "../../core/evidence/types";
 import { transitionLearningSession } from "../../core/learning/state-machine";
 import type {
@@ -51,12 +54,21 @@ export interface ExperienceReadModel {
   readonly fractureUnlocked: boolean;
   readonly evidenceCard?: EvidenceCard;
   readonly evidenceManifest?: EvidenceManifest;
+  readonly constellation?: BeliefConstellationModel;
+  readonly bloom?: BloomTransferSession;
+  readonly milestone3Evidence?: Milestone3EvidenceCard;
+}
+
+export interface ExperienceAugmentations {
+  readonly constellation?: BeliefConstellationModel;
+  readonly bloom?: BloomTransferSession;
+  readonly milestone3Evidence?: Milestone3EvidenceCard;
 }
 
 export interface ExperienceParityAdapter {
   readonly surface: ExperienceSurface;
   apply: (session: LearningSession, intent: ExperienceIntent) => LearningSession;
-  read: (session: LearningSession) => ExperienceReadModel;
+  read: (session: LearningSession, augmentations?: ExperienceAugmentations) => ExperienceReadModel;
 }
 
 function applyIntent(session: LearningSession, intent: ExperienceIntent): LearningSession {
@@ -82,6 +94,7 @@ function getActivityRatio(
 function readSession(
   session: LearningSession,
   surface: ExperienceSurface,
+  augmentations: ExperienceAugmentations = {},
 ): ExperienceReadModel {
   const caseComparison = runSignalCityExperiment("before-after");
   const latestComparison = session.experiments.at(-1)?.comparison;
@@ -114,6 +127,7 @@ function readSession(
     })),
     fractureUnlocked: session.fractureUnlocked,
     ...completed,
+    ...augmentations,
   };
 }
 
@@ -123,7 +137,7 @@ export function createExperienceParityAdapter(
   return {
     surface,
     apply: applyIntent,
-    read: (session) => readSession(session, surface),
+    read: (session, augmentations) => readSession(session, surface, augmentations),
   };
 }
 
