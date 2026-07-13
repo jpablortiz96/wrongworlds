@@ -1,0 +1,180 @@
+# Architecture
+
+Status: **MVP architecture baseline with Milestone 1 vertical foundation implemented**. Locked boundaries are identified below; internal module layout remains reversible.
+
+## Architectural goals
+
+- Make simulation truth deterministic, pure, versioned, and independent of UI, persistence, and AI.
+- Make the learning sequence explicit and auditable.
+- Let immersive, accessible, embed, REST, and MCP surfaces share commands and read models.
+- Constrain every AI interaction with schemas, eligibility rules, and deterministic validation.
+- Preserve a narrow path to a demonstrable, testable Build Week release.
+
+## Milestone 1 implemented dependency direction
+
+```mermaid
+flowchart TB
+    Learner["Learner"] --> UI["Accessible 2D Experience<br/>Next.js + React"]
+    UI --> Store["Zustand orchestration"]
+    Store --> Learning["Learning Engine<br/>state machine + action rules"]
+    Store --> Scenario["Signal City scenario adapter"]
+    Scenario --> Simulation["Generic Simulation Engine<br/>pure manifest-driven functions"]
+    Manifest["Validated ScenarioManifest<br/>+10 / +40 / +20"] --> Simulation
+    Scenario --> Learning
+    Learning --> Evidence["Evidence projector<br/>Card + Manifest"]
+    Contracts["Integration contracts<br/>no transport"] -. "typed boundary" .-> Learning
+```
+
+Implemented paths:
+
+- `src/core/simulation/` imports only simulation modules.
+- `src/scenarios/signal-city/` owns manifest values and experiment/transfer fixtures.
+- `src/core/learning/` consumes comparisons and observable actions, not sales formulas.
+- `src/core/evidence/` projects recorded session state; it does not infer missing evidence.
+- `src/experience/` and `src/i18n/` render/dispatch shared domain contracts.
+- `src/integrations/contracts/` defines envelopes/read models without REST, MCP, or embed code.
+
+## Target MVP system context and dependency direction
+
+```mermaid
+flowchart TB
+    Learner["Learner"] --> Web["Experience UI<br/>Next.js + React"]
+    Host["Embedding host"] --> Embed["Embed route"]
+    Client["API client"] --> REST["REST API v1"]
+    MCPClient["MCP client"] --> MCP["Read-only MCP server"]
+
+    subgraph Experience["Experience UI"]
+      Web --> Immersive["Immersive view<br/>React Three Fiber"]
+      Web --> Accessible["Accessible 2D view"]
+      Immersive --> Store["Session store / commands"]
+      Accessible --> Store
+    end
+
+    subgraph Integration["Integration Layer"]
+      Embed --> AppService["Application services"]
+      REST --> AppService
+      MCP --> ReadModels["Read models"]
+    end
+
+    Store --> AppService
+    AppService --> Learning["Learning Engine<br/>state machine + rubrics"]
+    Learning --> Simulation["Simulation Engine<br/>pure deterministic functions"]
+    Learning --> AIGateway["AI adapter<br/>Responses API + schemas"]
+    AIGateway --> OpenAI["GPT-5.6 Sol"]
+    AppService --> Repo["Repository ports"]
+    ReadModels --> Repo
+    Repo --> Supabase["Supabase PostgreSQL"]
+    AppService --> Events["Append-only learning events"]
+    Events --> Repo
+    Events --> Evidence["Evidence pack exporter"]
+```
+
+This second diagram is the target full-MVP shape, not a claim that its AI, persistence, immersive, REST, embed, MCP, or evidence-export nodes exist in Milestone 1. Arrows show allowed runtime dependency direction. Simulation imports nothing from Learning, UI, integrations, AI, or persistence. Integrations cannot bypass application services to mutate state. MCP will be read-only.
+
+## Layer responsibilities
+
+### 1. Simulation Engine — locked boundary
+
+Owns:
+
+- Versioned world definition and causal graph.
+- Valid input ranges and intervention validation.
+- Pure scenario evaluation and counterfactual comparison.
+- Deterministic derived facts used by rubrics.
+
+Does not own learner progression, prose feedback, rendering, database access, network calls, locale text, or model calls. Given the same validated manifest, seed, state, and action sequence, it returns byte-equivalent canonical JSON. Milestone 1 runtime-validates manifests and emits typed errors without partial results.
+
+### 2. Learning Engine — locked boundary
+
+Owns:
+
+- Golden-path state machine.
+- Evidence/reveal catalog, prerequisites, and eligibility.
+- Belief and reflection interpretation contracts.
+- Deterministic claim rubric and completion rules.
+- Transfer Challenge definition/evaluation.
+- Learning Evidence Card projection.
+
+Milestone 1 uses no AI: free text is stored without interpretation and transparent structured choices complete reconstruction/transfer. A later AI adapter may assist only within the locked validation boundary; the deterministic path must remain completable.
+
+### 3. Experience UI — locked boundary
+
+Owns:
+
+- Bilingual presentation and local interaction state.
+- Immersive and accessible projections of the same session read model.
+- Keyboard, screen-reader, reduced-motion, captions/transcripts, contrast, focus, and error UX.
+- PWA shell and offline-safe static content behavior in a later milestone.
+
+It dispatches typed commands and renders typed read models. It does not calculate sales, causal effects, fracture eligibility, or correctness. The Milestone 1 accessible 2D view is the primary experience; no immersive view exists yet.
+
+### 4. Integration Layer — locked boundary
+
+Owns:
+
+- Iframe-ready embed route and postMessage contract.
+- Versioned REST resources and errors.
+- Read-only MCP tools/resources.
+- Authentication/authorization adapters and rate boundaries when selected.
+- Future adapter seams for web components, xAPI, and LTI 1.3.
+
+It translates protocols to application commands/queries. Milestone 1 implements protocol-neutral command/read-model contracts only; there are no public endpoints. No xAPI or LTI implementation belongs in the MVP.
+
+## Application flow
+
+1. A client creates or resumes a run through an application service.
+2. Commands carry `runId`, expected `stateRevision`, a client event ID, and typed payload.
+3. The service validates authorization, idempotency, transition legality, and payload.
+4. Learning Engine applies progression rules and calls Simulation for world facts.
+5. If interpretation is needed, the AI adapter receives minimal state and an explicit JSON Schema. Returned content is untrusted until validated.
+6. The service atomically stores the resulting event(s), new revision, and provenance.
+7. All clients receive the same read-model shape; presentation varies, meaning does not.
+
+## State, persistence, and provenance
+
+- Zustand holds the local client session and UI orchestration in Milestone 1, not simulation truth. There is no persistence yet.
+- Supabase PostgreSQL is the durable system of record for runs and learning events.
+- Optimistic concurrency uses a monotonically increasing `stateRevision`.
+- Commands are idempotent by `(runId, clientEventId)`.
+- Records that depend on content or logic include `worldVersion`, `engineVersion`, `learningPolicyVersion`, and `schemaVersion`.
+- AI records include provider, requested model/deployment identifier, response ID when available, prompt-template version, schema version, latency, outcome, and validation status. Raw prompts/responses must follow the later-approved privacy policy.
+- Timestamps support ordering and operations; they never affect simulation results.
+
+## AI failure and safety behavior
+
+- Timeout, unavailable model, invalid JSON, unknown reveal ID, stale state, or failed validation invokes a deterministic fallback.
+- Free-form model text is not executable and cannot become database queries, simulation inputs, or HTML.
+- Reveal selection is an intersection: `model suggestion ∩ deterministically eligible reveal IDs`.
+- Correctness is computed by a rubric over structured claims, actions, and simulation facts. AI feedback cannot change the result.
+- Learner text is treated as untrusted data and minimized before external transmission.
+
+## Contracts and versioning
+
+- Domain types are proposed in `docs/domain-model.md`.
+- Signal City truth is specified in `docs/signal-city-spec.md`.
+- Public REST lives under `/api/v1`; breaking changes require `/v2` or explicit pre-v1 migration.
+- Embed messages use namespaced types and a protocol version.
+- Evidence exports are immutable, manifest-driven bundles.
+
+## Quality gates
+
+| Boundary | Required verification |
+|---|---|
+| Simulation | Unit, property, invariant, fixture/snapshot, and same-input/same-output tests |
+| Learning Engine | State-transition, rubric, reveal eligibility, AI-validation, and fallback tests |
+| UI | Component behavior, localization, keyboard, reduced-motion, and automated accessibility tests |
+| End to end | Golden path across both views and locales with Playwright; axe-core scans |
+| Integration | Contract tests, invalid-input tests, idempotency, read-only MCP enforcement |
+| Evidence | Clean-environment reproduction of metrics and plots from included raw inputs |
+
+## Security and privacy baseline
+
+- Default-deny mutation authorization; MCP exposes no mutation tools.
+- Validate all input at protocol and domain boundaries.
+- Apply content security policy, iframe origin allowlist, secure postMessage origin checks, rate limits, and database row-level security before public deployment.
+- Do not place service credentials in browser bundles, logs, or evidence packs.
+- Collect no demographic or sensitive learner data for the MVP unless a later approved requirement and policy demand it.
+
+## Deployment shape (reversible)
+
+A single Next.js web deployment may host UI and REST routes; a separate TypeScript process may host MCP where transport requirements demand it. Both consume shared application/domain packages. Supabase provides PostgreSQL. Exact hosting, regions, authentication, retention, and topology remain open human decisions.

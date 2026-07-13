@@ -1,0 +1,78 @@
+# Golden Path
+
+Status: **Milestone 1 implemented acceptance path**. The accessible 2D experience is the primary and only view in this milestone.
+
+## 1. Intro
+
+The learner enters the Museum of Possible Realities, chooses English or Spanish, may enable reduced motion, reads the synthetic-data notice, and activates **Begin Investigation**.
+
+Acceptance: semantic landmarks and one page `h1`; keyboard-operable language/motion controls; no corrective evidence; `investigation_started` becomes logical step 1.
+
+## 2. Commit Belief
+
+The case shows sales moving from 100 before to 170 after. Before seeing factor controls, the learner writes an explanation and selects low, medium, or high confidence.
+
+Acceptance: free text and confidence are required; errors preserve input; commitment is immutable; no AI interprets or grades the prose.
+
+## 3. World Lab
+
+The accessible city map, textual state strip, experiment console, result panel, ordered history, and evidence notebook share deterministic state. The learner may run:
+
+- Before vs. after: all three factors change, delta `+70`, classification `temporal`.
+- Campaign off vs. on with festival/district fixed: delta `+10`, classification `controlled`.
+- Festival off vs. on with campaign/district fixed: delta `+40`, classification `confounder_isolation`.
+- Inland vs. coastal with campaign/festival fixed: delta `+20`, classification `population`.
+
+Every result identifies the changed factor and held constants. Repeated experiments remain explicit events. A temporal comparison alone does not unlock fracture. Campaign isolation plus festival isolation, or campaign isolation plus district comparison, does.
+
+## 4. Fracture
+
+After eligible evidence, the learner opens a coral contradiction state: the observed `+70` is a bundle of simultaneous changes, not an estimate of a single effect. The screen uses CSS/SVG motion only as reinforcement and disables the fracture animation under `prefers-reduced-motion` or the in-product motion toggle.
+
+The experience does not hand the learner a final sentence; it asks them to rebuild from their experiment record.
+
+## 5. Rebuild
+
+The immutable initial belief remains visible. The learner writes a new explanation and selects transparent concepts:
+
+- Multiple causes may contribute.
+- A controlled comparison is needed.
+- Before/after does not establish the primary cause.
+- Campaign may contribute without explaining the whole increase.
+
+Free text is stored but not keyword-scored. The structured concepts are deterministically recorded; selecting all four marks this reconstruction as supported without producing a global score.
+
+## 6. Transfer
+
+The fixture changes domains: an AI tutoring tool, reduced class sizes, and increased exam preparation coincide with improved results. The learner chooses needed evidence and explains why. The supported selection compares similar students who differ in tutor access while class size/preparation remain comparable.
+
+The fixture is static, versioned, and evaluated without AI.
+
+## 7. Evidence Card
+
+The card reports initial hypothesis/confidence, executed experiments, controlled comparisons, identified confounders, final reflection, transfer result, demonstrated facts/behaviors, unresolved behaviors, limitations, and scenario provenance.
+
+Facts cite deterministic action and observation IDs. The card explicitly says it is not a grade, mastery score, or proof of lasting learning.
+
+## Cross-cutting verification
+
+- Playwright completes the full path through keyboard activation and text entry without pointer actions.
+- A browser test switches EN→ES inside World Lab and confirms the phase and experiment history persist.
+- English and Spanish dictionaries have identical non-empty keys.
+- axe scans Intro and the completed Evidence Card for serious/critical WCAG A/AA findings.
+- Reduced-motion browser emulation makes the fracture animation name `none`.
+- Mobile/desktop layouts use the same semantics and state; manual device and assistive-technology review remains pending.
+
+## Deterministic failure behavior
+
+- Unknown/malformed manifest → `MANIFEST_INVALID`.
+- Missing/unknown state factor → `STATE_INVALID`.
+- Unknown frame/intervention/level → typed simulation error and no partial result.
+- No-change intervention → `NO_CHANGE`.
+- Illegal phase command → `INVALID_TRANSITION`.
+- Fracture attempted without evidence → `EVIDENCE_INSUFFICIENT`.
+- Missing required form content → accessible alert; authored content remains.
+
+## Demo stopping rule
+
+Do not add 3D, AI, persistence, public integrations, PWA, authentication, or a second world to this milestone. Correctness, bilingual parity, keyboard access, evidence traceability, and deterministic replay take precedence.
