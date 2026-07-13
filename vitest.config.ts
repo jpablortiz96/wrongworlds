@@ -7,7 +7,12 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "json-summary", "html"],
-      include: ["src/core/**/*.ts", "src/scenarios/**/*.ts"],
+      include: [
+        "src/core/**/*.ts",
+        "src/scenarios/**/*.ts",
+        "src/experience/adapters/**/*.ts",
+        "src/experience/immersive/webgl-support.ts",
+      ],
       exclude: ["src/**/*.test.ts", "src/**/types.ts"],
     },
   },

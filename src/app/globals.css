@@ -169,6 +169,45 @@ button {
   color: #101821;
 }
 
+.viewSwitch {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.viewSwitch legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.viewSwitch button {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.viewSwitch button.active {
+  background: rgba(103, 232, 249, 0.14);
+  color: var(--ivory);
+  box-shadow: inset 0 0 0 1px rgba(103, 232, 249, 0.35);
+}
+
+.viewSwitch button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
 .motionToggle {
   display: flex;
   align-items: center;
@@ -681,6 +720,235 @@ fieldset {
   font-size: 2.3rem;
 }
 
+.immersiveStage {
+  position: relative;
+  height: clamp(440px, 64vh, 720px);
+  overflow: hidden;
+  margin: 0 0 1rem;
+  border: 1px solid rgba(103, 232, 249, 0.22);
+  border-radius: 26px;
+  background: #07111c;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 28px 70px rgba(0, 0, 0, 0.28);
+}
+
+.immersiveStage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: pan-y;
+}
+
+.canvasVignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 13, 22, 0.02) 55%, rgba(5, 13, 22, 0.55));
+  pointer-events: none;
+}
+
+.immersiveLoading {
+  display: grid;
+  height: 100%;
+  min-height: 320px;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.loadingGlyph {
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid var(--cyan);
+  transform: rotate(45deg);
+  animation: artifactSpin 2.4s ease-in-out infinite;
+}
+
+.commitImmersivePreview {
+  position: relative;
+  margin: 1rem 0 1.75rem;
+}
+
+.commitImmersivePreview .immersiveStage {
+  height: 300px;
+  margin: 0;
+}
+
+.commitImmersivePreview > p {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.7rem;
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgba(185, 161, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(5, 13, 22, 0.78);
+  color: var(--ivory);
+  font-size: 0.8rem;
+  backdrop-filter: blur(10px);
+}
+
+.immersiveStateStrip {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: -5.1rem 1rem 1.5rem;
+  border: 1px solid rgba(196, 236, 239, 0.18);
+  border-radius: 16px;
+  background: rgba(5, 13, 22, 0.78);
+  backdrop-filter: blur(12px);
+}
+
+.immersiveStateStrip div {
+  padding: 0.8rem 1rem;
+}
+
+.immersiveStateStrip div + div {
+  border-left: 1px solid var(--line);
+}
+
+.immersiveStateStrip dt {
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.immersiveStateStrip dd {
+  margin: 0.15rem 0 0;
+  color: var(--ivory);
+  font-weight: 800;
+}
+
+.evidenceTray {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid rgba(185, 161, 255, 0.22);
+  border-radius: var(--radius-md);
+  background: linear-gradient(105deg, rgba(20, 18, 42, 0.62), rgba(5, 17, 26, 0.6));
+}
+
+.trayHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.trayHeading h3,
+.trayHeading p {
+  margin: 0;
+}
+
+.trayHeading > span {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+}
+
+.evidenceTray ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(190px, 1fr));
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.evidenceTray li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem;
+  min-height: 96px;
+  padding: 0.8rem;
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  border-radius: 12px;
+  background: rgba(4, 13, 20, 0.55);
+}
+
+.evidenceTray li strong,
+.evidenceTray li small {
+  display: block;
+}
+
+.evidenceTray li small,
+.trayEmpty {
+  color: var(--muted);
+}
+
+.evidenceIndex {
+  color: var(--cyan);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.verifiedMark {
+  grid-column: 2;
+  align-self: end;
+  color: var(--success);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fractureCanvas {
+  position: relative;
+  min-width: 0;
+}
+
+.fractureCanvas .immersiveStage {
+  height: min(64vh, 620px);
+  margin: 0;
+  border-color: rgba(255, 137, 121, 0.36);
+}
+
+.fractureClaim {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  left: 1.2rem;
+  margin: 0;
+  padding: 1rem;
+  border-left: 3px solid var(--coral);
+  background: rgba(16, 10, 18, 0.8);
+  color: var(--ivory);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  backdrop-filter: blur(12px);
+}
+
+.skipFracture {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(5, 13, 22, 0.76);
+  color: var(--ivory);
+}
+
+.reconstructionFragments {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+}
+
+.reconstructionFragments span {
+  min-height: 5rem;
+  padding: 1rem 1.35rem;
+  border-radius: 0;
+  clip-path: polygon(5% 0, 96% 7%, 100% 78%, 91% 100%, 3% 94%, 0 18%);
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.reconstructionFragments input:checked + span {
+  transform: translateY(-3px) rotate(-0.4deg);
+  background: linear-gradient(120deg, rgba(103, 232, 249, 0.12), rgba(185, 161, 255, 0.12));
+}
+
 .stateStrip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1094,7 +1362,8 @@ fieldset {
 }
 
 .reduceMotion .fractureVisual,
-.reduceMotion .artifactRing {
+.reduceMotion .artifactRing,
+.reduceMotion .loadingGlyph {
   animation: none !important;
 }
 
@@ -1109,7 +1378,8 @@ fieldset {
   }
 
   .fractureVisual,
-  .artifactRing {
+  .artifactRing,
+  .loadingGlyph {
     animation: none !important;
   }
 }
@@ -1166,6 +1436,14 @@ fieldset {
     width: min(330px, 100%);
     margin-inline: auto;
   }
+
+  .immersiveStage {
+    height: min(58vh, 560px);
+  }
+
+  .reconstructionFragments {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 620px) {
@@ -1175,7 +1453,8 @@ fieldset {
   }
 
   .accessControls {
-    justify-content: space-between;
+    flex-wrap: wrap;
+    justify-content: flex-start;
     margin-top: 1rem;
   }
 
@@ -1238,6 +1517,47 @@ fieldset {
   .siteFooter span {
     display: block;
     margin-top: 0.35rem;
+  }
+
+  .viewSwitch {
+    order: 3;
+    width: 100%;
+  }
+
+  .viewSwitch button {
+    flex: 1;
+  }
+
+  .immersiveStage {
+    height: 54vh;
+    min-height: 360px;
+    border-radius: 18px;
+  }
+
+  .immersiveStateStrip {
+    grid-template-columns: repeat(2, 1fr);
+    margin: -1px 0 1rem;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .immersiveStateStrip div + div {
+    border-left: 0;
+  }
+
+  .immersiveStateStrip div:nth-child(even) {
+    border-left: 1px solid var(--line);
+  }
+
+  .immersiveStateStrip div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .evidenceTray ol {
+    grid-template-columns: repeat(4, minmax(210px, 78vw));
+  }
+
+  .fractureCanvas .immersiveStage {
+    height: 48vh;
   }
 }
 

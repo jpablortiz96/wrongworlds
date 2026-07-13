@@ -81,9 +81,13 @@ Before release, record browser, assistive technology, OS, build SHA, test date, 
 
 An interaction is not done until its semantics, keyboard behavior, focus behavior, reduced-motion behavior, accessible equivalent, English and Spanish labels, automated checks, and relevant manual test notes are present.
 
-## Milestone 1 verification status
+## Milestone 2 verification status
 
 Implemented: semantic header/navigation/main/footer landmarks, one page `h1`, phase-heading focus, skip link, ordinary labeled form controls, keyboard-only completion path, visible focus, textual values for the visual city, redundant labels beyond color, live status/error regions, responsive layout, English/Spanish `lang` switching, OS and in-product reduced-motion controls, and forced-colors safeguards.
+
+Immersive additions: a visible mode switch precedes the main task; the canvas is presentation-only and backed by the same textual state and DOM controls; WebGL failure selects 2D without adding a learning action; reduced motion stops continuous canvas rendering and presents the fracture in its resolved state.
+
+Additional automated evidence: Playwright completes the full journey through immersive DOM controls, preserves state and evidence across Immersive/Accessible 2D changes, verifies automatic WebGL fallback, and asserts four reduced-motion screenshot states. These checks do not replace the manual matrix above.
 
 Automated evidence: Playwright completes the full journey using keyboard activation/text input; browser tests preserve state across EN→ES; axe checks Intro and completed Evidence Card for serious/critical WCAG A/AA violations; reduced-motion emulation disables the fracture animation. Exact executed results are in `BUILD_LOG.md`.
 

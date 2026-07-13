@@ -93,6 +93,15 @@ Short ADRs record consequential decisions. Status values are `Accepted (locked)`
 - Rationale: Replay and evidence order must not depend on `Date.now()`, randomness, network, or persistence before a privacy/storage decision exists.
 - Consequence: Refresh resets the session. FNV IDs are traceability aids, not cryptographic integrity or globally unique security identifiers.
 
+## ADR-014 — Shared parity adapter and progressive immersive enhancement
+
+- Status: **Accepted (reversible)** — 2026-07-13
+- Decision: Both experience modes consume a typed `ExperienceReadModel` and send `ExperienceIntent` values through thin accessible/immersive adapters that delegate to the existing engines. Load Three.js/R3F dynamically, prefer immersive mode when WebGL is available, and fall back automatically to the complete 2D path when it is not.
+- Rationale: The diorama can become the primary presentation without becoming a second source of simulation truth or a keyboard/accessibility dependency.
+- Consequence: View mode, WebGL capability, camera state, animation progress, and skip state are presentation-only. They cannot enter `LearningSession`, affect the logical clock, decide fracture eligibility, or change evidence. Reduced motion uses demand rendering for stable, non-continuous canvas output.
+- Layout note: the small procedural diorama remains in one scene module plus a dynamic stage wrapper instead of one file per visual layer. This keeps the milestone asset-free and the render boundary easy to scan; split layers only when independent assets or materially different lifecycle behavior justify it.
+- Verification: adapter replay parity, visual-boundary scans, immersive DOM-control E2E, view-switch preservation, WebGL fallback, reduced-motion, and four screenshot states.
+
 ## Open human decisions
 
 - Production hosting topology, Supabase region, and data retention/deletion policy.

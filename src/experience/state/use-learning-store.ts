@@ -1,33 +1,35 @@
 "use client";
 
 import { create } from "zustand";
-import { createEvidenceCard, createEvidenceManifest } from "../../core/evidence/projector";
-import type { EvidenceCard, EvidenceManifest } from "../../core/evidence/types";
 import { LearningError } from "../../core/learning/errors";
-import {
-  createLearningSession,
-  transitionLearningSession,
-} from "../../core/learning/state-machine";
+import { createLearningSession } from "../../core/learning/state-machine";
 import type {
   LearningCommand,
   LearningSession,
   Locale,
 } from "../../core/learning/types";
-import {
-  runSignalCityExperiment,
-  type SignalCityExperimentId,
-} from "../../scenarios/signal-city/experiments";
+import type { SignalCityExperimentId } from "../../scenarios/signal-city/experiments";
 import { signalCityManifest } from "../../scenarios/signal-city/manifest";
+import {
+  accessibleExperienceAdapter,
+  immersiveExperienceAdapter,
+  type ExperienceSurface,
+} from "../adapters/experience-parity-adapter";
+
+export type WebGLStatus = "checking" | "supported" | "unavailable";
 
 interface LearningStore {
   readonly session: LearningSession;
   readonly lastExperimentId: SignalCityExperimentId | undefined;
   readonly errorCode: string | undefined;
+  readonly viewMode: ExperienceSurface;
+  readonly webglStatus: WebGLStatus;
   dispatch: (command: LearningCommand) => boolean;
   runExperiment: (id: SignalCityExperimentId) => boolean;
   setLocale: (locale: Locale) => void;
+  setViewMode: (viewMode: ExperienceSurface) => void;
+  setWebGLStatus: (status: WebGLStatus) => void;
   clearError: () => void;
-  getEvidence: () => { card: EvidenceCard; manifest: EvidenceManifest };
 }
 
 function initialSession(locale: Locale = "en"): LearningSession {
@@ -42,10 +44,18 @@ export const useLearningStore = create<LearningStore>((set, get) => ({
   session: initialSession(),
   lastExperimentId: undefined,
   errorCode: undefined,
+  viewMode: "immersive",
+  webglStatus: "checking",
   dispatch: (command) => {
     try {
       set((state) => ({
-        session: transitionLearningSession(state.session, command),
+        session: (state.viewMode === "immersive"
+          ? immersiveExperienceAdapter
+          : accessibleExperienceAdapter
+        ).apply(state.session, {
+          type: "LEARNING_COMMAND",
+          command,
+        }),
         errorCode: undefined,
       }));
       return true;
@@ -55,20 +65,28 @@ export const useLearningStore = create<LearningStore>((set, get) => ({
     }
   },
   runExperiment: (id) => {
-    const comparison = runSignalCityExperiment(id);
-    const succeeded = get().dispatch({ type: "RECORD_EXPERIMENT", comparison });
-    if (succeeded) set({ lastExperimentId: id });
-    return succeeded;
+    try {
+      set((state) => ({
+        session: (state.viewMode === "immersive"
+          ? immersiveExperienceAdapter
+          : accessibleExperienceAdapter
+        ).apply(state.session, {
+          type: "RUN_EXPERIMENT",
+          experimentId: id,
+        }),
+        lastExperimentId: id,
+        errorCode: undefined,
+      }));
+      return true;
+    } catch (error) {
+      set({ errorCode: error instanceof LearningError ? error.code : "UNKNOWN" });
+      return false;
+    }
   },
   setLocale: (locale) => {
     get().dispatch({ type: "SET_LOCALE", locale });
   },
+  setViewMode: (viewMode) => set({ viewMode }),
+  setWebGLStatus: (webglStatus) => set({ webglStatus }),
   clearError: () => set({ errorCode: undefined }),
-  getEvidence: () => {
-    const session = get().session;
-    return {
-      card: createEvidenceCard(session),
-      manifest: createEvidenceManifest(session),
-    };
-  },
 }));

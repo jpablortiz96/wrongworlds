@@ -1,6 +1,6 @@
 # Golden Path
 
-Status: **Milestone 1 implemented acceptance path**. The accessible 2D experience is the primary and only view in this milestone.
+Status: **Milestone 2 implemented acceptance path**. The immersive experience is primary when WebGL is available; accessible 2D remains a complete equivalent path.
 
 ## 1. Intro
 
@@ -14,6 +14,8 @@ The case shows sales moving from 100 before to 170 after. Before seeing factor c
 
 Acceptance: free text and confidence are required; errors preserve input; commitment is immutable; no AI interprets or grades the prose.
 
+In immersive mode, confidence changes the appearance of a glass Belief Core only. This visual response does not alter commitment validation or evidence.
+
 ## 3. World Lab
 
 The accessible city map, textual state strip, experiment console, result panel, ordered history, and evidence notebook share deterministic state. The learner may run:
@@ -25,11 +27,15 @@ The accessible city map, textual state strip, experiment console, result panel, 
 
 Every result identifies the changed factor and held constants. Repeated experiments remain explicit events. A temporal comparison alone does not unlock fracture. Campaign isolation plus festival isolation, or campaign isolation plus district comparison, does.
 
+The immersive diorama renders the current observation: campaign signage, festival lights, coast treatment, and commercial-window intensity. Its Evidence Tray lists recorded comparison fragments with factor, observed delta, comparison, and verified-record status. The same DOM experiment controls operate both views.
+
 ## 4. Fracture
 
 After eligible evidence, the learner opens a coral contradiction state: the observed `+70` is a bundle of simultaneous changes, not an estimate of a single effect. The screen uses CSS/SVG motion only as reinforcement and disables the fracture animation under `prefers-reduced-motion` or the in-product motion toggle.
 
 The experience does not hand the learner a final sentence; it asks them to rebuild from their experiment record.
+
+In immersive mode, the Belief Core fractures into coral pieces and displays “Your claim was possible. Your evidence was incomplete.” / “Tu conclusión era posible. Tu evidencia estaba incompleta.” The sequence can be skipped; reduced motion renders the resolved state without continuous animation.
 
 ## 5. Rebuild
 

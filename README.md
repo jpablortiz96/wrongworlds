@@ -2,7 +2,7 @@
 
 > Don’t tell learners why they’re wrong. Let them explore a world where their wrong answer is right.
 
-WrongWorlds is a gamified Data & AI Literacy platform for OpenAI Build Week 2026. **Milestone 1: Deterministic Vertical Foundation** is now executable: one bilingual, accessible 2D journey through Signal City with a manifest-driven simulation, action-based learning progression, and reproducible evidence projection.
+WrongWorlds is a gamified Data & AI Literacy platform for OpenAI Build Week 2026. **Milestone 2: Make Signal City Feel Alive** is executable: one bilingual journey with a dynamically loaded immersive diorama, equivalent accessible 2D view, manifest-driven simulation, action-based progression, and reproducible evidence projection.
 
 ## Run locally
 
@@ -28,7 +28,7 @@ npm run test:e2e
 npm run verify
 ```
 
-## Implemented in Milestone 1
+## Implemented through Milestone 2
 
 - Next.js App Router, React, strict TypeScript, CSS, and Zustand client orchestration.
 - `ScenarioManifest@1.0.0` with runtime validation.
@@ -37,22 +37,25 @@ npm run verify
 - Deterministic comparisons, typed errors, canonical IDs, and eight-state invariant suite.
 - Golden-path state machine with immutable belief, logical action clock, fracture eligibility, structured reconstruction, and school transfer fixture.
 - English/Spanish accessible 2D museum interface with keyboard operation, visible focus, semantic landmarks, textual world values, live status, responsive layout, and reduced motion.
+- React Three Fiber/Three.js isometric Signal City with campaign, festival, coast, commerce, Belief Core, Evidence Tray, and fracture/reconstruction treatments driven only by the shared read model.
+- Typed accessible/immersive parity adapters, visible view switch, dynamic loading, limited camera, demand rendering under reduced motion, and automatic WebGL fallback.
 - Deterministic Learning Evidence Card and `EvidenceManifest@1.0.0`; no numeric educational score.
 - Protocol-neutral Integration Layer contracts without public endpoints.
 - Vitest unit/invariant/boundary tests and Playwright E2E/axe checks.
 
 ## Intentionally not implemented
 
-OpenAI/GPT, Supabase, Three.js/React Three Fiber, PWA, public REST, MCP, embed route, authentication, external analytics, generated assets, a second world, teacher dashboard, and scores. See [`SCOPE_LOCK.md`](SCOPE_LOCK.md) and [`LIMITATIONS.md`](LIMITATIONS.md).
+OpenAI/GPT, Supabase, PWA, public REST, MCP, embed route, authentication, external analytics, generated assets, a second world, teacher dashboard, and scores. See [`SCOPE_LOCK.md`](SCOPE_LOCK.md) and [`LIMITATIONS.md`](LIMITATIONS.md).
 
 ## Architecture
 
 1. `src/core/simulation/` — pure, manifest-driven mathematical truth.
 2. `src/core/learning/` — state machine, logical actions, transparent evidence rules.
-3. `src/experience/` and `src/i18n/` — bilingual accessible presentation and client state.
-4. `src/integrations/contracts/` — transport-neutral contracts only.
-5. `src/core/evidence/` — deterministic card and manifest projections.
-6. `src/scenarios/signal-city/` — all scenario-specific values and fixtures.
+3. `src/experience/adapters/` — shared intents/read model and accessible/immersive parity boundary.
+4. `src/experience/immersive/`, `src/experience/components/`, and `src/i18n/` — dynamically loaded diorama plus bilingual accessible presentation.
+5. `src/integrations/contracts/` — transport-neutral contracts only.
+6. `src/core/evidence/` — deterministic card and manifest projections.
+7. `src/scenarios/signal-city/` — all scenario-specific values and fixtures.
 
 No causal arithmetic exists in React components or Zustand stores.
 
@@ -74,4 +77,4 @@ No causal arithmetic exists in React components or Zustand stores.
 
 ## Recommended next milestone — not started
 
-**Milestone 2: Immersive Parity Adapter.** Add a React Three Fiber view that consumes the existing session read model and dispatches the same commands, with no new causal or learning logic. Preserve the 2D view as the complete accessible path. Add parity tests that replay identical commands through both view adapters and compare locale-independent state/evidence. Do not add AI, persistence, public integrations, or a second world until parity and accessibility are reviewed.
+**Milestone 3: Accessibility and performance hardening.** Run manual screen-reader, zoom/reflow, forced-colors, physical mobile/touch, and representative GPU checks; establish measured canvas budgets and correct verified findings. Do not start AI, persistence, public integrations, or a second world as part of that hardening pass.

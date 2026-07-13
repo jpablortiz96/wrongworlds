@@ -24,6 +24,12 @@ import {
 } from "../i18n/translations";
 import { CityScene } from "./components/city-scene";
 import { ProgressRail } from "./components/progress-rail";
+import {
+  accessibleExperienceAdapter,
+  immersiveExperienceAdapter,
+} from "./adapters/experience-parity-adapter";
+import { ImmersiveStage } from "./immersive/immersive-stage";
+import { detectWebGLSupport } from "./immersive/webgl-support";
 import { useLearningStore } from "./state/use-learning-store";
 
 const confidenceOptions = ["low", "medium", "high"] as const satisfies readonly Confidence[];
@@ -56,7 +62,10 @@ export function SignalCityExperience() {
   const dispatch = useLearningStore((state) => state.dispatch);
   const setLocale = useLearningStore((state) => state.setLocale);
   const runExperiment = useLearningStore((state) => state.runExperiment);
-  const getEvidence = useLearningStore((state) => state.getEvidence);
+  const viewMode = useLearningStore((state) => state.viewMode);
+  const webglStatus = useLearningStore((state) => state.webglStatus);
+  const setViewMode = useLearningStore((state) => state.setViewMode);
+  const setWebGLStatus = useLearningStore((state) => state.setWebGLStatus);
   const locale = session.locale as Locale;
   const phaseHeadingRef = useRef<HTMLHeadingElement>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -70,6 +79,11 @@ export function SignalCityExperience() {
     useState<TransferEvidenceChoice>("compare_previous_year");
   const [transferExplanation, setTransferExplanation] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
+  const [fractureSequence, setFractureSequence] = useState(true);
+  const readModel = (viewMode === "immersive"
+    ? immersiveExperienceAdapter
+    : accessibleExperienceAdapter
+  ).read(session);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -88,9 +102,24 @@ export function SignalCityExperience() {
     return () => query.removeEventListener("change", sync);
   }, []);
 
+  useEffect(() => {
+    const detection = window.setTimeout(() => {
+      const supported = detectWebGLSupport();
+      setWebGLStatus(supported ? "supported" : "unavailable");
+      if (!supported) {
+        setViewMode("accessible");
+        setStatusMessage(translate(locale, "view.fallback"));
+      }
+    }, 0);
+    return () => window.clearTimeout(detection);
+  }, [locale, setViewMode, setWebGLStatus]);
+
   const latestComparison = session.experiments.at(-1)?.comparison;
   const latestObservation = latestComparison?.right;
-  const evidence = session.phase === "evidence_card" ? getEvidence() : undefined;
+  const evidence =
+    readModel.evidenceCard && readModel.evidenceManifest
+      ? { card: readModel.evidenceCard, manifest: readModel.evidenceManifest }
+      : undefined;
 
   const changeLanguage = (nextLocale: Locale) => {
     setLocale(nextLocale);
@@ -141,6 +170,26 @@ export function SignalCityExperience() {
           <span>{translate(locale, "brand.subtitle")}</span>
         </div>
         <div className="accessControls">
+          <fieldset className="viewSwitch">
+            <legend>{translate(locale, "view.label")}</legend>
+            <button
+              type="button"
+              className={viewMode === "immersive" ? "active" : ""}
+              aria-pressed={viewMode === "immersive"}
+              disabled={webglStatus === "unavailable"}
+              onClick={() => setViewMode("immersive")}
+            >
+              {translate(locale, "view.immersive")}
+            </button>
+            <button
+              type="button"
+              className={viewMode === "accessible" ? "active" : ""}
+              aria-pressed={viewMode === "accessible"}
+              onClick={() => setViewMode("accessible")}
+            >
+              {translate(locale, "view.accessible")}
+            </button>
+          </fieldset>
           <fieldset className="languageSwitch">
             <legend>{translate(locale, "language.label")}</legend>
             {(["en", "es"] as const).map((language) => (
@@ -192,7 +241,7 @@ export function SignalCityExperience() {
             <div className="museumArtifact" aria-hidden="true">
               <div className="artifactRing ringOne" />
               <div className="artifactRing ringTwo" />
-              <div className="artifactCore">+70</div>
+              <div className="artifactCore">{formatSigned(readModel.caseComparison.outcomeDelta)}</div>
               <div className="artifactPlinth" />
             </div>
             <ul className="valueRow">
@@ -210,11 +259,25 @@ export function SignalCityExperience() {
               {translate(locale, "commit.heading")}
             </h2>
             <div className="caseFile">
-              <span className="caseBefore">100</span>
+              <span className="caseBefore">{readModel.caseComparison.left.outcome.value}</span>
               <span className="caseArrow" aria-hidden="true">→</span>
-              <span className="caseAfter">170</span>
+              <span className="caseAfter">{readModel.caseComparison.right.outcome.value}</span>
               <p>{translate(locale, "commit.case")}</p>
             </div>
+            {viewMode === "immersive" && webglStatus === "supported" && (
+              <div className="commitImmersivePreview">
+                <ImmersiveStage
+                  readModel={readModel}
+                  reduceMotion={reduceMotion}
+                  confidence={confidence}
+                />
+                <p>
+                  {translate(locale, "commit.core.caption", {
+                    confidence: translate(locale, `confidence.${confidence}`),
+                  })}
+                </p>
+              </div>
+            )}
             <form onSubmit={submitBelief} noValidate>
               <label htmlFor="belief">{translate(locale, "commit.belief.label")}</label>
               <p id="belief-hint" className="fieldHint">{translate(locale, "commit.belief.hint")}</p>
@@ -258,7 +321,17 @@ export function SignalCityExperience() {
               <p>{translate(locale, "lab.body")}</p>
             </div>
 
-            {latestObservation ? (
+            {viewMode === "immersive" && webglStatus === "supported" ? (
+              <>
+                <ImmersiveStage readModel={readModel} reduceMotion={reduceMotion} />
+                <dl className="immersiveStateStrip" aria-label={translate(locale, "lab.scene.label")}>
+                  <div><dt>{translate(locale, "factor.campaign")}</dt><dd>{translateDynamic(locale, `level.${readModel.worldState.campaign}`)}</dd></div>
+                  <div><dt>{translate(locale, "factor.festival")}</dt><dd>{translateDynamic(locale, `level.${readModel.worldState.festival}`)}</dd></div>
+                  <div><dt>{translate(locale, "factor.district")}</dt><dd>{translateDynamic(locale, `level.${readModel.worldState.district}`)}</dd></div>
+                  <div><dt>{translate(locale, "lab.scene.signal")}</dt><dd>{readModel.worldObservation.outcome.value}</dd></div>
+                </dl>
+              </>
+            ) : latestObservation ? (
               <CityScene observation={latestObservation} locale={locale} />
             ) : (
               <div className="cityScene emptyScene" aria-label={translate(locale, "lab.scene.label")}>
@@ -266,6 +339,32 @@ export function SignalCityExperience() {
                 <p>{translate(locale, "lab.current.empty")}</p>
               </div>
             )}
+
+            <section className="evidenceTray" aria-labelledby="evidence-tray-heading">
+              <div className="trayHeading">
+                <div>
+                  <p className="kicker">{translate(locale, "tray.kicker")}</p>
+                  <h3 id="evidence-tray-heading">{translate(locale, "tray.heading")}</h3>
+                </div>
+                <span>{translate(locale, "tray.count", { count: readModel.evidencePieces.length })}</span>
+              </div>
+              {readModel.evidencePieces.length === 0 ? (
+                <p className="trayEmpty">{translate(locale, "tray.empty")}</p>
+              ) : (
+                <ol>
+                  {readModel.evidencePieces.map((piece, index) => (
+                    <li key={piece.actionId}>
+                      <span className="evidenceIndex">{String(index + 1).padStart(2, "0")}</span>
+                      <div>
+                        <strong>{piece.changedFactors.map((factor) => translateDynamic(locale, `factor.${factor}`)).join(" + ")}</strong>
+                        <small>{translateDynamic(locale, `experiment.${piece.sourceId}`)} · {formatSigned(piece.outcomeDelta)}</small>
+                      </div>
+                      <span className="verifiedMark">{translate(locale, "tray.verified")}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </section>
 
             <div className="labGrid">
               <form className="consoleCard" onSubmit={submitExperiment}>
@@ -363,7 +462,10 @@ export function SignalCityExperience() {
                   <button
                     className="coralButton"
                     type="button"
-                    onClick={() => dispatch({ type: "OPEN_FRACTURE" })}
+                    onClick={() => {
+                      setFractureSequence(true);
+                      dispatch({ type: "OPEN_FRACTURE" });
+                    }}
                   >
                     {translate(locale, "lab.openFracture")}
                   </button>
@@ -374,11 +476,30 @@ export function SignalCityExperience() {
         )}
 
         {session.phase === "fracture" && (
-          <section className="phasePanel fracturePanel" aria-labelledby="phase-heading">
-            <div className="fractureVisual" data-testid="fracture-animation" aria-hidden="true">
-              <span className="shard shardOne" /><span className="shard shardTwo" />
-              <span className="shard shardThree" /><span className="fractureNumber">+70</span>
-            </div>
+          <section
+            className={viewMode === "immersive" ? "phasePanel fracturePanel immersiveFracture" : "phasePanel fracturePanel"}
+            aria-labelledby="phase-heading"
+          >
+            {viewMode === "immersive" && webglStatus === "supported" ? (
+              <div className="fractureCanvas" data-testid="fracture-animation">
+                <ImmersiveStage
+                  readModel={readModel}
+                  reduceMotion={reduceMotion}
+                  fractureSequence={fractureSequence}
+                />
+                <p className="fractureClaim">{translate(locale, "fracture.claim")}</p>
+                {fractureSequence && !reduceMotion && (
+                  <button className="skipFracture" type="button" onClick={() => setFractureSequence(false)}>
+                    {translate(locale, "fracture.skip")}
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="fractureVisual" data-testid="fracture-animation" aria-hidden="true">
+                <span className="shard shardOne" /><span className="shard shardTwo" />
+                <span className="shard shardThree" /><span className="fractureNumber">{formatSigned(readModel.caseComparison.outcomeDelta)}</span>
+              </div>
+            )}
             <div>
               <p className="kicker coral">{translate(locale, "fracture.kicker")}</p>
               <h2 id="phase-heading" ref={phaseHeadingRef} tabIndex={-1}>
@@ -423,7 +544,7 @@ export function SignalCityExperience() {
                 required
                 rows={5}
               />
-              <fieldset className="conceptChoices">
+              <fieldset className="conceptChoices reconstructionFragments">
                 <legend>{translate(locale, "rebuild.concepts.legend")}</legend>
                 {requiredReconstructionConcepts.map((concept) => (
                   <label key={concept}>

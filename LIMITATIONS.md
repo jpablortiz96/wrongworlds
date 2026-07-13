@@ -1,6 +1,6 @@
 # Limitations and Non-Claims
 
-Status: Milestone 1 build limitations. These are not release claims for the full MVP.
+Status: Milestone 2 build limitations. These are not release claims for the full MVP.
 
 ## What the product does not claim
 
@@ -24,11 +24,14 @@ WrongWorlds does **not** claim that:
 ## Known limitations at this milestone
 
 - State is local in memory under a deterministic session ID. Refresh resets the journey; there is no resume, storage, deletion workflow, or multi-user isolation.
-- The 2D accessible view is the only experience. There is no immersive/3D view, view-parity test, PWA installation/offline behavior, embed route, REST API, or MCP server.
+- Immersive and accessible views share tested commands and state, but the diorama has been automated only with Playwright Chromium/SwiftShader on one Windows environment. No representative low-end GPU, Safari/WebKit, Firefox, battery, thermal, or memory profile has been measured.
+- WebGL absence falls back automatically to 2D. Context loss after successful startup and dynamic-chunk failure do not yet have dedicated recovery UI beyond browser/runtime failure behavior.
+- There is no PWA installation/offline behavior, embed route, REST API, or MCP server.
 - There is no OpenAI/model call. Free text is stored but not interpreted or graded; reconstruction and transfer use explicit structured selections.
 - Signal City values, narrative, bilingual copy, and the school transfer fixture still require human subject-matter and fluent-language review.
 - Automated Playwright/axe checks ran in Chromium only. No manual NVDA, VoiceOver, forced-colors, 400% zoom, touch-device, or full WCAG 2.2 AA conformance audit has been completed.
 - Responsive CSS exists, but the mobile layout has not received a documented physical-device review.
+- The limited orbit camera is optional and progression uses DOM controls; pointer/touch camera ergonomics and canvas contrast still require manual review. Screenshot baselines are platform-specific (`chromium-win32`).
 - The in-app Evidence Manifest exists as a projection contract, but no immutable publishable evidence pack, checksummed raw artifact bundle, or one-command report renderer exists yet.
 - Hosting topology, authentication, Supabase, row-level security, rate limits, privacy notice, consent, telemetry, retention/deletion, and threat model remain unimplemented and undecided.
 - Deterministic FNV-1a IDs support replay/traceability but are not cryptographic integrity proofs and must not be used for security.
@@ -36,7 +39,7 @@ WrongWorlds does **not** claim that:
 
 ## Model-related limitations
 
-No model is used in Milestone 1. A later natural-language interpreter may fail on ambiguity, code-switching, spelling, dialect, indirect reasoning, prompt injection, or model drift. Structured Outputs constrain shape, not truth. The current editable structured selections must remain the deterministic completion path.
+No model is used through Milestone 2. A later natural-language interpreter may fail on ambiguity, code-switching, spelling, dialect, indirect reasoning, prompt injection, or model drift. Structured Outputs constrain shape, not truth. The current editable structured selections must remain the deterministic completion path.
 
 ## Data and evidence limitations
 

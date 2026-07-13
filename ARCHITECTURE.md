@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **MVP architecture baseline with Milestone 1 vertical foundation implemented**. Locked boundaries are identified below; internal module layout remains reversible.
+Status: **MVP architecture baseline with Milestone 2 immersive parity implemented**. Locked boundaries are identified below; internal module layout remains reversible.
 
 ## Architectural goals
 
@@ -14,8 +14,11 @@ Status: **MVP architecture baseline with Milestone 1 vertical foundation impleme
 
 ```mermaid
 flowchart TB
-    Learner["Learner"] --> UI["Accessible 2D Experience<br/>Next.js + React"]
-    UI --> Store["Zustand orchestration"]
+    Learner["Learner"] --> Immersive["Immersive diorama<br/>R3F + Three.js"]
+    Learner --> Accessible["Accessible 2D Experience<br/>Next.js + React"]
+    Immersive --> Adapter["Typed parity adapter<br/>shared intents + read model"]
+    Accessible --> Adapter
+    Adapter --> Store["Zustand orchestration"]
     Store --> Learning["Learning Engine<br/>state machine + action rules"]
     Store --> Scenario["Signal City scenario adapter"]
     Scenario --> Simulation["Generic Simulation Engine<br/>pure manifest-driven functions"]
@@ -32,6 +35,8 @@ Implemented paths:
 - `src/core/learning/` consumes comparisons and observable actions, not sales formulas.
 - `src/core/evidence/` projects recorded session state; it does not infer missing evidence.
 - `src/experience/` and `src/i18n/` render/dispatch shared domain contracts.
+- `src/experience/adapters/experience-parity-adapter.ts` is the UI-to-domain bridge for both views. It delegates existing commands and experiments, and projects presentation-only state without causal arithmetic.
+- `src/experience/immersive/` is dynamically loaded, renders the adapter read model, and imports no simulation engine, manifest, state machine, or evidence rule implementation.
 - `src/integrations/contracts/` defines envelopes/read models without REST, MCP, or embed code.
 
 ## Target MVP system context and dependency direction
@@ -106,7 +111,7 @@ Owns:
 - Keyboard, screen-reader, reduced-motion, captions/transcripts, contrast, focus, and error UX.
 - PWA shell and offline-safe static content behavior in a later milestone.
 
-It dispatches typed commands and renders typed read models. It does not calculate sales, causal effects, fracture eligibility, or correctness. The Milestone 1 accessible 2D view is the primary experience; no immersive view exists yet.
+It dispatches typed commands and renders typed read models. It does not calculate sales, causal effects, fracture eligibility, or correctness. Milestone 2 makes the dynamically loaded immersive view primary on WebGL-capable devices. Accessible 2D remains a complete keyboard path and automatic fallback. View selection and WebGL capability are presentation state and never enter the learning action log.
 
 ### 4. Integration Layer — locked boundary
 

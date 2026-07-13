@@ -1,6 +1,6 @@
 # Domain Model
 
-Status: **Milestone 1 implemented baseline**. Authority boundaries remain locked; transport and persistence remain future work.
+Status: **Milestone 2 implemented baseline**. Authority boundaries remain locked; transport and persistence remain future work.
 
 ## Bounded contexts and source locations
 
@@ -14,6 +14,12 @@ Status: **Milestone 1 implemented baseline**. Authority boundaries remain locked
 | Scenario content | `src/scenarios/signal-city/` | Numeric truth, frames, interventions, experiment and transfer fixtures |
 
 Simulation imports no React, Next.js, Zustand, localization, network, clock, randomness, learning, or evidence modules. Learning consumes typed comparisons but contains no sales arithmetic. Experience dispatches commands and renders observations; it does not own causal truth.
+
+## Experience parity contract
+
+`ExperienceIntent` wraps either an existing `LearningCommand` or a Signal City experiment ID. Both `accessibleExperienceAdapter` and `immersiveExperienceAdapter` call the same transition and experiment functions. `ExperienceReadModel` projects phase, logical clock, case/latest comparisons, world observation/state, presentation-only activity ratio, traceable evidence pieces, fracture eligibility, and completed evidence projections.
+
+The surface discriminator is presentational. Replaying the same intents through either adapter must produce canonical JSON equality for the `LearningSession`, ordered actions, experiments, fracture state, Evidence Card, and Evidence Manifest. Changing views never increments `logicalClock`.
 
 ## Scenario manifest
 
