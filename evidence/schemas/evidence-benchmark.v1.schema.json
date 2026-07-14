@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wrongworlds.local/schemas/evidence-benchmark.v1.schema.json",
+  "title": "WrongWorlds evidence benchmark raw run",
+  "type": "object",
+  "required": ["schemaVersion", "runId", "createdAt", "datasetVersion", "datasetHash", "results"],
+  "properties": {
+    "schemaVersion": { "const": "evidence-benchmark.v1" },
+    "runId": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "datasetVersion": { "type": "string", "minLength": 1 },
+    "datasetHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "results": { "type": "array" }
+  },
+  "additionalProperties": true
+}

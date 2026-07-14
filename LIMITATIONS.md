@@ -1,6 +1,6 @@
 # Limitations and Non-Claims
 
-Status: Milestone 3 build limitations. These are not release claims for the full MVP.
+Status: Milestone 4 build limitations. These are not release claims for the full MVP.
 
 ## What the product does not claim
 
@@ -32,7 +32,7 @@ WrongWorlds does **not** claim that:
 - Automated Playwright/axe checks ran in Chromium only. No manual NVDA, VoiceOver, forced-colors, 400% zoom, touch-device, or full WCAG 2.2 AA conformance audit has been completed.
 - Responsive CSS exists, but the mobile layout has not received a documented physical-device review.
 - The limited orbit camera is optional and progression uses DOM controls; pointer/touch camera ergonomics and canvas contrast still require manual review. Screenshot baselines are platform-specific (`chromium-win32`).
-- The in-app Evidence Manifest exists as a projection contract, but no immutable publishable evidence pack, checksummed raw artifact bundle, or one-command report renderer exists yet.
+- The evidence pack is local and repository-backed; it is not signed, independently hosted, externally audited, or protected by cryptographic attestations. The archive artifact route is a strict read-only allowlist, not a general public API.
 - Hosting topology, authentication, Supabase, row-level security, rate limits, privacy notice, consent, telemetry, retention/deletion, and threat model remain unimplemented and undecided.
 - Deterministic FNV-1a IDs support replay/traceability but are not cryptographic integrity proofs and must not be used for security.
 - There has been no learner research, controlled study, psychometric validation, production deployment, or production security assessment.
@@ -41,11 +41,17 @@ WrongWorlds does **not** claim that:
 
 The language interpreter may fail on ambiguity, code-switching, spelling, dialect, indirect reasoning, prompt injection, or model drift. Structured Outputs constrain shape, not truth. Fixture mode is intentionally simple keyword/phrase matching and is not a proxy evaluation of GPT-5.6. Provider retry is bounded, but there is no circuit breaker, quota UI, moderation workflow, consent flow, retention policy, or production telemetry. The current structured selections and recorded comparisons remain the deterministic completion path.
 
+No live model benchmark is committed because the implementation environment had neither `OPENAI_API_KEY` nor `OPENAI_MODEL`. The archive therefore marks live quality, bilingual alignment, latency, tokens, and cost as pending. The 80-example corpus is small, synthetic, team-authored, and not independently annotated; its frozen holdout is visible to maintainers. Acceptable alternatives reduce false penalties for ambiguity but can create leakage if widened after results, so v1 changes require a new dataset version.
+
+The deterministic transfer benchmark found two false positives (`transfer-017` and `transfer-018`): irrelevant but sufficiently long prose combined with correct structured choices and a controlled action passes the current observable rubric. This is preserved as a known semantic limitation, not hidden or repaired by keyword rules. The other 28 scripted expectations matched. The benchmark does not establish behavior on real learner language.
+
 Input/output hashes prove only that the local code hashed particular serialized values; they are not signatures or provider attestations. Live calls request `store: false`, but a production privacy/legal review is still required before sending learner text externally.
 
 ## Data and evidence limitations
 
 Signal City data is synthetic and deterministic. It deliberately removes noise and many real-world complications to isolate a concept; it is not a realistic estimator of campaign effectiveness. Future demo traces are not automatically representative of learners. Evidence artifacts may demonstrate that software followed rules, not that those rules are educationally valid.
+
+The pilot folder contains protocol, consent/privacy language, an empty response template, and descriptive analysis code only. No participants were recruited, no response data exists, and no pilot or efficacy result is claimed. Ethics/privacy/legal and independent bilingual review remain required before recruitment or a live public study.
 
 ## Release disclosure checklist
 

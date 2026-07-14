@@ -1,6 +1,6 @@
 # Reproducible Evidence Plan
 
-Purpose: let a judge or maintainer reproduce every product-quality claim from raw artifacts. Milestone 1 implements a versioned in-product evidence manifest and automated test outputs; a publishable immutable evidence pack remains future work. Exact executed results belong in `BUILD_LOG.md`.
+Purpose: let a judge or maintainer reproduce every product-quality claim from raw artifacts. Milestone 4 implements the first repository-backed publishable evidence pack, while exact executed validation results remain in `BUILD_LOG.md`.
 
 ## Claim policy
 
@@ -24,39 +24,43 @@ Purpose: let a judge or maintainer reproduce every product-quality claim from ra
 
 There are `2 × 2 × 2 = 8` valid Signal City states (`campaign`, `festival`, `district`). This is a specification count. Actual enumeration results are reported only after the tests execute.
 
-## Planned evidence pack layout
+## Implemented Milestone 4 evidence layout
 
 ```text
 evidence/
   README.md
-  manifest.json
-  environment.json
-  raw/
-    simulation-fixtures.jsonl
-    unit-tests.xml
-    playwright-results.json
-    accessibility-axe.json
-    accessibility-manual.json
-    api-contract-results.json
-    ai-validation-fixtures.jsonl
+  archive-manifest.json
+  datasets/
+    belief-benchmark.v1.jsonl
+    transfer-benchmark.v1.jsonl
+    DATASET_CARD.md
+  runs/
+    ai-fixture-baseline-v1.json
+    transfer-baseline-v1.json
+  reports/
+    *.json
+    *.csv
+    *.md
+  plots/
+    *.svg
+  replays/
+    session-replays.v1.jsonl
   scripts/
-    verify-manifest.ts
-    compute-metrics.ts
-    render-plots.ts
-  derived/
-    metrics.json
-    tables/
-    plots/
-  logs/
-    reproduce.log
-    commands.jsonl
+    run-ai-benchmark.ts
+    run-transfer-benchmark.ts
+    run-replays.ts
+    build-report.ts
+    validate-evidence.ts
+    analyze-pilot.ts
+  schemas/
+  pilot/
 ```
 
-This publishable directory is planned and not yet created. Milestone 1 already exposes the `EvidenceManifest@1.0.0` contract in `src/core/evidence/` and Playwright writes ignored local JSON results under `test-results/`.
+`npm run evidence:verify` validates the implemented directory offline and `/evidence` exposes only paths allowlisted by `archive-manifest.json`. The committed AI artifact is fixture-only; live evidence remains explicitly pending.
 
 ## Raw artifact requirements
 
-`manifest.json` records evidence schema version, repository commit, dirty-worktree flag, UTC generation time, world/engine/learning-policy/schema versions, runtime/package manager versions, commands, file SHA-256 hashes, and declared exclusions. It never hides failed commands.
+Raw run artifacts record evidence schema, unique run ID, UTC generation time, model/mode, prompt/schema/dataset versions, dataset hash, bounded-run configuration, outcomes, validation failures, latency/retries, and usage/cost status where available. They never hide failed examples.
 
 Raw artifacts must be machine-readable, append-only for a run, and contain stable test/event IDs. Interaction traces used publicly must be synthetic or de-identified under an approved policy. Secrets, auth tokens, unrestricted learner prose, raw private prompts, and database connection information are prohibited.
 
@@ -64,7 +68,7 @@ Logs use JSON Lines with UTC ISO timestamps, command/test ID, build SHA, tool ve
 
 ## Metric computation rules
 
-- Scripts read only `raw/` plus the manifest and write only `derived/` and reproduction logs.
+- Report scripts read only versioned datasets and raw run artifacts, then write named projections under `reports/` and `plots/`.
 - Denominators include failures and explicitly identify skipped/missing cases.
 - Use counts and named outcomes; percentages always include numerator and denominator.
 - Sort inputs before aggregation and canonicalize JSON for stable hashing.
@@ -85,16 +89,16 @@ Every plot includes title, axis labels/units, legend, sample/source description,
 
 ## Reproduction protocol
 
-After implementation, a single documented command should:
+The implemented single offline command, `npm run evidence:verify`:
 
 1. Verify a clean, pinned environment and manifest prerequisites.
 2. Run unit, invariant, integration, accessibility automation, and end-to-end suites.
-3. Export raw results without overwriting prior published packs.
-4. Compute metrics and render plots/tables.
-5. Hash all artifacts and verify cross-references.
-6. Exit non-zero if a command fails, an input is missing, a hash differs, or a derived claim lacks provenance.
+3. Validates append-only raw artifacts and reruns deterministic transfer/replay projections.
+4. Recomputes metrics and renders reports/plots in memory.
+5. Verifies byte equality and every public metric source path.
+6. Exits non-zero if an input is missing, a hash differs, a report drifts, a credential-like value appears, or a claim lacks provenance.
 
-The exact command is selected during implementation and recorded in `evidence/README.md`; this document does not pretend it exists yet.
+Live collection remains a separate, explicit command because it requires credentials and a cost/request bound. See `evidence/README.md`.
 
 ## Learning-evidence boundary
 

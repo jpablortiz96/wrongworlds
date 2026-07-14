@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "evidence-report.v1",
+  "reportType": "transfer_rubric",
+  "generatedFromRunId": "transfer-baseline-v1",
+  "generatedFromDatasetVersion": "transfer-benchmark.v1",
+  "verificationStatus": "verified",
+  "limitation": "This scripted benchmark tests observable transfer-rule behavior. It is not a learner study or efficacy result.",
+  "metrics": {
+    "runId": "transfer-baseline-v1",
+    "examples": 30,
+    "confusionMatrix": {
+      "truePositive": 10,
+      "trueNegative": 18,
+      "falsePositive": 2,
+      "falseNegative": 0
+    },
+    "accuracy": 0.9333333333333333,
+    "falsePositiveRate": 0.1,
+    "falseNegativeRate": 0,
+    "failedExampleIds": [
+      "transfer-017",
+      "transfer-018"
+    ]
+  }
+}

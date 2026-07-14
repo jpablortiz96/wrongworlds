@@ -4,7 +4,7 @@ WrongWorlds turns a misconception into an explorable world. Instead of telling a
 
 ## Current repository state
 
-**Milestone 3 is an executable AI-assisted, deterministic learning slice.** Signal City now includes immersive and accessible views of a shared Belief Constellation, schema-bound bilingual interpretation, deterministic evidence reconciliation, and a genuine Bloom Station transfer investigation. AI mirrors language; local engines still own every value, unlock, evidence label, and success decision. Fixture mode makes the complete judging path reproducible without credentials.
+**Milestone 4 is an executable, evidence-backed deterministic learning slice.** Signal City includes immersive and accessible views of a shared Belief Constellation, schema-bound bilingual interpretation, deterministic reconciliation, Bloom Station transfer, and a raw-first evidence archive. AI mirrors language; local engines still own every value, unlock, evidence label, and success decision. Fixture mode makes the judging path reproducible without credentials, but is explicitly not presented as live model quality.
 
 ## Five-minute review path
 
@@ -13,7 +13,7 @@ WrongWorlds turns a misconception into an explorable world. Instead of telling a
 3. Read `docs/signal-city-spec.md` for the deterministic causal truth and test oracles.
 4. Read `ARCHITECTURE.md` for layer boundaries and the system diagram.
 5. Read `docs/golden-path.md` for the intended learner demonstration.
-6. Read `EVIDENCE_PLAN.md` and `LIMITATIONS.md` for reproducibility and honest non-claims.
+6. Open `/evidence`, then read `evidence/README.md` and `LIMITATIONS.md` for raw artifacts, reproduction, and honest non-claims.
 
 ## What is locked
 
@@ -28,7 +28,7 @@ WrongWorlds turns a misconception into an explorable world. Instead of telling a
 
 The opening observation moves from inland/no campaign/no festival at 100 sales units to coastal/campaign/festival at 170. The `+70` change combines campaign `+10`, festival `+40`, and coastal district `+20`. A controlled comparison shows the campaign contributed, but the temporal difference alone cannot estimate that contribution or establish it as the primary cause. The complete manifest and test oracles live in `docs/signal-city-spec.md`.
 
-## How to evaluate Milestone 3
+## How to evaluate Milestone 4
 
 - Run `npm install`, `npm run dev`, and open `http://localhost:3000`.
 - Complete the golden path using only the keyboard; confirm the fixture indicator, watch the constellation respond to recorded comparisons, revise meaningfully, and complete Bloom Station.
@@ -37,6 +37,10 @@ The opening observation moves from inland/no campaign/no festival at 100 sales u
 - Repeat identical interventions and verify identical results.
 - Inspect the Evidence Card: every statement should cite an action/fact, and no mastery score should appear.
 - Run `npm run verify` to execute lint, typecheck, unit tests, production build, Playwright keyboard tests, reduced-motion verification, and axe scans.
+- Open `/evidence`; verify three committed records are marked verified and the absent live run is marked pending. Follow any visible metric to its raw/report source.
+- Run `npm run evidence:verify`; it must validate 80 belief examples, 30 transfer sessions, 10 replays, two raw runs, generated report equality, archive references, and credential scanning offline.
+
+The committed fixture run evaluates all 80 belief examples but only proves pipeline operation. The deterministic transfer benchmark records 10 true positives, 18 true negatives, 2 false positives, and 0 false negatives; the two irrelevant-prose failures remain visible in raw evidence. No learner pilot has been run.
 
 For a live provider demonstration set `OPENAI_API_KEY` and `OPENAI_MODEL`. A provider failure is visible and retryable; it never silently changes to fixture mode. See `docs/AI_ROLE.md` and `docs/PROMPT_CONTRACTS.md`.
 

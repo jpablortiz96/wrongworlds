@@ -1,0 +1,6 @@
+{
+  "version": "pricing.v1",
+  "currency": "USD",
+  "basis": "per_million_tokens",
+  "models": {}
+}

@@ -161,6 +161,19 @@ It translates protocols to application commands/queries. Milestone 1 implements 
 - Embed messages use namespaced types and a protocol version.
 - Evidence exports are immutable, manifest-driven bundles.
 
+### Milestone 4 evidence pipeline
+
+The evidence package is an offline evaluation and publication pipeline, not a fifth source of product truth:
+
+1. Versioned JSONL datasets contain synthetic inputs and human-authored reference labels. Development and frozen holdout membership are explicit.
+2. Thin CLI runners call the production belief interpreter and Bloom transfer implementation. Live AI mode is opt-in, bounded, server-side, `store: false`, and has no fixture fallback.
+3. Every invocation writes one new schema-valid raw artifact. Existing run files are never overwritten.
+4. Pure metric functions derive per-field language metrics, risk checks, confusion matrices, stability measures, latency, retries, and usage. No opaque combined score is computed.
+5. Reports, CSV tables, and SVG plots are regenerated from raw artifacts. `evidence:verify` recalculates them offline and rejects mismatches or untraceable public references.
+6. The server-rendered `/evidence` archive reads a committed manifest that points only to verified raw/report artifacts. Missing live evidence is rendered as pending.
+
+Benchmark code may observe integration diagnostics, but it cannot mutate a learning session or replace deterministic reconciliation. Replays rebuild session/card projections from recorded actions and verify provenance; they do not manufacture learner events.
+
 ## Quality gates
 
 | Boundary | Required verification |

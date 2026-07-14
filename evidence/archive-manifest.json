@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "evidence-archive.v1",
+  "title": "WrongWorlds Evidence Archive",
+  "datasets": [
+    { "id": "belief-benchmark.v1", "path": "evidence/datasets/belief-benchmark.v1.jsonl", "examples": 80, "en": 40, "es": 40, "development": 60, "holdout": 20, "holdoutStatus": "frozen" },
+    { "id": "transfer-benchmark.v1", "path": "evidence/datasets/transfer-benchmark.v1.jsonl", "examples": 30 }
+  ],
+  "collections": [
+    {
+      "id": "belief-fixture",
+      "title": "Belief pipeline fixture baseline",
+      "verificationStatus": "verified",
+      "runId": "ai-fixture-baseline-v1",
+      "mode": "fixture",
+      "model": "fixture-belief-v1",
+      "promptVersion": "belief-model.v1",
+      "rawPath": "evidence/runs/ai-fixture-baseline-v1.json",
+      "reportPath": "evidence/reports/ai-fixture-baseline-v1.json",
+      "markdownPath": "evidence/reports/ai-fixture-baseline-v1.md",
+      "plotPath": "evidence/plots/ai-fixture-baseline-v1.svg",
+      "limitation": "Fixture mode verifies dataset, schema, runner, and report plumbing. It is not evidence of live model quality.",
+      "metrics": [
+        { "label": "Examples", "value": 80, "sourcePath": "metrics.overall.examples" },
+        { "label": "Acceptable cause match", "value": 0.8947368421052632, "sourcePath": "metrics.overall.causeAcceptableMatch" },
+        { "label": "EN / ES absolute delta", "value": 0.05263157894736836, "sourcePath": "metrics.bilingualDelta.causeAcceptableMatch" }
+      ]
+    },
+    {
+      "id": "belief-live",
+      "title": "Live belief interpretation",
+      "verificationStatus": "pending",
+      "mode": "live",
+      "limitation": "No committed live run exists. Run the bounded live command with explicit credentials; fixture results are never substituted."
+    },
+    {
+      "id": "transfer",
+      "title": "Bloom transfer rubric",
+      "verificationStatus": "verified",
+      "runId": "transfer-baseline-v1",
+      "mode": "deterministic",
+      "rawPath": "evidence/runs/transfer-baseline-v1.json",
+      "reportPath": "evidence/reports/transfer-baseline-v1.json",
+      "markdownPath": "evidence/reports/transfer-baseline-v1.md",
+      "plotPath": "evidence/plots/transfer-baseline-v1.svg",
+      "limitation": "Scripted sessions test observable rubric behavior; they are not a learner study. Two irrelevant-text cases expose a known semantic false-positive limitation.",
+      "metrics": [
+        { "label": "Scripted sessions", "value": 30, "sourcePath": "metrics.examples" },
+        { "label": "False positives", "value": 2, "sourcePath": "metrics.confusionMatrix.falsePositive" },
+        { "label": "False negatives", "value": 0, "sourcePath": "metrics.confusionMatrix.falseNegative" }
+      ]
+    },
+    {
+      "id": "session-replays",
+      "title": "Deterministic session replays",
+      "verificationStatus": "verified",
+      "mode": "deterministic",
+      "reportPath": "evidence/reports/session-replays-v1.json",
+      "limitation": "Synthetic replay fixtures verify event-to-card traceability and cannot establish durable learning.",
+      "metrics": [
+        { "label": "Journeys replayed", "value": 10, "sourcePath": "fixtureCount" }
+      ]
+    }
+  ]
+}

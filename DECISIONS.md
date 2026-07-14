@@ -112,6 +112,18 @@ Short ADRs record consequential decisions. Status values are `Accepted (locked)`
 - Consequence: AI can mirror language and phrase non-leading summaries. It cannot calculate outcomes, choose successful comparisons, unlock fracture, mutate `LearningSession`, or decide transfer success. Both experience surfaces consume the same AI and transfer read models.
 - Verification: schema/fixture validation, bilingual and ambiguous fixtures, provider failure/recovery, deterministic reconciliation, false-positive prevention, Bloom invariants/rubric tests, cross-view equality, and fixture-mode E2E.
 
+## ADR-016 — Raw-first, versioned benchmark evidence
+
+- Status: **Accepted (reversible)** — 2026-07-14; approved as part of Milestone 4.
+- Decision: Evidence benchmarks use versioned human labels, an explicitly frozen holdout split, append-only raw run artifacts, and deterministic report generation. Public summaries are projections of committed, schema-valid raw artifacts and carry their run ID, verification status, model/mode, prompt/schema versions, and source paths.
+- Reference authority: Human-authored labels are the language-evaluation reference. The Simulation and Learning engines remain the reference for world facts, transfer outcomes, and replay invariants. A model never evaluates its own correctness.
+- Live boundary: `live` mode requires explicit `OPENAI_API_KEY` and `OPENAI_MODEL`, sends `store: false`, enforces a configurable example or verified-cost limit, and fails visibly on missing credentials or malformed responses. It never falls back to fixture mode. Fixture results verify plumbing only and cannot support a model-quality claim.
+- Holdout policy: A dataset version fixes IDs, inputs, labels, acceptable alternatives, and split membership. Prompt changes after viewing holdout results require a new prompt version; changes to holdout contents or acceptable alternatives require a new dataset version. Repository visibility is not secrecy, so this is a process control rather than a blind external evaluation.
+- Cost policy: Price estimates are produced only from an explicitly versioned pricing configuration and provider-reported usage. Unknown models or incomplete usage remain `unresolved`; no price is inferred.
+- Privacy: Benchmark inputs are synthetic and versioned. Artifacts contain hashes and sanitized structured outputs, not credentials, request headers, or unrestricted private learner text. Pilot artifacts use anonymized IDs and no unnecessary personal data.
+- Consequence: `/evidence` can display only verified committed artifacts. In the absence of a committed live run it must say `pending`, while deterministic transfer and fixture infrastructure results may be shown with their limitations. No aggregate mastery or efficacy score is introduced.
+- Verification: dataset/schema validation, split-isolation tests, append-only and budget guards, missing-credential/no-fallback tests, metric arithmetic, raw-to-report regeneration, transfer confusion matrix checks, replay traceability, and archive pending/verified states.
+
 ## Open human decisions
 
 - Production hosting topology, Supabase region, and data retention/deletion policy.

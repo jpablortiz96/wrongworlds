@@ -1,6 +1,6 @@
 # AI Role and Authority
 
-Status: **Milestone 3 contract**. This document supplements the binding authority boundaries in `PRODUCT_CONSTITUTION.md` and ADR-015.
+Status: **Milestone 4 contract**. This document supplements the binding authority boundaries in `PRODUCT_CONSTITUTION.md`, ADR-015, and ADR-016.
 
 ## What GPT-5.6 does
 
@@ -20,7 +20,7 @@ Status: **Milestone 3 contract**. This document supplements the binding authorit
 
 ## Runtime modes
 
-`AI enabled` requires both `OPENAI_API_KEY` and `OPENAI_MODEL`. Calls occur only in a server action, use the Responses API with Structured Outputs, request `store: false`, have a bounded timeout and at most one SDK retry, and validate the parsed result again with Zod.
+`AI enabled` requires both `OPENAI_API_KEY` and `OPENAI_MODEL`. Calls occur only server-side, use the Responses API with Structured Outputs, request `store: false`, have a bounded timeout and at most one explicit application retry, and validate the parsed result again with Zod. SDK retries are disabled so evidence can report the actual retry count.
 
 If either variable is missing, the application uses visibly labeled deterministic fixture mode. Fixture mode is intended for tests, offline demos, and reproducible judging. An API error in enabled mode is shown as recoverable and does not silently switch modes or erase deterministic work.
 
@@ -33,3 +33,11 @@ The existing `LearningSession` stores the original belief and reflection because
 The BeliefModel is an interpretation, not ground truth. `ReasoningChangeMap` combines initial/revised models with experiment records. Only recorded controlled comparisons can support isolated-effect claims. Missing comparisons remain `not_yet_tested` or `unresolved`; model confidence cannot promote them.
 
 Official implementation references: [Structured model outputs](https://developers.openai.com/api/docs/guides/structured-outputs) and [GPT-5.6 Sol](https://developers.openai.com/api/docs/models/gpt-5.6-sol).
+
+## Evaluation authority
+
+`belief-benchmark.v1` compares schema-bound fields with human-authored labels and predeclared acceptable alternatives. The model does not evaluate itself. Ambiguity honesty, exact/acceptable field matches, set precision/recall/F1, bilingual deltas, injection containment, failures, latency, retries, and token usage are reported separately; there is no combined quality or mastery score.
+
+The development/holdout split is process-frozen, not secret. Looking at holdout results and then changing the prompt requires a new prompt version. Changing a holdout input, label, membership, or acceptable alternative requires a new dataset version. Fixture results validate plumbing only. Live results, when present, measure language-contract behavior and operations—not learning.
+
+The benchmark live command requires credentials independently of the application runtime resolver and cannot fall back to fixture. Provider usage drives token totals. Cost remains unresolved unless the exact model has a verified versioned pricing entry.

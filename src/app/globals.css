@@ -65,6 +65,58 @@ button {
   color: #10121a;
 }
 
+.archiveShell { min-height: 100vh; background: radial-gradient(circle at 72% 0%, rgba(103, 232, 249, 0.08), transparent 28rem), var(--night); }
+.archiveHeader, .archiveMain { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+.archiveHeader { display: flex; justify-content: space-between; align-items: center; padding: 2rem 0 1.4rem; border-bottom: 1px solid var(--line); }
+.archiveBrand { color: var(--ivory); font-family: Georgia, serif; font-size: 1.7rem; text-decoration: none; }
+.archiveLanguages { display: flex; gap: .35rem; padding: .25rem; border: 1px solid var(--line); border-radius: 999px; }
+.archiveLanguages a { min-width: 2.8rem; padding: .45rem .65rem; border-radius: 999px; color: var(--muted); text-align: center; text-decoration: none; font-weight: 800; }
+.archiveLanguages a[aria-current="page"] { background: var(--ivory); color: var(--night); }
+.archiveMain { padding: 4rem 0 5rem; }
+.archiveHero { display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; padding: 2rem 0 5rem; }
+.archiveIndex { color: var(--coral); font-weight: 800; letter-spacing: .18em; }
+.archiveHero h1 { margin: 0; max-width: 12ch; font: 500 clamp(3.2rem, 9vw, 7.2rem)/.92 Georgia, serif; letter-spacing: -.07em; }
+.archiveHero div > p { max-width: 64ch; margin-top: 2rem; color: var(--muted); font-size: 1.12rem; }
+.archiveSection { padding: 3rem 0; border-top: 1px solid var(--line); }
+.archiveSectionHeading { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2rem; }
+.archiveSectionHeading span { color: var(--cyan); font-weight: 800; }
+.archiveSectionHeading h2, .archiveMethod h2, .archiveLimits h2 { margin: 0; font: 500 clamp(1.8rem, 4vw, 3rem) Georgia, serif; }
+.datasetGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.archiveDataset { padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: rgba(18, 34, 47, .58); }
+.archiveDataset > p:first-child, .archiveRecordTop p { margin: 0; color: var(--cyan); font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.archiveDataset h3, .archiveRecord h3 { margin: .3rem 0 1rem; font-size: 1.25rem; }
+.archiveDataset a, .archiveSources a, .archiveHome { color: var(--cyan); overflow-wrap: anywhere; }
+.archiveDataset > a { display: block; margin-top: .8rem; }
+.archiveTag { display: inline-block; margin: .5rem 0 1rem; padding: .3rem .65rem; border: 1px solid var(--violet); border-radius: 999px; color: var(--violet); font-size: .78rem; font-weight: 800; }
+.archiveRecords { display: grid; gap: 1rem; }
+.archiveRecord { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-left: 4px solid var(--cyan); border-radius: var(--radius-md); background: linear-gradient(125deg, rgba(19, 36, 50, .88), rgba(13, 25, 37, .72)); }
+.archiveRecord--pending { border-left-color: var(--coral); }
+.archiveRecordTop { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+.archiveStatus { padding: .35rem .7rem; border: 1px solid currentColor; border-radius: 999px; color: var(--success); font-size: .78rem; font-weight: 800; text-transform: uppercase; }
+.archiveRecord--pending .archiveStatus { color: var(--coral); }
+.archiveRun { color: var(--muted); }
+.archiveMetrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1px; margin: 1.5rem 0; background: var(--line); border: 1px solid var(--line); }
+.archiveMetrics div { padding: 1rem; background: var(--night-raised); }
+.archiveMetrics dt { color: var(--muted); font-size: .82rem; }
+.archiveMetrics dd { margin: .2rem 0 0; font: 500 1.7rem Georgia, serif; }
+.archiveLimitation { max-width: 78ch; color: var(--muted); }
+.archiveSources { display: flex; flex-wrap: wrap; gap: .75rem 1.2rem; align-items: center; padding-top: 1rem; border-top: 1px solid var(--line); }
+.archiveMethod { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 3rem 0; padding: clamp(1.5rem, 4vw, 3rem); border-radius: var(--radius-lg); background: #e9e4d6; color: #111a22; }
+.archiveMethod .kicker { color: #12697a; }
+.archiveMethod code { display: block; max-width: 100%; padding: .8rem; border-radius: .6rem; background: #111a22; color: var(--cyan); overflow-wrap: anywhere; white-space: pre-wrap; }
+.archiveLimits { max-width: 78ch; padding: 2rem 0 3rem; }
+.archiveLimits p { color: var(--muted); }
+.archiveHome { display: inline-block; padding: .7rem 0; font-weight: 800; }
+
+@media (max-width: 700px) {
+  .archiveMain { padding-top: 2rem; }
+  .archiveHero { grid-template-columns: 1fr; padding-bottom: 3rem; }
+  .archiveHero h1 { font-size: clamp(3rem, 17vw, 5.4rem); }
+  .datasetGrid, .archiveMethod { grid-template-columns: 1fr; }
+  .archiveMetrics { grid-template-columns: 1fr; }
+  .archiveRecordTop { align-items: flex-start; flex-direction: column; }
+}
+
 .skipLink {
   position: fixed;
   z-index: 100;

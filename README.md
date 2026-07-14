@@ -2,7 +2,7 @@
 
 > Don’t tell learners why they’re wrong. Let them explore a world where their wrong answer is right.
 
-WrongWorlds is a gamified Data & AI Literacy platform for OpenAI Build Week 2026. **Milestone 3: Make the World Think Back** is executable: learner explanations become a bilingual Belief Constellation, deterministic evidence reshapes it, and Bloom Station tests transfer without giving AI authority over causal truth.
+WrongWorlds is a gamified Data & AI Literacy platform for OpenAI Build Week 2026. **Milestone 4: Turn the Thesis into Evidence** is executable: the bilingual Belief Constellation and deterministic Bloom transfer flow now have a raw-first, reproducible evidence pack and a public read-only archive without giving AI authority over causal truth.
 
 ## Run locally
 
@@ -32,10 +32,11 @@ npm run test:coverage
 npm run build
 npx playwright install chromium chromium-headless-shell
 npm run test:e2e
+npm run evidence:verify
 npm run verify
 ```
 
-## Implemented through Milestone 3
+## Implemented through Milestone 4
 
 - Next.js App Router, React, strict TypeScript, CSS, and Zustand client orchestration.
 - `ScenarioManifest@1.0.0` with runtime validation.
@@ -53,6 +54,13 @@ npm run verify
 - Bloom Station `ScenarioManifest@1.0.0`: growth `80→142`, with irrigation `+12`, rainfall `+32`, and glasshouse zone `+18`; transfer success is a pure action-based rubric.
 - Protocol-neutral Integration Layer contracts without public endpoints.
 - Vitest unit/invariant/boundary tests and Playwright E2E/axe checks.
+- A manually labeled `belief-benchmark.v1` corpus with 80 synthetic examples (40 EN, 40 ES; 60 development, 20 frozen holdout), risk cases, rationales, and predeclared acceptable alternatives.
+- Append-only fixture/live runners, explicit live credential and request/cost guards, raw provenance/usage capture, deterministic JSON/CSV/Markdown/SVG report generation, and offline arithmetic/reference verification.
+- A 30-session deterministic transfer benchmark and 10 end-to-end session/card replays that call existing production rules rather than duplicate them.
+- A bilingual `/evidence` museum archive that exposes only allowlisted committed artifacts and reports live evidence as pending.
+- An exploratory 8–12 adult pilot protocol, privacy/consent text, empty response template, and descriptive analysis script; no pilot result is claimed.
+
+Current source artifacts are [documented here](evidence/README.md). The committed AI run is fixture-only and must not be read as model quality. The committed transfer matrix retains two known irrelevant-prose false positives. Run `npm run evidence:verify` to reproduce every public metric from raw files.
 
 ## Intentionally not implemented
 
@@ -87,7 +95,8 @@ The AI and transfer additions preserve that direction: `src/core/ai/` performs p
 | [`EVIDENCE_PLAN.md`](EVIDENCE_PLAN.md) | Reproducible evidence policy |
 | [`DECISIONS.md`](DECISIONS.md) | ADRs, including the causal correction |
 | [`BUILD_LOG.md`](BUILD_LOG.md) | Actual commands and results |
+| [`evidence/README.md`](evidence/README.md) | Raw runs, reproducible commands, datasets, reports, and non-claims |
 
-## Recommended next milestone — not started
+## Recommended next step — not started
 
-**Milestone 4: Accessibility, privacy, and live-model evaluation hardening.** Run manual screen-reader/zoom/forced-colors/device checks, bilingual human review, prompt-injection and privacy review, and a labeled live GPT-5.6 evaluation set. Do not start persistence or broad platform features in that pass.
+Run the bounded live holdout with the exact intended model snapshot, then conduct independent bilingual label review before changing any prompt or holdout record. Do not start persistence or broad platform features in that pass.

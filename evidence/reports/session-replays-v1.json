@@ -1,0 +1,295 @@
+{
+  "schemaVersion": "session-replay-report.v1",
+  "fixtureCount": 10,
+  "results": [
+    {
+      "id": "replay-01",
+      "signalPhase": "evidence_card",
+      "bloomState": "complete_supported",
+      "aiState": "fixture",
+      "signalActionIds": [
+        "act-fnv1a-09c6a6ab",
+        "act-fnv1a-ecc80a86",
+        "act-fnv1a-7f61a9f2",
+        "act-fnv1a-7ccdb138",
+        "act-fnv1a-88f82984",
+        "act-fnv1a-73a28237",
+        "act-fnv1a-a5e0eb37",
+        "act-fnv1a-72e4bd0d",
+        "act-fnv1a-b699422d"
+      ],
+      "bloomActionIds": [
+        "bloom-act-fnv1a-6d895cca",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-ce8f3a35"
+      ],
+      "evidenceCardCreated": true,
+      "recoveryAttempts": 1,
+      "checks": {
+        "uniqueActions": true,
+        "noPhantomComparisons": true,
+        "provenanceVisible": true,
+        "presentationStateExcluded": true,
+        "versionsVisible": true
+      }
+    },
+    {
+      "id": "replay-02",
+      "signalPhase": "evidence_card",
+      "bloomState": "complete_supported",
+      "aiState": "fixture",
+      "signalActionIds": [
+        "act-fnv1a-e7250274",
+        "act-fnv1a-d02ad280",
+        "act-fnv1a-be549356",
+        "act-fnv1a-db7cb185",
+        "act-fnv1a-e8595e88",
+        "act-fnv1a-41bacb47",
+        "act-fnv1a-3e9c40d5",
+        "act-fnv1a-eb6fb7d5"
+      ],
+      "bloomActionIds": [
+        "bloom-act-fnv1a-7f00e8f9",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-0f0e82b5"
+      ],
+      "evidenceCardCreated": true,
+      "recoveryAttempts": 1,
+      "checks": {
+        "uniqueActions": true,
+        "noPhantomComparisons": true,
+        "provenanceVisible": true,
+        "presentationStateExcluded": true,
+        "versionsVisible": true
+      }
+    },
+    {
+      "id": "replay-03",
+      "signalPhase": "evidence_card",
+      "bloomState": "complete_supported",
+      "aiState": "fixture",
+      "signalActionIds": [
+        "act-fnv1a-e45a74b9",
+        "act-fnv1a-895e844c",
+        "act-fnv1a-cb7be220",
+        "act-fnv1a-e59513f2",
+        "act-fnv1a-2c6d0829",
+        "act-fnv1a-4cc5d642",
+        "act-fnv1a-2d79c8f7",
+        "act-fnv1a-14e4f140"
+      ],
+      "bloomActionIds": [
+        "bloom-act-fnv1a-ac6de891",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-df2fb605",
+        "bloom-act-fnv1a-c1cd4af3"
+      ],
+      "evidenceCardCreated": true,
+      "recoveryAttempts": 1,
+      "checks": {
+        "uniqueActions": true,
+        "noPhantomComparisons": true,
+        "provenanceVisible": true,
+        "presentationStateExcluded": true,
+        "versionsVisible": true
+      }
+    },
+    {
+      "id": "replay-04",
+      "signalPhase": "world_lab",
+      "bloomState": "not_started",
+      "aiState": "fixture",
+      "signalActionIds": [
+        "act-fnv1a-e0373b52",
+        "act-fnv1a-e91ce056",
+        "act-fnv1a-126e246b"
+      ],
+      "bloomActionIds": [],
+      "evidenceCardCreated": true,
+      "recoveryAttempts": 1,
+      "checks": {
+        "uniqueActions": true,
+        "noPhantomComparisons": true,
+        "provenanceVisible": true,
+        "presentationStateExcluded": true,
+        "versionsVisible": true
+      }
+    },
+    {
+      "id": "replay-05",
+      "signalPhase": "evidence_card",
+      "bloomState": "complete_supported",
+      "aiState": "fixture",
+      "signalActionIds": [
+        "act-fnv1a-9e68d32f",
+        "act-fnv1a-09d5312a",
+        "act-fnv1a-ff51c475",
+        "act-fnv1a-8b6a0e63",
+        "act-fnv1a-5c8943a8",
+        "act-fnv1a-8bf9489c",
+        "act-fnv1a-efaf6874",
+        "act-fnv1a-38c8897e"
+      ],
+      "bloomActionIds": [
+        "bloom-act-fnv1a-c3a9a80c",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-39117927"
+      ],
+      "evidenceCardCreated": true,
+      "recoveryAttempts": 2,
+      "checks": {
+        "uniqueActions": true,
+        "noPhantomComparisons": true,
+        "provenanceVisible": true,
+        "presentationStateExcluded": true,
+        "versionsVisible": true
+      }
+    },
+    {
+      "id": "replay-06",
+      "signalPhase": "evidence_card",
+      "bloomState": "complete_supported",
+      "aiState": "fixture",
+      "signalActionIds": [
+        "act-fnv1a-5ea95178",
+        "act-fnv1a-1a8c399a",
+        "act-fnv1a-347d4bda",
+        "act-fnv1a-39c17c31",
+        "act-fnv1a-b3032d92",
+        "act-fnv1a-4d957e1b",
+        "act-fnv1a-708413a6",
+        "act-fnv1a-59b26fbb"
+      ],
+      "bloomActionIds": [
+        "bloom-act-fnv1a-49f51870",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-89b861e9"
+      ],
+      "evidenceCardCreated": true,
+      "recoveryAttempts": 1,
+      "checks": {
+        "uniqueActions": true,
+        "noPhantomComparisons": true,
+        "provenanceVisible": true,
+        "presentationStateExcluded": true,
+        "versionsVisible": true
+      }
+    },
+    {
+      "id": "replay-07",
+      "signalPhase": "rebuild",
+      "bloomState": "not_started",
+      "aiState": "fixture",
+      "signalActionIds": [
+        "act-fnv1a-6b49019d",
+        "act-fnv1a-b1f35297",
+        "act-fnv1a-8fd31417",
+        "act-fnv1a-592964f1",
+        "act-fnv1a-dcc223e4",
+        "act-fnv1a-e340bcc6"
+      ],
+      "bloomActionIds": [],
+      "evidenceCardCreated": true,
+      "recoveryAttempts": 1,
+      "checks": {
+        "uniqueActions": true,
+        "noPhantomComparisons": true,
+        "provenanceVisible": true,
+        "presentationStateExcluded": true,
+        "versionsVisible": true
+      }
+    },
+    {
+      "id": "replay-08",
+      "signalPhase": "evidence_card",
+      "bloomState": "complete_supported",
+      "aiState": "fixture",
+      "signalActionIds": [
+        "act-fnv1a-a3ded1e6",
+        "act-fnv1a-2ee9d7ca",
+        "act-fnv1a-7300ca64",
+        "act-fnv1a-86002c72",
+        "act-fnv1a-496b0945",
+        "act-fnv1a-9fbd057d",
+        "act-fnv1a-264c893f",
+        "act-fnv1a-06008061"
+      ],
+      "bloomActionIds": [
+        "bloom-act-fnv1a-222d2aaf",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-b5e1f5b5"
+      ],
+      "evidenceCardCreated": true,
+      "recoveryAttempts": 1,
+      "checks": {
+        "uniqueActions": true,
+        "noPhantomComparisons": true,
+        "provenanceVisible": true,
+        "presentationStateExcluded": true,
+        "versionsVisible": true
+      }
+    },
+    {
+      "id": "replay-09",
+      "signalPhase": "evidence_card",
+      "bloomState": "complete_unsupported",
+      "aiState": "fixture",
+      "signalActionIds": [
+        "act-fnv1a-9e6500d3",
+        "act-fnv1a-43f3cca5",
+        "act-fnv1a-e44131e9",
+        "act-fnv1a-983b44b2",
+        "act-fnv1a-68b1bc8c",
+        "act-fnv1a-38149ef0",
+        "act-fnv1a-b7771bab",
+        "act-fnv1a-863c9748"
+      ],
+      "bloomActionIds": [
+        "bloom-act-fnv1a-56d0c6d5",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-4c227209"
+      ],
+      "evidenceCardCreated": true,
+      "recoveryAttempts": 1,
+      "checks": {
+        "uniqueActions": true,
+        "noPhantomComparisons": true,
+        "provenanceVisible": true,
+        "presentationStateExcluded": true,
+        "versionsVisible": true
+      }
+    },
+    {
+      "id": "replay-10",
+      "signalPhase": "evidence_card",
+      "bloomState": "complete_supported",
+      "aiState": "fixture",
+      "signalActionIds": [
+        "act-fnv1a-3055b0ad",
+        "act-fnv1a-45279077",
+        "act-fnv1a-92f20dd1",
+        "act-fnv1a-e6252e86",
+        "act-fnv1a-ea3cf47b",
+        "act-fnv1a-5d1e88d2",
+        "act-fnv1a-15d7ccb1",
+        "act-fnv1a-c01dfeba"
+      ],
+      "bloomActionIds": [
+        "bloom-act-fnv1a-a3bc6320",
+        "bloom-act-fnv1a-77a23172",
+        "bloom-act-fnv1a-baecf48c",
+        "bloom-act-fnv1a-e90f1ff0",
+        "bloom-act-fnv1a-e6c421f5"
+      ],
+      "evidenceCardCreated": true,
+      "recoveryAttempts": 1,
+      "checks": {
+        "uniqueActions": true,
+        "noPhantomComparisons": true,
+        "provenanceVisible": true,
+        "presentationStateExcluded": true,
+        "versionsVisible": true
+      }
+    }
+  ]
+}

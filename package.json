@@ -15,7 +15,13 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "validate:ai-fixtures": "node scripts/validate-ai-fixtures.mjs",
-    "verify": "npm run lint && npm run typecheck && npm run validate:ai-fixtures && npm test && npm run build && npm run test:e2e"
+    "benchmark:ai": "tsx evidence/scripts/run-ai-benchmark.ts",
+    "benchmark:transfer": "tsx evidence/scripts/run-transfer-benchmark.ts",
+    "evidence:report": "tsx evidence/scripts/build-report.ts",
+    "evidence:replays": "tsx evidence/scripts/run-replays.ts",
+    "evidence:verify": "tsx evidence/scripts/validate-evidence.ts",
+    "pilot:analyze": "tsx evidence/scripts/analyze-pilot.ts",
+    "verify": "npm run lint && npm run typecheck && npm run validate:ai-fixtures && npm run evidence:verify && npm test && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "@react-three/drei": "10.7.7",
@@ -37,6 +43,7 @@
     "@vitest/coverage-v8": "4.1.10",
     "eslint": "9.39.5",
     "eslint-config-next": "16.2.10",
+    "tsx": "4.23.1",
     "typescript": "6.0.3",
     "vitest": "4.1.10"
   }

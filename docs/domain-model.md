@@ -181,3 +181,11 @@ There is no REST route, MCP server, embed protocol, authentication, or durable r
 Bloom Station is the single transfer exhibit. Its validated manifest owns baseline `80`, irrigation `+12`, wet rainfall `+32`, and glasshouse zone `+18`. `BloomTransferSession` uses reproducible `bloom-step-N` actions and requires a committed hypothesis, an irrigation-controlled comparison, a meaningful conclusion, and transparent conceptual selections. Its success predicate is pure and never calls the language model.
 
 `Milestone3EvidenceCard@3.0.0` is a companion projection over the existing evidence contract. It distinguishes original prose from interpretation, records AI/fixture provenance, reasoning change, Bloom actions/result, limitations, and Signal/Bloom/scenario/engine/policy versions without mutating the base session.
+
+## Milestone 4 benchmark companions
+
+`BeliefBenchmarkExample` and `TransferBenchmarkExample` are versioned, runtime-validated evidence inputs. Human labels and acceptable ambiguity alternatives belong to the belief example; observable action sequences and human expected terminal states belong to the transfer example. Split membership is data, not inferred by the runner.
+
+`AiBenchmarkRun@evidence-benchmark.v1` and `TransferBenchmarkRun@evidence-benchmark.v1` are append-only raw envelopes. They pin run/dataset IDs and hashes; AI runs also pin mode, configured model, prompt/output-schema/pricing versions, repeat and budget settings, per-example latency/retry/usage, sanitized structured output, parsed output, validation failures, and cost resolution state. System timestamps identify runs but never determine a simulation or learning result.
+
+Reports are pure projections of raw runs plus the exact dataset version. Metric functions emit individual field, set, bilingual, risk, operational, stability, and confusion-matrix measures; they do not emit an aggregate learner or model score. `EvidenceArchiveManifest@evidence-archive.v1` can publish metrics only for verified records with report paths. Pending records cannot carry metrics.

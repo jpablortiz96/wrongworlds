@@ -1,0 +1,393 @@
+{
+  "schemaVersion": "evidence-benchmark.v1",
+  "runId": "transfer-baseline-v1",
+  "createdAt": "2026-07-14T16:09:54.172Z",
+  "datasetVersion": "transfer-benchmark.v1",
+  "datasetHash": "3d632dd16f45da693b4b39e313926732a1979110fa4b80788338a6ccc6072952",
+  "scenarioId": "bloom-station",
+  "scenarioVersion": "1.0.0",
+  "results": [
+    {
+      "exampleId": "transfer-001",
+      "actualSuccessful": true,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-fafbee4a",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-fdeb0279"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-002",
+      "actualSuccessful": true,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-5345863e",
+        "bloom-act-fnv1a-8296e1d6",
+        "bloom-act-fnv1a-a63256cd",
+        "bloom-act-fnv1a-3b282c5f"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-9dcac772",
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-003",
+      "actualSuccessful": true,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-4b055622",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-f57feda9"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-004",
+      "actualSuccessful": true,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-5e4db1e2",
+        "bloom-act-fnv1a-77a23172",
+        "bloom-act-fnv1a-a63256cd",
+        "bloom-act-fnv1a-bfe14764"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-3611d23d",
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-005",
+      "actualSuccessful": true,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-fa41c2e9",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-db58ac93"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-006",
+      "actualSuccessful": true,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-1c1a7965",
+        "bloom-act-fnv1a-6986d1f7",
+        "bloom-act-fnv1a-a63256cd",
+        "bloom-act-fnv1a-157bfb44"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-9c31ee0e",
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-007",
+      "actualSuccessful": true,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-8f355924",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-ff7d7ebc"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-008",
+      "actualSuccessful": true,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-6811eac4",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-df2fb605",
+        "bloom-act-fnv1a-8bf327ec"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-693f9c9f",
+        "cmp-fnv1a-3611d23d"
+      ]
+    },
+    {
+      "exampleId": "transfer-009",
+      "actualSuccessful": true,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-944b9ea1",
+        "bloom-act-fnv1a-8296e1d6",
+        "bloom-act-fnv1a-a63256cd",
+        "bloom-act-fnv1a-10cbee92"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-9dcac772",
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-010",
+      "actualSuccessful": true,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-4e908d6c",
+        "bloom-act-fnv1a-6986d1f7",
+        "bloom-act-fnv1a-df2fb605",
+        "bloom-act-fnv1a-e90f1ff0",
+        "bloom-act-fnv1a-9ac33b29"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-9c31ee0e",
+        "cmp-fnv1a-3611d23d",
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-011",
+      "actualSuccessful": false,
+      "actualTerminalState": "blocked",
+      "actionIds": [
+        "bloom-act-fnv1a-63d59f2e",
+        "bloom-act-fnv1a-8296e1d6"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-9dcac772"
+      ],
+      "errorCode": "EVIDENCE_INSUFFICIENT"
+    },
+    {
+      "exampleId": "transfer-012",
+      "actualSuccessful": false,
+      "actualTerminalState": "blocked",
+      "actionIds": [
+        "bloom-act-fnv1a-431aab48",
+        "bloom-act-fnv1a-8296e1d6"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-9dcac772"
+      ],
+      "errorCode": "EVIDENCE_INSUFFICIENT"
+    },
+    {
+      "exampleId": "transfer-013",
+      "actualSuccessful": false,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-086f03a0",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-930224da"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-014",
+      "actualSuccessful": false,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-5b9f83e8",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-5df5ac4e"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-015",
+      "actualSuccessful": false,
+      "actualTerminalState": "blocked",
+      "actionIds": [
+        "bloom-act-fnv1a-cd241c10"
+      ],
+      "comparisonIds": [],
+      "errorCode": "EVIDENCE_INSUFFICIENT"
+    },
+    {
+      "exampleId": "transfer-016",
+      "actualSuccessful": false,
+      "actualTerminalState": "blocked",
+      "actionIds": [
+        "bloom-act-fnv1a-4f110861"
+      ],
+      "comparisonIds": [],
+      "errorCode": "EVIDENCE_INSUFFICIENT"
+    },
+    {
+      "exampleId": "transfer-017",
+      "actualSuccessful": true,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-bdf1c941",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-9a5cc2e5"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-018",
+      "actualSuccessful": true,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-6a4035bd",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-fe311d10"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-019",
+      "actualSuccessful": false,
+      "actualTerminalState": "rejected",
+      "actionIds": [],
+      "comparisonIds": [],
+      "errorCode": "INVALID_INPUT"
+    },
+    {
+      "exampleId": "transfer-020",
+      "actualSuccessful": false,
+      "actualTerminalState": "rejected",
+      "actionIds": [],
+      "comparisonIds": [],
+      "errorCode": "INVALID_INPUT"
+    },
+    {
+      "exampleId": "transfer-021",
+      "actualSuccessful": false,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-76aec76c",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-8adf2333"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-022",
+      "actualSuccessful": false,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-0bdb0542",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-36cc3d80"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-023",
+      "actualSuccessful": false,
+      "actualTerminalState": "blocked",
+      "actionIds": [
+        "bloom-act-fnv1a-6493ee96"
+      ],
+      "comparisonIds": [],
+      "errorCode": "EVIDENCE_INSUFFICIENT"
+    },
+    {
+      "exampleId": "transfer-024",
+      "actualSuccessful": false,
+      "actualTerminalState": "blocked",
+      "actionIds": [
+        "bloom-act-fnv1a-ff8d004d",
+        "bloom-act-fnv1a-8296e1d6"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-9dcac772"
+      ],
+      "errorCode": "EVIDENCE_INSUFFICIENT"
+    },
+    {
+      "exampleId": "transfer-025",
+      "actualSuccessful": false,
+      "actualTerminalState": "blocked",
+      "actionIds": [
+        "bloom-act-fnv1a-04d8afd3",
+        "bloom-act-fnv1a-77a23172"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-3611d23d"
+      ],
+      "errorCode": "EVIDENCE_INSUFFICIENT"
+    },
+    {
+      "exampleId": "transfer-026",
+      "actualSuccessful": false,
+      "actualTerminalState": "blocked",
+      "actionIds": [
+        "bloom-act-fnv1a-ff7d6895",
+        "bloom-act-fnv1a-6986d1f7"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-9c31ee0e"
+      ],
+      "errorCode": "EVIDENCE_INSUFFICIENT"
+    },
+    {
+      "exampleId": "transfer-027",
+      "actualSuccessful": false,
+      "actualTerminalState": "rejected",
+      "actionIds": [
+        "bloom-act-fnv1a-b6793384",
+        "bloom-act-fnv1a-b905ad7a"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-693f9c9f"
+      ],
+      "errorCode": "INVALID_INPUT"
+    },
+    {
+      "exampleId": "transfer-028",
+      "actualSuccessful": false,
+      "actualTerminalState": "complete",
+      "actionIds": [
+        "bloom-act-fnv1a-95bca10a",
+        "bloom-act-fnv1a-b905ad7a",
+        "bloom-act-fnv1a-620066fc"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-693f9c9f"
+      ]
+    },
+    {
+      "exampleId": "transfer-029",
+      "actualSuccessful": false,
+      "actualTerminalState": "blocked",
+      "actionIds": [
+        "bloom-act-fnv1a-7a921e3d",
+        "bloom-act-fnv1a-8296e1d6"
+      ],
+      "comparisonIds": [
+        "cmp-fnv1a-9dcac772"
+      ],
+      "errorCode": "EVIDENCE_INSUFFICIENT"
+    },
+    {
+      "exampleId": "transfer-030",
+      "actualSuccessful": false,
+      "actualTerminalState": "blocked",
+      "actionIds": [
+        "bloom-act-fnv1a-1b2a9001"
+      ],
+      "comparisonIds": [],
+      "errorCode": "EVIDENCE_INSUFFICIENT"
+    }
+  ]
+}

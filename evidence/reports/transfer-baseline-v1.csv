@@ -1,0 +1,9 @@
+metric,value
+"true_positive","10"
+"true_negative","18"
+"false_positive","2"
+"false_negative","0"
+"accuracy","0.9333333333333333"
+"false_positive_rate","0.1"
+"false_negative_rate","0"
+"failed_example_ids","transfer-017|transfer-018"
