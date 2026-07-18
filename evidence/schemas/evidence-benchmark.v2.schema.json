@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wrongworlds.local/schemas/evidence-benchmark.v2.schema.json",
+  "title": "WrongWorlds clarified belief benchmark raw run",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "runId",
+    "createdAt",
+    "mode",
+    "model",
+    "beliefModelContractVersion",
+    "promptVersion",
+    "outputSchemaVersion",
+    "runtimeProfileVersion",
+    "effectiveTimeoutMs",
+    "effectiveRetryCount",
+    "datasetVersion",
+    "datasetHash",
+    "requestedIds",
+    "results"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "evidence-benchmark.v2" },
+    "runId": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "mode": { "enum": ["fixture", "live"] },
+    "model": { "type": "string", "minLength": 1 },
+    "beliefModelContractVersion": { "const": "2.0.0" },
+    "promptVersion": { "const": "belief-model.v2" },
+    "outputSchemaVersion": { "const": "2.0.0" },
+    "runtimeProfileVersion": { "const": "belief-runtime.v2" },
+    "effectiveTimeoutMs": { "type": "integer", "minimum": 1 },
+    "effectiveRetryCount": { "const": 0 },
+    "datasetVersion": { "const": "belief-benchmark.v2" },
+    "datasetHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "requestedIds": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "results": { "type": "array" }
+  },
+  "additionalProperties": true
+}

@@ -3,6 +3,7 @@
   "title": "WrongWorlds Evidence Archive",
   "datasets": [
     { "id": "belief-benchmark.v1", "path": "evidence/datasets/belief-benchmark.v1.jsonl", "examples": 80, "en": 40, "es": 40, "development": 60, "holdout": 20, "holdoutStatus": "frozen" },
+    { "id": "belief-benchmark.v2", "path": "evidence/datasets/belief-benchmark.v2.jsonl", "examples": 80, "en": 40, "es": 40, "development": 60, "holdout": 20, "holdoutStatus": "frozen" },
     { "id": "transfer-benchmark.v1", "path": "evidence/datasets/transfer-benchmark.v1.jsonl", "examples": 30 }
   ],
   "collections": [
@@ -30,7 +31,7 @@
       "title": "Live belief interpretation",
       "verificationStatus": "pending",
       "mode": "live",
-      "limitation": "No committed live run exists. Run the bounded live command with explicit credentials; fixture results are never substituted."
+      "limitation": "Three committed v1 development runs are preserved as exploratory operational evidence but are not promoted as a quality result. A versioned v2 live development run remains pending; fixture results are never substituted."
     },
     {
       "id": "transfer",

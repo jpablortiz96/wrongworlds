@@ -124,6 +124,17 @@ Short ADRs record consequential decisions. Status values are `Accepted (locked)`
 - Consequence: `/evidence` can display only verified committed artifacts. In the absence of a committed live run it must say `pending`, while deterministic transfer and fixture infrastructure results may be shown with their limitations. No aggregate mastery or efficacy score is introduced.
 - Verification: dataset/schema validation, split-isolation tests, append-only and budget guards, missing-credential/no-fallback tests, metric arithmetic, raw-to-report regeneration, transfer confusion matrix checks, replay traceability, and archive pending/verified states.
 
+## ADR-017 — Version linguistic interpretation separately from evidential support
+
+- Status: **Accepted (locked)** — 2026-07-18; explicitly approved by the human product owner for Milestone 4.1.
+- Decision: Introduce `BeliefModel@2.0.0`, `belief-model.v2`, `belief-benchmark.v2`, `belief-runtime.v2`, and `evidence-benchmark.v2` alongside—not in place of—the v1 contracts and artifacts. In v2, `causalStrength` means only the learner's expressed linguistic confidence; deterministic reconciliation remains the sole authority for evidential support.
+- Variable contract: `mentionedExplanatoryVariables` contains only explicitly mentioned `campaign`, `festival`, `district`, or `time`. `sales` remains the separate `claimedEffect` and can never be an explanatory variable. Scenario context cannot supply an unmentioned variable.
+- Pattern contract: `single_cause_assumption` requires explicit or strongly implied exclusivity/completeness. Naming one possible contributor is insufficient. `insufficient_information` covers explicit insufficiency and unresolved causal magnitude/evidence.
+- Dataset policy: v2 mechanically migrates every v1 ID/text/split. Only declared development IDs receive substantive corrections. Holdout text, labels, alternatives, rationales, and membership remain unchanged; no live output is used to tune holdout.
+- Runtime policy: `belief-runtime.v2` uses one 15-second request window and zero automatic application/SDK retries. The OpenAI SDK timeout aborts its fetch through `AbortController`; interactive recovery remains an explicit learner action. `OPENAI_TIMEOUT_MS` may override the window for controlled runs, and the effective value is recorded.
+- Compatibility: all v1 schemas, dataset, prompt, runtime behavior, raw runs, and metric semantics remain parseable/reportable. Report dispatch is version-aware, and an exploratory report is never promoted to the public archive implicitly.
+- Consequence: v1 and v2 metric names cannot be compared as though they shared semantics. V2 reports separate cause, linguistic confidence, reasoning patterns, explanatory variables, operational failures, latency, retry, and structured-label stability; they still make no quality, mastery, or efficacy aggregate claim.
+
 ## Open human decisions
 
 - Production hosting topology, Supabase region, and data retention/deletion policy.

@@ -2,7 +2,7 @@
 
 This directory contains synthetic, sanitized fixtures for deterministic tests and offline demos. No fixture contains a real learner record, API key, response ID, or raw production prompt.
 
-Each JSON file must validate against the current Zod schemas through:
+The four preserved files are `BeliefModel@1.0.0` artifacts. The version-aware validator keeps them valid without migrating or relabeling them:
 
 ```bash
 npm run validate:ai-fixtures

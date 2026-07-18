@@ -4,21 +4,32 @@ import { zodTextFormat } from "openai/helpers/zod";
 import { ZodError } from "zod";
 import { canonicalJson } from "../../core/simulation/canonical";
 import { createFixtureBeliefModel } from "../../core/ai/fixture-interpreter";
+import { createFixtureBeliefModelV1 } from "../../core/ai/fixture-interpreter.v1";
 import {
   beliefInterpretationSchema,
   beliefModelSchema,
+  beliefModelV1Schema,
   interpretBeliefRequestSchema,
   type BeliefInterpretationResult,
-  type BeliefModel,
   type InterpretBeliefRequest,
+  type VersionedBeliefModel,
 } from "../../core/ai/schemas";
 import {
   beliefModelDeveloperPrompt,
   beliefModelPromptVersion,
+} from "./prompts/belief-model.v2";
+import {
+  beliefModelDeveloperPrompt as beliefModelDeveloperPromptV1,
+  beliefModelPromptVersion as beliefModelPromptVersionV1,
 } from "./prompts/belief-model.v1";
 import { isDeterministicE2eMode } from "../testing/deterministic-e2e-mode";
+import {
+  resolveBeliefRuntimeProfile,
+  type BeliefContractVersion,
+  type BeliefRuntimeProfile,
+} from "./runtime-profiles";
 
-export interface AiRuntimeConfig {
+export interface AiRuntimeConfig extends BeliefRuntimeProfile {
   readonly mode: "openai" | "fixture";
   readonly model: string;
   readonly apiKey?: string;
@@ -53,18 +64,47 @@ export interface DetailedBeliefInterpretation {
   readonly diagnostics: BeliefInterpretationDiagnostics;
 }
 
+export interface VersionedBeliefInterpretation {
+  readonly beliefModel: VersionedBeliefModel;
+  readonly provenance: {
+    readonly contractVersion: BeliefContractVersion;
+    readonly promptVersion: "belief-model.v1" | "belief-model.v2";
+    readonly runtimeProfileVersion: "belief-runtime.v1" | "belief-runtime.v2";
+    readonly effectiveTimeoutMs: number;
+    readonly effectiveRetryCount: 0 | 1;
+    readonly model: string;
+    readonly mode: "openai" | "fixture";
+    readonly latencyMs: number;
+    readonly inputHash: string;
+    readonly outputHash: string;
+  };
+}
+
+export type VersionedBeliefInterpretationResult =
+  | { readonly status: "success"; readonly interpretation: VersionedBeliefInterpretation }
+  | Extract<BeliefInterpretationResult, { readonly status: "error" }>;
+
+export interface DetailedVersionedBeliefInterpretation {
+  readonly result: VersionedBeliefInterpretationResult;
+  readonly diagnostics: BeliefInterpretationDiagnostics;
+}
+
 function sha256(value: unknown): string {
   return createHash("sha256").update(canonicalJson(value)).digest("hex");
 }
 
-export function resolveAiRuntimeConfig(env: NodeJS.ProcessEnv): AiRuntimeConfig {
+export function resolveAiRuntimeConfig(
+  env: NodeJS.ProcessEnv,
+  contractVersion: BeliefContractVersion = "2.0.0",
+): AiRuntimeConfig {
+  const profile = resolveBeliefRuntimeProfile(contractVersion, env);
   if (isDeterministicE2eMode(env)) {
-    return { mode: "fixture", model: "fixture-belief-v1" };
+    return { ...profile, mode: "fixture", model: `fixture-belief-v${contractVersion[0]}` };
   }
   const apiKey = env.OPENAI_API_KEY?.trim();
   const model = env.OPENAI_MODEL?.trim();
-  if (apiKey && model) return { mode: "openai", model, apiKey };
-  return { mode: "fixture", model: "fixture-belief-v1" };
+  if (apiKey && model) return { ...profile, mode: "openai", model, apiKey };
+  return { ...profile, mode: "fixture", model: `fixture-belief-v${contractVersion[0]}` };
 }
 
 export const openAiBeliefModelProvider: BeliefModelProvider = {
@@ -72,14 +112,15 @@ export const openAiBeliefModelProvider: BeliefModelProvider = {
     if (!config.apiKey) throw new Error("OpenAI API key is unavailable.");
     const client = new OpenAI({
       apiKey: config.apiKey,
-      timeout: 8_000,
+      timeout: config.timeoutMs,
       maxRetries: 0,
     });
+    const v1 = config.contractVersion === "1.0.0";
     const response = await client.responses.parse({
       model: config.model,
       store: false,
       input: [
-        { role: "developer", content: beliefModelDeveloperPrompt },
+        { role: "developer", content: v1 ? beliefModelDeveloperPromptV1 : beliefModelDeveloperPrompt },
         {
           role: "user",
           content: JSON.stringify({
@@ -90,7 +131,7 @@ export const openAiBeliefModelProvider: BeliefModelProvider = {
         },
       ],
       text: {
-        format: zodTextFormat(beliefModelSchema, "belief_model"),
+        format: zodTextFormat(v1 ? beliefModelV1Schema : beliefModelSchema, "belief_model"),
       },
     });
     if (!response.output_parsed) throw new Error("Structured response did not contain parsed output.");
@@ -139,35 +180,63 @@ export async function interpretBeliefDetailed(
   config: AiRuntimeConfig,
   provider: BeliefModelProvider = openAiBeliefModelProvider,
 ): Promise<DetailedBeliefInterpretation> {
+  if (config.contractVersion !== "2.0.0") {
+    throw new Error("The interactive interpreter requires BeliefModel@2.0.0.");
+  }
+  const detailed = await interpretBeliefDetailedVersioned(input, config, provider);
+  if (detailed.result.status === "error") {
+    return { result: detailed.result, diagnostics: detailed.diagnostics };
+  }
+  const result = {
+    status: "success",
+    interpretation: beliefInterpretationSchema.parse(detailed.result.interpretation),
+  } as const;
+  return { result, diagnostics: detailed.diagnostics };
+}
+
+export async function interpretBeliefDetailedVersioned(
+  input: InterpretBeliefRequest,
+  config: AiRuntimeConfig,
+  provider: BeliefModelProvider = openAiBeliefModelProvider,
+): Promise<DetailedVersionedBeliefInterpretation> {
   const request = interpretBeliefRequestSchema.parse(input);
   const startedAt = performance.now();
   let retryCount = 0;
   try {
     let providerValue: unknown;
     if (config.mode === "fixture") {
-      providerValue = createFixtureBeliefModel(request.text, request.locale, request.stage);
+      providerValue = config.contractVersion === "1.0.0"
+        ? createFixtureBeliefModelV1(request.text, request.locale, request.stage)
+        : createFixtureBeliefModel(request.text, request.locale, request.stage);
     } else {
-      try {
-        providerValue = await provider.parse(request, config);
-      } catch {
-        retryCount = 1;
-        providerValue = await provider.parse(request, config);
+      for (let attempt = 0; ; attempt += 1) {
+        try {
+          providerValue = await provider.parse(request, config);
+          break;
+        } catch (error) {
+          if (attempt >= config.automaticRetryCount) throw error;
+          retryCount += 1;
+        }
       }
     }
     const envelope = isProviderEnvelope(providerValue) ? providerValue : undefined;
     const rawModel = envelope?.output ?? providerValue;
-    const beliefModel: BeliefModel = beliefModelSchema.parse(rawModel);
-    const interpretation = beliefInterpretationSchema.parse({
+    const beliefModel = (config.contractVersion === "1.0.0" ? beliefModelV1Schema : beliefModelSchema).parse(rawModel);
+    const interpretation: VersionedBeliefInterpretation = {
       beliefModel,
       provenance: {
-        promptVersion: beliefModelPromptVersion,
+        contractVersion: config.contractVersion,
+        promptVersion: config.contractVersion === "1.0.0" ? beliefModelPromptVersionV1 : beliefModelPromptVersion,
+        runtimeProfileVersion: config.runtimeProfileVersion,
+        effectiveTimeoutMs: config.timeoutMs,
+        effectiveRetryCount: config.automaticRetryCount,
         model: config.model,
         mode: config.mode,
         latencyMs: config.mode === "fixture" ? 0 : Math.max(0, Math.round(performance.now() - startedAt)),
         inputHash: sha256({ locale: request.locale, stage: request.stage, text: request.text }),
         outputHash: sha256(beliefModel),
       },
-    });
+    };
     return {
       result: { status: "success", interpretation },
       diagnostics: {

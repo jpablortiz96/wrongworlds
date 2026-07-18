@@ -4,7 +4,7 @@ WrongWorlds turns a misconception into an explorable world. Instead of telling a
 
 ## Current repository state
 
-**Milestone 4 is an executable, evidence-backed deterministic learning slice.** Signal City includes immersive and accessible views of a shared Belief Constellation, schema-bound bilingual interpretation, deterministic reconciliation, Bloom Station transfer, and a raw-first evidence archive. AI mirrors language; local engines still own every value, unlock, evidence label, and success decision. Fixture mode makes the judging path reproducible without credentials, but is explicitly not presented as live model quality.
+**Milestone 4.1 is an executable, evidence-backed deterministic learning slice with a clarified language contract.** Signal City includes immersive and accessible views of a shared Belief Constellation, schema-bound bilingual interpretation, deterministic reconciliation, Bloom Station transfer, and a raw-first evidence archive. `BeliefModel@2.0.0` separates expressed linguistic confidence from deterministic evidential validity and separates explanatory variables from the sales effect. AI mirrors language; local engines still own every value, unlock, evidence label, and success decision.
 
 ## Five-minute review path
 
@@ -30,7 +30,7 @@ The opening observation moves from inland/no campaign/no festival at 100 sales u
 
 ## How to evaluate Milestone 4
 
-- Run `npm install`, `npm run dev`, and open `http://localhost:3000`.
+- Run `npm ci`, `npm run dev`, and open `http://localhost:3000`.
 - Complete the golden path using only the keyboard; confirm the fixture indicator, watch the constellation respond to recorded comparisons, revise meaningfully, and complete Bloom Station.
 - Switch between Immersive and Accessible 2D after parsing a belief; the session, constellation, AI provenance, actions, and logical clock must remain unchanged.
 - In Bloom Station, first run before/after only: conclusion remains locked. Isolate irrigation, then submit a conclusion acknowledging the insufficiency of temporal evidence and an alternative contributor or uncertainty.
@@ -38,10 +38,10 @@ The opening observation moves from inland/no campaign/no festival at 100 sales u
 - Inspect the Evidence Card: every statement should cite an action/fact, and no mastery score should appear.
 - Run `npm run verify` to execute lint, typecheck, unit tests, production build, Playwright keyboard tests, reduced-motion verification, and axe scans.
 - Open `/evidence`; verify three committed records are marked verified and the absent live run is marked pending. Follow any visible metric to its raw/report source.
-- Run `npm run evidence:verify`; it must validate 80 belief examples, 30 transfer sessions, 10 replays, two raw runs, generated report equality, archive references, and credential scanning offline.
+- Run `npm run evidence:verify`; it must validate both 80-example belief dataset versions, 30 transfer sessions, 10 replays, six raw runs, immutable v1 live hashes, version-aware report equality, archive references, and credential scanning offline.
 
-The committed fixture run evaluates all 80 belief examples but only proves pipeline operation. The deterministic transfer benchmark records 10 true positives, 18 true negatives, 2 false positives, and 0 false negatives; the two irrelevant-prose failures remain visible in raw evidence. No learner pilot has been run.
+The v1 and v2 committed fixture runs evaluate all 80 belief examples but only prove pipeline operation. Three v1 GPT-5.6 Sol development runs are preserved as exploratory operational evidence; they are not promoted or relabeled as a v2 quality result. The deterministic transfer benchmark records 10 true positives, 18 true negatives, 2 false positives, and 0 false negatives; the two irrelevant-prose failures remain visible. No learner pilot has been run.
 
-For a live provider demonstration set `OPENAI_API_KEY` and `OPENAI_MODEL`. A provider failure is visible and retryable; it never silently changes to fixture mode. See `docs/AI_ROLE.md` and `docs/PROMPT_CONTRACTS.md`.
+For a live provider development evaluation, first run `npm run benchmark:ai -- --help`, then set `OPENAI_API_KEY` and `OPENAI_MODEL` and select v2 explicitly. A provider failure is visible and manually retryable; it never silently changes to fixture mode. Do not use the frozen holdout for prompt tuning. See `docs/AI_ROLE.md` and `docs/PROMPT_CONTRACTS.md`.
 
 Automated accessibility checks do not establish WCAG conformance; manual assistive-technology review remains required.

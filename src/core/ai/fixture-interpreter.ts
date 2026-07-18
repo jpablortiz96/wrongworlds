@@ -3,17 +3,16 @@ import {
   beliefModelSchema,
   type BeliefModel,
   type BeliefStage,
-  type BeliefVariable,
+  type ExplanatoryBeliefVariable,
   type ReasoningPattern,
   type RelevantBeliefVariable,
 } from "./schemas";
 
-const variableTerms: Record<BeliefVariable, readonly string[]> = {
+const variableTerms: Record<ExplanatoryBeliefVariable, readonly string[]> = {
   campaign: ["campaign", "marketing", "campa\u00f1a", "publicidad"],
   festival: ["festival", "event", "evento"],
   district: ["district", "coastal", "inland", "distrito", "costero", "interior"],
   time: ["before", "after", "time", "antes", "despu\u00e9s", "tiempo", "mismo tiempo"],
-  sales: ["sales", "sale", "ventas", "venta", "increase", "aumento"],
 };
 
 const uncertaintyTerms = [
@@ -36,15 +35,17 @@ export function createFixtureBeliefModel(
 ): BeliefModel {
   const normalized = text.trim().replace(/\s+/g, " ");
   const lower = normalized.toLocaleLowerCase(language);
-  const mentionedVariables = (Object.keys(variableTerms) as BeliefVariable[]).filter((variable) =>
+  const mentionedExplanatoryVariables = (Object.keys(variableTerms) as ExplanatoryBeliefVariable[]).filter((variable) =>
     includesAny(lower, variableTerms[variable]),
   );
   const mentionedCauses = (["campaign", "festival", "district"] as const).filter((cause) =>
-    mentionedVariables.includes(cause),
+    mentionedExplanatoryVariables.includes(cause),
   );
   const insufficient = includesAny(lower, [
     "don't know", "do not know", "not enough", "insufficient",
-    "no s\u00e9", "no se", "no hay suficiente", "insuficiente",
+    "uncertain how much", "more comparison is needed",
+    "no s\u00e9", "no se", "no hay suficiente", "insuficiente", "no s\u00e9 cu\u00e1nto",
+    "hace falta comparar",
   ]);
   const controlledAware = includesAny(lower, [
     "controlled", "control comparison", "hold constant", "holding constant",
@@ -54,8 +55,21 @@ export function createFixtureBeliefModel(
     "confound", "other cause", "other change", "multiple", "several", "confus",
     "otra causa", "otro cambio", "m\u00faltiples", "varios",
   ]);
-  const beforeAfter = mentionedVariables.includes("time") || includesAny(lower, ["then", "luego"]);
+  const beforeAfter = mentionedExplanatoryVariables.includes("time") || includesAny(lower, ["then", "luego"]);
   const uncertaintyLanguage = uncertaintyTerms.filter((term) => lower.includes(term));
+  const causalClaim = includesAny(lower, [
+    "cause", "caused", "contribute", "contributed", "helped", "increased", "explains", "explain",
+    "supports a contribution", "drove", "raises sales",
+    "causa", "caus\u00f3", "contribuye", "contribuy\u00f3", "aporta", "aport\u00f3", "ayud\u00f3",
+    "aument\u00f3", "explica", "apoya un aporte", "dispar\u00f3", "aumenta las ventas",
+  ]);
+  const exclusiveCause = includesAny(lower, [
+    "only cause", "alone caused", "fully caused", "caused the change", "caused the increase",
+    "explains the higher", "every extra sale", "what drove the sales jump", "by itself",
+    "\u00fanica causa", "caus\u00f3 sola", "caus\u00f3 el cambio", "caus\u00f3 el aumento", "explica las ventas",
+    "caus\u00f3 todo", "fue lo que dispar\u00f3", "por s\u00ed sola",
+  ]);
+  const correlationOnly = includesAny(lower, ["correlation", "correlated", "correlaci\u00f3n", "correlacionadas"]);
 
   let claimedCause: BeliefModel["claimedCause"] = "unclear";
   if (mentionedCauses.length > 1) claimedCause = "multiple";
@@ -67,16 +81,16 @@ export function createFixtureBeliefModel(
     causalStrength = "possible";
   } else if (uncertaintyLanguage.some((term) => ["probably", "probablemente"].includes(term))) {
     causalStrength = "probable";
-  } else if (claimedCause !== "unclear" && !insufficient) {
+  } else if (claimedCause !== "unclear" && causalClaim && !correlationOnly) {
     causalStrength = "certain";
   }
 
   const patterns: ReasoningPattern[] = [];
   if (beforeAfter && claimedCause !== "unclear") patterns.push("before_after_causation");
-  if (mentionedCauses.length === 1 && !confounderAware) patterns.push("single_cause_assumption");
+  if (mentionedCauses.length === 1 && exclusiveCause) patterns.push("single_cause_assumption");
   if (confounderAware) patterns.push("confounder_awareness");
   if (controlledAware) patterns.push("controlled_comparison_awareness");
-  if (includesAny(lower, ["correlation", "correlaci\u00f3n"])) patterns.push("correlation_only");
+  if (correlationOnly) patterns.push("correlation_only");
   if (insufficient) patterns.push("insufficient_information");
   if (patterns.length === 0) patterns.push("unclear");
 
@@ -92,15 +106,15 @@ export function createFixtureBeliefModel(
       }[claimedCause];
 
   return beliefModelSchema.parse({
-    schemaVersion: "1.0.0",
+    schemaVersion: "2.0.0",
     language,
     primaryClaim: normalized.slice(0, 280) ||
       (language === "es" ? "La afirmaci\u00f3n no est\u00e1 clara." : "The claim is unclear."),
     claimedCause,
     claimedEffect: "sales",
     causalStrength,
-    mentionedVariables: unique(mentionedVariables),
-    omittedRelevantVariables: relevant.filter((variable) => !mentionedVariables.includes(variable)),
+    mentionedExplanatoryVariables: unique(mentionedExplanatoryVariables),
+    omittedRelevantVariables: relevant.filter((variable) => !mentionedExplanatoryVariables.includes(variable)),
     reasoningPatterns: unique(patterns),
     uncertaintyLanguage: unique(uncertaintyLanguage),
     conciseMirror: language === "es"

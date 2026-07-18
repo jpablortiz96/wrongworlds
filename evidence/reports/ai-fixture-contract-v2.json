@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "evidence-report.v2",
+  "reportType": "belief_interpretation_clarified",
+  "generatedFromRunId": "ai-fixture-contract-v2",
+  "generatedFromDatasetVersion": "belief-benchmark.v2",
+  "generatedFromContractVersion": "2.0.0",
+  "generatedFromRuntimeProfileVersion": "belief-runtime.v2",
+  "verificationStatus": "verified",
+  "publicationStatus": "exploratory_not_promoted",
+  "limitation": "Fixture mode verifies the versioned contract, runner, and reporting pipeline. It is not live-model quality evidence.",
+  "metricSemantics": {
+    "causalStrength": "learner_expressed_linguistic_confidence_only",
+    "explanatoryVariables": "explicit_explanatory_variables_only_effect_excluded",
+    "objectiveSupport": "not_measured_here_deterministic_reconciliation_authority"
+  },
+  "metrics": {
+    "runId": "ai-fixture-contract-v2",
+    "contractVersion": "2.0.0",
+    "promptVersion": "belief-model.v2",
+    "runtimeProfileVersion": "belief-runtime.v2",
+    "datasetVersion": "belief-benchmark.v2",
+    "mode": "fixture",
+    "model": "fixture-belief-v2",
+    "split": "all",
+    "overall": {
+      "examples": 80,
+      "successfulOutputs": 76,
+      "causeAcceptableMatch": 0.8947368421052632,
+      "linguisticConfidenceAcceptableMatch": 0.868421052631579,
+      "reasoningPatterns": {
+        "truePositive": 51,
+        "falsePositive": 31,
+        "falseNegative": 55,
+        "precision": 0.6219512195121951,
+        "recall": 0.4811320754716981,
+        "f1": 0.5425531914893618
+      },
+      "explanatoryVariables": {
+        "truePositive": 100,
+        "falsePositive": 3,
+        "falseNegative": 22,
+        "precision": 0.970873786407767,
+        "recall": 0.819672131147541,
+        "f1": 0.888888888888889
+      }
+    },
+    "en": {
+      "examples": 40,
+      "successfulOutputs": 38,
+      "causeAcceptableMatch": 0.868421052631579,
+      "linguisticConfidenceAcceptableMatch": 0.868421052631579,
+      "reasoningPatterns": {
+        "truePositive": 24,
+        "falsePositive": 16,
+        "falseNegative": 29,
+        "precision": 0.6,
+        "recall": 0.4528301886792453,
+        "f1": 0.5161290322580645
+      },
+      "explanatoryVariables": {
+        "truePositive": 50,
+        "falsePositive": 0,
+        "falseNegative": 11,
+        "precision": 1,
+        "recall": 0.819672131147541,
+        "f1": 0.9009009009009009
+      }
+    },
+    "es": {
+      "examples": 40,
+      "successfulOutputs": 38,
+      "causeAcceptableMatch": 0.9210526315789473,
+      "linguisticConfidenceAcceptableMatch": 0.868421052631579,
+      "reasoningPatterns": {
+        "truePositive": 27,
+        "falsePositive": 15,
+        "falseNegative": 26,
+        "precision": 0.6428571428571429,
+        "recall": 0.5094339622641509,
+        "f1": 0.568421052631579
+      },
+      "explanatoryVariables": {
+        "truePositive": 50,
+        "falsePositive": 3,
+        "falseNegative": 11,
+        "precision": 0.9433962264150944,
+        "recall": 0.819672131147541,
+        "f1": 0.8771929824561403
+      }
+    },
+    "bilingualDelta": {
+      "causeAcceptableMatch": 0.05263157894736836,
+      "linguisticConfidenceAcceptableMatch": 0,
+      "reasoningPatternF1": 0.05229202037351455,
+      "explanatoryVariableF1": 0.02370791844476061
+    },
+    "operations": {
+      "invalidOutputRate": 0,
+      "timeoutRate": 0,
+      "retryRate": 0,
+      "latencyMs": {
+        "median": 0,
+        "p90": 0,
+        "p95": 0
+      }
+    },
+    "stability": {
+      "repeatedExamples": 0,
+      "evaluatedResults": 0,
+      "structuredLabelStability": null
+    }
+  }
+}

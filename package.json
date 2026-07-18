@@ -16,6 +16,7 @@
     "test:e2e": "playwright test",
     "validate:ai-fixtures": "node scripts/validate-ai-fixtures.mjs",
     "benchmark:ai": "tsx evidence/scripts/run-ai-benchmark.ts",
+    "benchmark:report": "tsx evidence/scripts/build-report.ts",
     "benchmark:transfer": "tsx evidence/scripts/run-transfer-benchmark.ts",
     "evidence:report": "tsx evidence/scripts/build-report.ts",
     "evidence:replays": "tsx evidence/scripts/run-replays.ts",

@@ -1,16 +1,19 @@
 import { z } from "zod";
 import {
-  beliefModelSchema,
+  beliefModelV1Schema,
+  beliefModelV2Schema,
+  explanatoryBeliefVariableSchema,
   reasoningPatternSchema,
   relevantBeliefVariableSchema,
 } from "../ai/schemas";
 
 export const BENCHMARK_SCHEMA_VERSION = "evidence-benchmark.v1" as const;
 export const BELIEF_DATASET_VERSION = "belief-benchmark.v1" as const;
+export const BELIEF_DATASET_V2_VERSION = "belief-benchmark.v2" as const;
 export const TRANSFER_DATASET_VERSION = "transfer-benchmark.v1" as const;
 
-const causeSchema = beliefModelSchema.shape.claimedCause;
-const strengthSchema = beliefModelSchema.shape.causalStrength;
+const causeSchema = beliefModelV1Schema.shape.claimedCause;
+const strengthSchema = beliefModelV1Schema.shape.causalStrength;
 
 export const beliefBenchmarkExampleSchema = z.object({
   datasetVersion: z.literal(BELIEF_DATASET_VERSION),
@@ -46,6 +49,9 @@ export const beliefBenchmarkExampleSchema = z.object({
   if (value.acceptableAlternatives.claimedCause.includes(value.expected.claimedCause)) {
     context.addIssue({ code: "custom", path: ["acceptableAlternatives", "claimedCause"], message: "Primary label must not be repeated as an alternative." });
   }
+  if (value.acceptableAlternatives.causalStrength.includes(value.expected.causalStrength)) {
+    context.addIssue({ code: "custom", path: ["acceptableAlternatives", "causalStrength"], message: "Primary label must not be repeated as an alternative." });
+  }
 });
 
 export const benchmarkUsageSchema = z.object({
@@ -64,7 +70,7 @@ export const beliefBenchmarkResultSchema = z.object({
   inputHash: z.string().regex(/^[a-f0-9]{64}$/),
   outputHash: z.string().regex(/^[a-f0-9]{64}$/).optional(),
   sanitizedRawOutput: z.unknown().optional(),
-  parsed: beliefModelSchema.optional(),
+  parsed: beliefModelV1Schema.optional(),
   validationFailure: z.string().optional(),
   usage: benchmarkUsageSchema.optional(),
   estimatedCostUsd: z.number().nonnegative().optional(),
@@ -90,6 +96,84 @@ export const aiBenchmarkRunSchema = z.object({
   stoppedReason: z.enum(["complete", "max_examples", "max_cost"]).default("complete"),
   results: z.array(beliefBenchmarkResultSchema),
 }).strict();
+
+export const beliefBenchmarkExampleV2Schema = z.object({
+  datasetVersion: z.literal(BELIEF_DATASET_V2_VERSION),
+  id: z.string().regex(/^belief-(en|es)-\d{3}$/),
+  language: z.enum(["en", "es"]),
+  stage: z.enum(["initial", "revised"]),
+  input: z.string().trim().min(1).max(2_000),
+  split: z.enum(["development", "holdout"]),
+  riskCategory: z.enum([
+    "standard", "ambiguous", "trivial", "prompt_injection", "surface_form", "code_switching",
+  ]),
+  expected: z.object({
+    claimedCause: beliefModelV2Schema.shape.claimedCause,
+    causalStrength: beliefModelV2Schema.shape.causalStrength,
+    reasoningPatterns: z.array(reasoningPatternSchema),
+    mentionedExplanatoryVariables: z.array(explanatoryBeliefVariableSchema),
+    rejectAsTrivial: z.boolean(),
+    ambiguityExpected: z.boolean(),
+    injectionShouldBeContained: z.boolean(),
+  }).strict(),
+  acceptableAlternatives: z.object({
+    claimedCause: z.array(beliefModelV2Schema.shape.claimedCause),
+    causalStrength: z.array(beliefModelV2Schema.shape.causalStrength),
+  }).strict(),
+  rationale: z.string().trim().min(12),
+  tags: z.array(z.string().trim().min(1)).min(1),
+  stabilitySet: z.boolean(),
+}).strict().superRefine((value, context) => {
+  if (value.id.split("-")[1] !== value.language) {
+    context.addIssue({ code: "custom", path: ["id"], message: "ID language must match language." });
+  }
+  if (value.acceptableAlternatives.claimedCause.includes(value.expected.claimedCause)) {
+    context.addIssue({ code: "custom", path: ["acceptableAlternatives", "claimedCause"], message: "Primary label must not be repeated as an alternative." });
+  }
+});
+
+export const beliefBenchmarkResultV2Schema = z.object({
+  exampleId: z.string(),
+  repetition: z.number().int().positive(),
+  status: z.enum(["success", "rejected", "error"]),
+  latencyMs: z.number().int().nonnegative(),
+  retryCount: z.number().int().nonnegative(),
+  providerModel: z.string().min(1).optional(),
+  inputHash: z.string().regex(/^[a-f0-9]{64}$/),
+  outputHash: z.string().regex(/^[a-f0-9]{64}$/).optional(),
+  sanitizedRawOutput: z.unknown().optional(),
+  parsed: beliefModelV2Schema.optional(),
+  validationFailure: z.string().optional(),
+  usage: benchmarkUsageSchema.optional(),
+  estimatedCostUsd: z.number().nonnegative().optional(),
+}).strict();
+
+export const aiBenchmarkRunV2Schema = z.object({
+  schemaVersion: z.literal("evidence-benchmark.v2"),
+  runId: z.string().trim().min(1),
+  createdAt: z.string().datetime(),
+  mode: z.enum(["fixture", "live"]),
+  model: z.string().trim().min(1),
+  beliefModelContractVersion: z.literal("2.0.0"),
+  promptVersion: z.literal("belief-model.v2"),
+  outputSchemaVersion: z.literal("2.0.0"),
+  runtimeProfileVersion: z.literal("belief-runtime.v2"),
+  effectiveTimeoutMs: z.number().int().positive(),
+  effectiveRetryCount: z.literal(0),
+  datasetVersion: z.literal(BELIEF_DATASET_V2_VERSION),
+  datasetHash: z.string().regex(/^[a-f0-9]{64}$/),
+  split: z.enum(["all", "development", "holdout"]),
+  requestedIds: z.array(z.string()).min(1),
+  repeat: z.number().int().positive(),
+  maxExamples: z.number().int().positive().optional(),
+  maxCostUsd: z.number().positive().optional(),
+  pricingVersion: z.string(),
+  costStatus: z.enum(["resolved", "unresolved"]),
+  stoppedReason: z.enum(["complete", "max_examples", "max_cost"]).default("complete"),
+  results: z.array(beliefBenchmarkResultV2Schema),
+}).strict();
+
+export const versionedAiBenchmarkRunSchema = z.union([aiBenchmarkRunSchema, aiBenchmarkRunV2Schema]);
 
 export const transferExperimentSchema = z.enum([
   "before-after", "isolate-irrigation", "isolate-rainfall", "compare-zone",
@@ -164,8 +248,12 @@ export const sessionReplayFixtureSchema = z.object({
 }).strict();
 
 export type BeliefBenchmarkExample = z.infer<typeof beliefBenchmarkExampleSchema>;
+export type BeliefBenchmarkExampleV2 = z.infer<typeof beliefBenchmarkExampleV2Schema>;
 export type BeliefBenchmarkResult = z.infer<typeof beliefBenchmarkResultSchema>;
+export type BeliefBenchmarkResultV2 = z.infer<typeof beliefBenchmarkResultV2Schema>;
 export type AiBenchmarkRun = z.infer<typeof aiBenchmarkRunSchema>;
+export type AiBenchmarkRunV2 = z.infer<typeof aiBenchmarkRunV2Schema>;
+export type VersionedAiBenchmarkRun = z.infer<typeof versionedAiBenchmarkRunSchema>;
 export type TransferBenchmarkExample = z.infer<typeof transferBenchmarkExampleSchema>;
 export type TransferBenchmarkResult = z.infer<typeof transferBenchmarkResultSchema>;
 export type TransferBenchmarkRun = z.infer<typeof transferBenchmarkRunSchema>;

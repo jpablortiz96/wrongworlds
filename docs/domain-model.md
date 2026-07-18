@@ -174,7 +174,7 @@ There is no REST route, MCP server, embed protocol, authentication, or durable r
 
 ## Milestone 3 language and transfer companions
 
-`BeliefModel@1.0.0` is a validated interpretation of learner prose, not a truth record. It stores bounded claims, variables, reasoning-pattern labels, uncertainty language, and a concise mirror. The original initial/revised text remains separately owned by `LearningSession`. Each successful interpretation carries `belief-model.v1`, configured model/mode, latency, and SHA-256 input/output hashes.
+`BeliefModel@2.0.0` is the current validated interpretation of learner prose, not a truth record. It stores bounded claims, explicitly mentioned explanatory variables, reasoning-pattern labels, uncertainty language, and a concise mirror. `causalStrength` is expressed linguistic confidence only; deterministic reconciliation owns evidential validity. `claimedEffect: sales` is separate from explanatory variables. V1 remains valid for historical fixtures/runs. Each successful current interpretation carries contract, prompt, runtime profile, effective timeout/retry settings, configured model/mode, latency, and SHA-256 input/output hashes.
 
 `ReasoningChangeMap@1.0.0` is produced by a pure reconciliation function. Initial and revised models propose the claims to compare; only recorded one-factor comparisons may place a claim in `claimsSupportedByEvidence`. Untested factors remain explicitly unsupported/unresolved. Both experience surfaces receive the same `BeliefConstellationModel`; switching surface is presentation state only.
 
@@ -186,6 +186,6 @@ Bloom Station is the single transfer exhibit. Its validated manifest owns baseli
 
 `BeliefBenchmarkExample` and `TransferBenchmarkExample` are versioned, runtime-validated evidence inputs. Human labels and acceptable ambiguity alternatives belong to the belief example; observable action sequences and human expected terminal states belong to the transfer example. Split membership is data, not inferred by the runner.
 
-`AiBenchmarkRun@evidence-benchmark.v1` and `TransferBenchmarkRun@evidence-benchmark.v1` are append-only raw envelopes. They pin run/dataset IDs and hashes; AI runs also pin mode, configured model, prompt/output-schema/pricing versions, repeat and budget settings, per-example latency/retry/usage, sanitized structured output, parsed output, validation failures, and cost resolution state. System timestamps identify runs but never determine a simulation or learning result.
+`AiBenchmarkRun@evidence-benchmark.v1` remains the append-only historical envelope. Clarified belief runs use `evidence-benchmark.v2` and additionally pin `BeliefModel@2.0.0`, `belief-model.v2`, `belief-runtime.v2`, effective timeout/retry policy, and exact requested IDs. `TransferBenchmarkRun@evidence-benchmark.v1` is unchanged. System timestamps identify runs but never determine a simulation or learning result.
 
 Reports are pure projections of raw runs plus the exact dataset version. Metric functions emit individual field, set, bilingual, risk, operational, stability, and confusion-matrix measures; they do not emit an aggregate learner or model score. `EvidenceArchiveManifest@evidence-archive.v1` can publish metrics only for verified records with report paths. Pending records cannot carry metrics.

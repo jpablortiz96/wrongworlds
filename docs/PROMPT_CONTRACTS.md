@@ -1,13 +1,30 @@
 # Prompt Contracts
 
-## Belief interpretation v1
+## Belief interpretation v2 — current
+
+Source: `src/integrations/openai/prompts/belief-model.v2.ts`
+Schema: `BeliefModel@2.0.0`
+
+Inputs remain limited to locale, stage (`initial` or `revised`), and learner text. The contract separates three ideas that v1 could blur:
+
+- `causalStrength` is linguistic confidence only. `certain` is direct/unhedged; `probable` requires likely/probably/probablemente wording; `possible` requires may/might/could/possibly/puede/podría wording; `unclear` means no interpretable causal confidence.
+- Objective evidential validity is never encoded in `causalStrength`; deterministic reconciliation owns it.
+- `mentionedExplanatoryVariables` contains only explicitly present campaign, festival, district, or time. Sales is the effect in `claimedEffect`, never an explanatory variable.
+
+Examples: “The campaign may have contributed” and “La campaña podría haber contribuido” are `possible`. “The festival probably contributed” and “El festival probablemente contribuyó” are `probable`. “Festival and district contributed” and “Festival y distrito contribuyeron” are `certain` when unhedged, even though deterministic evidence may still be incomplete.
+
+`single_cause_assumption` requires an explicit or strong alone/full-cause implication. `insufficient_information` applies to explicit insufficiency or unresolved causal magnitude/evidence. The prompt still forbids diagnosis, correctness judgment, hidden-value inference, and grading.
+
+The response passes Structured Outputs and a second local Zod parse. Refusal, missing output, invalid schema, timeout, or provider error returns a typed recoverable failure.
+
+## Belief interpretation v1 — historical compatibility
 
 Source: `src/integrations/openai/prompts/belief-model.v1.ts`
 Schema: `BeliefModel@1.0.0`
 
 Inputs are limited to locale, stage (`initial` or `revised`), and the learner text already stored by the session. The developer prompt requires honest ambiguity, forbids diagnosis and correctness judgment, and limits labels to the schema allowlists.
 
-The response must parse through `zodTextFormat` and then pass a second local Zod parse. Refusal, missing parsed output, invalid schema, timeout, or provider error returns a typed recoverable failure.
+V1 remains available only to validate/report preserved fixtures and raw runs. Its `mentionedVariables` may include `sales`, and its historical `causalStrength` labels must not be reinterpreted using v2 definitions.
 
 ## Reasoning change reconciliation v1
 
@@ -22,8 +39,10 @@ Sanitized fixtures under `evidence/ai/fixtures/` contain a locale, stage, synthe
 
 ## Benchmark/versioning contract
 
-Prompt `belief-model.v1` is evaluated against `belief-benchmark.v1`. Development examples may inform a future prompt revision. The frozen holdout may be evaluated, but once its result is viewed it may not be used to silently tune v1. Any prompt change becomes a new named prompt version and raw run; any change to holdout inputs, labels, alternatives, or split becomes a new dataset version.
+Prompt `belief-model.v1` is evaluated only against `belief-benchmark.v1`; prompt `belief-model.v2` is evaluated only against `belief-benchmark.v2`. Report generation dispatches by raw schema/dataset so v1 metrics never acquire v2 meanings.
+
+The v2 dataset mechanically preserves all holdout inputs, substantive labels, alternatives, rationales, IDs, and split membership. Only declared development examples receive semantic corrections. Observed live outputs cannot widen holdout alternatives or tune labels.
 
 The runner records prompt/schema/dataset versions and hashes in every raw result. It persists the sanitized structured output and parsed result separately, records validation failure instead of dropping it, and never asks the model to grade its own output. Narrative mirror wording can be counted for drift in repeated live runs, but human labels apply only to structured fields.
 
-Live benchmark mode requires explicit credentials, calls the same production interpreter with `store: false`, and has no fallback. Fixture mode is never substituted for a failed or missing live call.
+Live benchmark mode requires explicit credentials, calls the same version-selected production interpreter with `store: false`, and has no fallback. Fixture mode is never substituted for a failed or missing live call. `belief-runtime.v1` is 8 seconds plus one application retry; `belief-runtime.v2` is one 15-second window with zero automatic retries. The SDK has `maxRetries: 0`; its timeout aborts the fetch through `AbortController`. Effective settings are recorded in every v2 raw run.

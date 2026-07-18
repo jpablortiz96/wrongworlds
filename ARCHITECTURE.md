@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **MVP architecture baseline with Milestone 3 language interpretation and deterministic transfer implemented**. Locked boundaries are identified below; internal module layout remains reversible.
+Status: **MVP architecture baseline with Milestone 4.1 versioned language interpretation and evidence contracts implemented**. Locked boundaries are identified below; internal module layout remains reversible.
 
 ## Architectural goals
 
@@ -100,7 +100,7 @@ Owns:
 - Transfer Challenge definition/evaluation.
 - Learning Evidence Card projection.
 
-Milestone 3 parses initial and revised text into `BeliefModel@1.0.0`, then deterministically reconciles those interpretations with recorded comparisons. Structured selections and action rules still determine reconstruction and transfer; model output cannot unlock or grade.
+Milestone 4.1 parses new interactive interpretations into `BeliefModel@2.0.0`, then deterministically reconciles them with recorded comparisons. V1 remains a historical contract for preserved fixtures and raw runs. In v2, linguistic confidence is not evidential validity, explanatory variables exclude the `sales` effect, and structured selections/action rules still determine reconstruction and transfer; model output cannot unlock or grade.
 
 ### 3. Experience UI — locked boundary
 
@@ -143,11 +143,13 @@ It translates protocols to application commands/queries. Milestone 1 implements 
 - Commands are idempotent by `(runId, clientEventId)`.
 - Records that depend on content or logic include `worldVersion`, `engineVersion`, `learningPolicyVersion`, and `schemaVersion`.
 - AI records include configured model, prompt-template version, schema version, latency, mode, and input/output hashes. Raw text remains only in the existing local session; keys and full provider payloads are not stored in evidence.
+- V2 benchmark records additionally pin runtime-profile version, effective timeout/retry policy, exact requested IDs, and dataset/contract versions. These fields cannot be inferred later from current defaults.
 - Timestamps support ordering and operations; they never affect simulation results.
 
 ## AI failure and safety behavior
 
 - Missing `OPENAI_API_KEY` or `OPENAI_MODEL` selects visibly labeled deterministic fixture mode before a call. Once enabled, timeout, unavailable model, invalid output, or failed validation becomes a recoverable error; it never silently changes model or mode.
+- `belief-runtime.v2` provides one 15-second provider window with zero automatic retries. The SDK's own retries are disabled, its timeout aborts the fetch, and any retry in the product is an explicit manual action. Historical v1 evaluation remains reproducible as 8 seconds plus at most one application retry.
 - Free-form model text is not executable and cannot become database queries, simulation inputs, or HTML.
 - Reveal selection is an intersection: `model suggestion ∩ deterministically eligible reveal IDs`.
 - Correctness is computed by a rubric over structured claims, actions, and simulation facts. AI feedback cannot change the result.
@@ -165,10 +167,10 @@ It translates protocols to application commands/queries. Milestone 1 implements 
 
 The evidence package is an offline evaluation and publication pipeline, not a fifth source of product truth:
 
-1. Versioned JSONL datasets contain synthetic inputs and human-authored reference labels. Development and frozen holdout membership are explicit.
+1. Versioned JSONL datasets contain synthetic inputs and human-authored reference labels. Development and frozen holdout membership are explicit. V1 and v2 belief datasets are separate; v2 holdout is a mechanical migration while development corrections are declared.
 2. Thin CLI runners call the production belief interpreter and Bloom transfer implementation. Live AI mode is opt-in, bounded, server-side, `store: false`, and has no fixture fallback.
 3. Every invocation writes one new schema-valid raw artifact. Existing run files are never overwritten.
-4. Pure metric functions derive per-field language metrics, risk checks, confusion matrices, stability measures, latency, retries, and usage. No opaque combined score is computed.
+4. Pure metric functions dispatch by raw contract. V1 retains its original strength/variable semantics; v2 separately derives cause acceptable match, linguistic-confidence acceptable match, reasoning/explanatory-variable precision/recall/F1, invalid-output/timeout/retry rates, latency percentiles, and structured-label stability. No opaque combined score is computed.
 5. Reports, CSV tables, and SVG plots are regenerated from raw artifacts. `evidence:verify` recalculates them offline and rejects mismatches or untraceable public references.
 6. The server-rendered `/evidence` archive reads a committed manifest that points only to verified raw/report artifacts. Missing live evidence is rendered as pending.
 

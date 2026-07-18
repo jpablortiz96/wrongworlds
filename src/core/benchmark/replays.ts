@@ -14,8 +14,12 @@ function fixtureInterpretation(text: string, locale: "en" | "es", stage: "initia
   return {
     beliefModel,
     provenance: {
-      promptVersion: "belief-model.v1",
-      model: "fixture-belief-v1",
+      contractVersion: "2.0.0",
+      promptVersion: "belief-model.v2",
+      runtimeProfileVersion: "belief-runtime.v2",
+      effectiveTimeoutMs: 15_000,
+      effectiveRetryCount: 0,
+      model: "fixture-belief-v2",
       mode: "fixture",
       latencyMs: 0,
       inputHash: suffix,

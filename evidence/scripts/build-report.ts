@@ -1,11 +1,16 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { aiBenchmarkRunSchema, beliefBenchmarkExampleSchema, transferBenchmarkExampleSchema, transferBenchmarkRunSchema } from "../../src/core/benchmark/schemas";
-import { buildAiReportArtifacts, buildTransferReportArtifacts, type ReportArtifacts } from "../../src/core/benchmark/report";
+import { aiBenchmarkRunSchema, aiBenchmarkRunV2Schema, beliefBenchmarkExampleSchema, beliefBenchmarkExampleV2Schema, transferBenchmarkExampleSchema, transferBenchmarkRunSchema } from "../../src/core/benchmark/schemas";
+import { buildAiReportArtifacts, buildAiReportArtifactsV2, buildTransferReportArtifacts, type ReportArtifacts } from "../../src/core/benchmark/report";
 import { isMain, parseArguments, readJsonLines, repositoryRoot, writeText } from "./lib";
 
 export async function buildArtifactsForRun(relativeRunPath: string): Promise<ReportArtifacts> {
   const raw: unknown = JSON.parse(await readFile(path.join(repositoryRoot, relativeRunPath), "utf8"));
+  const aiV2 = aiBenchmarkRunV2Schema.safeParse(raw);
+  if (aiV2.success) {
+    const examples = await readJsonLines("evidence/datasets/belief-benchmark.v2.jsonl", beliefBenchmarkExampleV2Schema);
+    return buildAiReportArtifactsV2(aiV2.data, examples);
+  }
   const ai = aiBenchmarkRunSchema.safeParse(raw);
   if (ai.success) {
     const examples = await readJsonLines("evidence/datasets/belief-benchmark.v1.jsonl", beliefBenchmarkExampleSchema);
@@ -32,12 +37,13 @@ export async function writeReportArtifacts(relativeRunPath: string, prefix: stri
 if (isMain(import.meta.url)) {
   const args = parseArguments(process.argv.slice(2));
   const run = args.get("run");
-  const prefix = args.get("prefix");
-  if (!run || !prefix) {
-    process.stderr.write("Usage: build-report.ts --run evidence/runs/<run>.json --prefix <name>\n");
+  const normalizedRun = run?.endsWith(".json") ? run : run ? `evidence/runs/${run}.json` : undefined;
+  const prefix = args.get("prefix") ?? run?.replace(/\.json$/u, "").split(/[\\/]/u).at(-1);
+  if (!normalizedRun || !prefix) {
+    process.stderr.write("Usage: benchmark:report -- --run <run-id> [--prefix <name>]\n");
     process.exitCode = 1;
   } else {
-    writeReportArtifacts(run, prefix).then(() => process.stdout.write(`Built reports for ${run}.\n`)).catch((error: unknown) => {
+    writeReportArtifacts(normalizedRun, prefix).then(() => process.stdout.write(`Built reports for ${normalizedRun}. The archive was not modified.\n`)).catch((error: unknown) => {
       process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
       process.exitCode = 1;
     });

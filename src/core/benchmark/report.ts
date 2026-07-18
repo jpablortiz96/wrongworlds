@@ -1,7 +1,9 @@
-import { buildBeliefMetrics, buildTransferMetrics } from "./metrics";
+import { buildBeliefMetrics, buildBeliefMetricsV2, buildTransferMetrics } from "./metrics";
 import type {
   AiBenchmarkRun,
+  AiBenchmarkRunV2,
   BeliefBenchmarkExample,
+  BeliefBenchmarkExampleV2,
   TransferBenchmarkExample,
   TransferBenchmarkRun,
 } from "./schemas";
@@ -78,6 +80,70 @@ export function buildAiReportArtifacts(run: AiBenchmarkRun, examples: readonly B
     ["Variables", metrics.overall.relevantVariables.f1],
   ] as const;
   const svg = buildBarChart(`Belief fixture — ${run.runId}`, bars);
+  return { json: `${JSON.stringify(report, null, 2)}\n`, csv, markdown, svg };
+}
+
+export function buildAiReportArtifactsV2(
+  run: AiBenchmarkRunV2,
+  examples: readonly BeliefBenchmarkExampleV2[],
+): ReportArtifacts {
+  const metrics = buildBeliefMetricsV2(run, examples);
+  const report = {
+    schemaVersion: "evidence-report.v2",
+    reportType: "belief_interpretation_clarified",
+    generatedFromRunId: run.runId,
+    generatedFromDatasetVersion: run.datasetVersion,
+    generatedFromContractVersion: run.beliefModelContractVersion,
+    generatedFromRuntimeProfileVersion: run.runtimeProfileVersion,
+    verificationStatus: "verified",
+    publicationStatus: "exploratory_not_promoted",
+    limitation: run.mode === "fixture"
+      ? "Fixture mode verifies the versioned contract, runner, and reporting pipeline. It is not live-model quality evidence."
+      : "Live metrics evaluate schema-bound language interpretation against development labels; they do not measure evidential correctness or learning efficacy.",
+    metricSemantics: {
+      causalStrength: "learner_expressed_linguistic_confidence_only",
+      explanatoryVariables: "explicit_explanatory_variables_only_effect_excluded",
+      objectiveSupport: "not_measured_here_deterministic_reconciliation_authority",
+    },
+    metrics,
+  } as const;
+  const rows: Array<[string, string, number | string | null]> = [
+    ["semantic", "cause_acceptable_match", metrics.overall.causeAcceptableMatch],
+    ["linguistic_confidence", "acceptable_match", metrics.overall.linguisticConfidenceAcceptableMatch],
+    ["reasoning_patterns", "precision", metrics.overall.reasoningPatterns.precision],
+    ["reasoning_patterns", "recall", metrics.overall.reasoningPatterns.recall],
+    ["reasoning_patterns", "f1", metrics.overall.reasoningPatterns.f1],
+    ["explanatory_variables", "precision", metrics.overall.explanatoryVariables.precision],
+    ["explanatory_variables", "recall", metrics.overall.explanatoryVariables.recall],
+    ["explanatory_variables", "f1", metrics.overall.explanatoryVariables.f1],
+    ["operations", "invalid_output_rate", metrics.operations.invalidOutputRate],
+    ["operations", "timeout_rate", metrics.operations.timeoutRate],
+    ["operations", "retry_rate", metrics.operations.retryRate],
+    ["operations", "latency_median_ms", metrics.operations.latencyMs.median],
+    ["operations", "latency_p90_ms", metrics.operations.latencyMs.p90],
+    ["operations", "latency_p95_ms", metrics.operations.latencyMs.p95],
+    ["stability", "structured_label_stability", metrics.stability.structuredLabelStability],
+  ];
+  const csv = ["group,metric,value", ...rows.map((row) => row.map(escapeCsv).join(","))].join("\n") + "\n";
+  const markdown = `# Clarified belief benchmark — ${run.runId}\n\n` +
+    `- Verification: **verified**\n- Publication: **exploratory, not promoted**\n- Mode: **${run.mode}**\n- Model: \`${run.model}\`\n` +
+    `- Contract: \`BeliefModel@${run.beliefModelContractVersion}\`\n- Prompt: \`${run.promptVersion}\`\n- Dataset: \`${run.datasetVersion}\`\n` +
+    `- Runtime: \`${run.runtimeProfileVersion}\` · ${run.effectiveTimeoutMs} ms · ${run.effectiveRetryCount} automatic retries\n\n` +
+    `> ${report.limitation}\n\n` +
+    `| Metric family | Metric | Value |\n|---|---|---:|\n` +
+    `| Semantic | Cause acceptable match | ${formatMetric(metrics.overall.causeAcceptableMatch)} |\n` +
+    `| Linguistic confidence | Acceptable match | ${formatMetric(metrics.overall.linguisticConfidenceAcceptableMatch)} |\n` +
+    `| Reasoning patterns | Precision / recall / F1 | ${formatMetric(metrics.overall.reasoningPatterns.precision)} / ${formatMetric(metrics.overall.reasoningPatterns.recall)} / ${formatMetric(metrics.overall.reasoningPatterns.f1)} |\n` +
+    `| Explanatory variables | Precision / recall / F1 | ${formatMetric(metrics.overall.explanatoryVariables.precision)} / ${formatMetric(metrics.overall.explanatoryVariables.recall)} / ${formatMetric(metrics.overall.explanatoryVariables.f1)} |\n` +
+    `| Operational failures | Invalid / timeout rates | ${formatMetric(metrics.operations.invalidOutputRate)} / ${formatMetric(metrics.operations.timeoutRate)} |\n` +
+    `| Stability | Structured-label stability | ${formatMetric(metrics.stability.structuredLabelStability)} |\n\n` +
+    `Latency median/p90/p95: ${formatMetric(metrics.operations.latencyMs.median)} / ${formatMetric(metrics.operations.latencyMs.p90)} / ${formatMetric(metrics.operations.latencyMs.p95)} ms.\n`;
+  const svg = buildBarChart(`Belief v2 — ${run.runId}`, [
+    ["Cause", metrics.overall.causeAcceptableMatch],
+    ["Confidence", metrics.overall.linguisticConfidenceAcceptableMatch],
+    ["Patterns", metrics.overall.reasoningPatterns.f1],
+    ["Variables", metrics.overall.explanatoryVariables.f1],
+  ]);
   return { json: `${JSON.stringify(report, null, 2)}\n`, csv, markdown, svg };
 }
 

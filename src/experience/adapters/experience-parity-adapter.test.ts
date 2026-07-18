@@ -98,7 +98,8 @@ describe("immersive parity adapter", () => {
     const interpretation = {
       beliefModel: createFixtureBeliefModel(session.initialBelief!.text, "en", "initial"),
       provenance: {
-        promptVersion: "belief-model.v1", model: "fixture-belief-v1", mode: "fixture",
+        contractVersion: "2.0.0", promptVersion: "belief-model.v2", runtimeProfileVersion: "belief-runtime.v2",
+        effectiveTimeoutMs: 15_000, effectiveRetryCount: 0, model: "fixture-belief-v2", mode: "fixture",
         latencyMs: 0, inputHash: "a".repeat(64), outputHash: "b".repeat(64),
       },
     } as const;

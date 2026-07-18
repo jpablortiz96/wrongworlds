@@ -1,12 +1,12 @@
 # AI Role and Authority
 
-Status: **Milestone 4 contract**. This document supplements the binding authority boundaries in `PRODUCT_CONSTITUTION.md`, ADR-015, and ADR-016.
+Status: **Milestone 4.1 clarified contract**. This document supplements the binding authority boundaries in `PRODUCT_CONSTITUTION.md`, ADR-015, ADR-016, and ADR-017.
 
 ## What GPT-5.6 does
 
-- Interprets an English or Spanish explanation into `BeliefModel@1.0.0`.
+- Interprets a new English or Spanish explanation into `BeliefModel@2.0.0`; v1 remains available only for historical artifact compatibility.
 - Mirrors the learner's claim without diagnosis, insult, or correctness judgment.
-- Identifies stated variables, omitted relevant variables, uncertainty language, and bounded reasoning-pattern labels.
+- Identifies explicitly stated explanatory variables, omitted relevant explanatory variables, linguistic-confidence wording, and bounded reasoning-pattern labels.
 - May phrase a concise, non-leading narrative summary.
 
 ## What GPT-5.6 does not do
@@ -20,7 +20,9 @@ Status: **Milestone 4 contract**. This document supplements the binding authorit
 
 ## Runtime modes
 
-`AI enabled` requires both `OPENAI_API_KEY` and `OPENAI_MODEL`. Calls occur only server-side, use the Responses API with Structured Outputs, request `store: false`, have a bounded timeout and at most one explicit application retry, and validate the parsed result again with Zod. SDK retries are disabled so evidence can report the actual retry count.
+`AI enabled` requires both `OPENAI_API_KEY` and `OPENAI_MODEL`. Calls occur only server-side, use the Responses API with Structured Outputs, request `store: false`, and validate again with Zod. `belief-runtime.v2` uses a 15-second timeout and zero automatic retries; SDK retries are also disabled. The installed SDK implements timeout cancellation with an `AbortController` around fetch. The existing recoverable UI permits a deliberate manual retry without duplicating a hidden request.
+
+`OPENAI_TIMEOUT_MS` may override the timeout for controlled verification. V2 raw runs record the profile, effective timeout, and effective retry count. Historical v1 reproduction retains its original 8-second/one-application-retry policy.
 
 If either variable is missing, the application uses visibly labeled deterministic fixture mode. Fixture mode is intended for tests, offline demos, and reproducible judging. An API error in enabled mode is shown as recoverable and does not silently switch modes or erase deterministic work.
 
@@ -30,13 +32,15 @@ The existing `LearningSession` stores the original belief and reflection because
 
 ## Deterministic reconciliation
 
-The BeliefModel is an interpretation, not ground truth. `ReasoningChangeMap` combines initial/revised models with experiment records. Only recorded controlled comparisons can support isolated-effect claims. Missing comparisons remain `not_yet_tested` or `unresolved`; model confidence cannot promote them.
+The BeliefModel is an interpretation, not ground truth. `causalStrength` reports how confidently the learner phrased a causal claim, not whether selected evidence supports it. `ReasoningChangeMap` combines initial/revised models with experiment records. Only recorded controlled comparisons can support isolated-effect claims. Missing comparisons remain `not_yet_tested` or `unresolved`; linguistic confidence cannot promote them.
+
+`claimedEffect` is sales. It is intentionally separate from `mentionedExplanatoryVariables`, whose only values are campaign, festival, district, and time. The model must not infer an explanatory variable merely because Signal City contains it.
 
 Official implementation references: [Structured model outputs](https://developers.openai.com/api/docs/guides/structured-outputs) and [GPT-5.6 Sol](https://developers.openai.com/api/docs/models/gpt-5.6-sol).
 
 ## Evaluation authority
 
-`belief-benchmark.v1` compares schema-bound fields with human-authored labels and predeclared acceptable alternatives. The model does not evaluate itself. Ambiguity honesty, exact/acceptable field matches, set precision/recall/F1, bilingual deltas, injection containment, failures, latency, retries, and token usage are reported separately; there is no combined quality or mastery score.
+`belief-benchmark.v2` compares the clarified schema with human-authored labels and predeclared alternatives. Cause acceptable match, linguistic-confidence acceptable match, reasoning-pattern precision/recall/F1, explanatory-variable precision/recall/F1, invalid output, timeout, retry, latency, and structured-label stability remain separate; there is no combined quality or mastery score. V1 reports retain their original strength/variable names and meanings.
 
 The development/holdout split is process-frozen, not secret. Looking at holdout results and then changing the prompt requires a new prompt version. Changing a holdout input, label, membership, or acceptable alternative requires a new dataset version. Fixture results validate plumbing only. Live results, when present, measure language-contract behavior and operations—not learning.
 

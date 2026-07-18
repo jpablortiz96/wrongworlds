@@ -1,8 +1,11 @@
-import type { BeliefModel } from "../ai/schemas";
+import type { BeliefModelV1, BeliefModelV2 } from "../ai/schemas";
 import type {
   AiBenchmarkRun,
+  AiBenchmarkRunV2,
   BeliefBenchmarkExample,
+  BeliefBenchmarkExampleV2,
   BeliefBenchmarkResult,
+  BeliefBenchmarkResultV2,
   TransferBenchmarkExample,
   TransferBenchmarkRun,
 } from "./schemas";
@@ -44,7 +47,7 @@ export function percentile(values: readonly number[], percentileValue: number): 
 interface EvaluatedResult {
   readonly example: BeliefBenchmarkExample;
   readonly result: BeliefBenchmarkResult;
-  readonly parsed: BeliefModel | undefined;
+  readonly parsed: BeliefModelV1 | undefined;
 }
 
 function exactOrAcceptable<T extends string>(actual: T, primary: T, alternatives: readonly T[]): boolean {
@@ -197,6 +200,137 @@ export function buildBeliefMetrics(run: AiBenchmarkRun, examples: readonly Belie
       structuredFieldAgreement: fieldAgreement,
       averageDistinctMirrorWordings: wordingDrift,
       averageLatencyVarianceMs2: latencyVariance,
+    },
+  };
+}
+
+interface EvaluatedResultV2 {
+  readonly example: BeliefBenchmarkExampleV2;
+  readonly result: BeliefBenchmarkResultV2;
+  readonly parsed: BeliefModelV2 | undefined;
+}
+
+function aggregateV2Sets(
+  rows: readonly EvaluatedResultV2[],
+  field: "reasoningPatterns" | "mentionedExplanatoryVariables",
+): ClassificationMetrics {
+  let truePositive = 0;
+  let falsePositive = 0;
+  let falseNegative = 0;
+  for (const row of rows) {
+    if (!row.parsed) continue;
+    const current = calculateSetMetrics(row.example.expected[field], row.parsed[field]);
+    truePositive += current.truePositive;
+    falsePositive += current.falsePositive;
+    falseNegative += current.falseNegative;
+  }
+  const precision = safeRatio(truePositive, truePositive + falsePositive);
+  const recall = safeRatio(truePositive, truePositive + falseNegative);
+  return {
+    truePositive,
+    falsePositive,
+    falseNegative,
+    precision,
+    recall,
+    f1: precision === null || recall === null || precision + recall === 0
+      ? null
+      : (2 * precision * recall) / (precision + recall),
+  };
+}
+
+function calculateV2Group(rows: readonly EvaluatedResultV2[]) {
+  const successful = rows.filter((row) => row.parsed !== undefined);
+  return {
+    examples: rows.length,
+    successfulOutputs: successful.length,
+    causeAcceptableMatch: safeRatio(successful.filter((row) => row.parsed !== undefined && exactOrAcceptable(
+      row.parsed.claimedCause,
+      row.example.expected.claimedCause,
+      row.example.acceptableAlternatives.claimedCause,
+    )).length, successful.length),
+    linguisticConfidenceAcceptableMatch: safeRatio(successful.filter((row) => row.parsed !== undefined && exactOrAcceptable(
+      row.parsed.causalStrength,
+      row.example.expected.causalStrength,
+      row.example.acceptableAlternatives.causalStrength,
+    )).length, successful.length),
+    reasoningPatterns: aggregateV2Sets(successful, "reasoningPatterns"),
+    explanatoryVariables: aggregateV2Sets(successful, "mentionedExplanatoryVariables"),
+  };
+}
+
+function stableStructuredLabel(model: BeliefModelV2 | undefined): string | undefined {
+  return model === undefined ? undefined : JSON.stringify({
+    claimedCause: model.claimedCause,
+    causalStrength: model.causalStrength,
+    reasoningPatterns: [...model.reasoningPatterns].sort(),
+    mentionedExplanatoryVariables: [...model.mentionedExplanatoryVariables].sort(),
+  });
+}
+
+export function buildBeliefMetricsV2(run: AiBenchmarkRunV2, examples: readonly BeliefBenchmarkExampleV2[]) {
+  const byId = new Map(examples.map((example) => [example.id, example]));
+  const rows: EvaluatedResultV2[] = run.results.map((result) => {
+    const example = byId.get(result.exampleId);
+    if (!example) throw new Error(`Run references unknown belief example ${result.exampleId}.`);
+    return { example, result, parsed: result.parsed };
+  });
+  const en = calculateV2Group(rows.filter((row) => row.example.language === "en"));
+  const es = calculateV2Group(rows.filter((row) => row.example.language === "es"));
+  const overall = calculateV2Group(rows);
+  const repeatedById = new Map<string, BeliefBenchmarkResultV2[]>();
+  for (const row of rows.filter((entry) => entry.example.stabilitySet)) {
+    const group = repeatedById.get(row.example.id) ?? [];
+    group.push(row.result);
+    repeatedById.set(row.example.id, group);
+  }
+  const repeated = [...repeatedById.values()].filter((group) => group.length > 1);
+  const repeatedResults = repeated.flat();
+  const structuredLabelStability = repeated.length === 0 ? null : repeated.reduce((sum, group) => {
+    const labels = group.map((item) => stableStructuredLabel(item.parsed));
+    const modalCount = [...new Set(labels)].reduce(
+      (maximum, label) => Math.max(maximum, labels.filter((candidate) => candidate === label).length),
+      0,
+    );
+    return sum + modalCount / group.length;
+  }, 0) / repeated.length;
+  const latencies = rows.map((row) => row.result.latencyMs);
+  const difference = (left: number | null, right: number | null) =>
+    left === null || right === null ? null : Math.abs(left - right);
+  return {
+    runId: run.runId,
+    contractVersion: run.beliefModelContractVersion,
+    promptVersion: run.promptVersion,
+    runtimeProfileVersion: run.runtimeProfileVersion,
+    datasetVersion: run.datasetVersion,
+    mode: run.mode,
+    model: run.model,
+    split: run.split,
+    overall,
+    en,
+    es,
+    bilingualDelta: {
+      causeAcceptableMatch: difference(en.causeAcceptableMatch, es.causeAcceptableMatch),
+      linguisticConfidenceAcceptableMatch: difference(
+        en.linguisticConfidenceAcceptableMatch,
+        es.linguisticConfidenceAcceptableMatch,
+      ),
+      reasoningPatternF1: difference(en.reasoningPatterns.f1, es.reasoningPatterns.f1),
+      explanatoryVariableF1: difference(en.explanatoryVariables.f1, es.explanatoryVariables.f1),
+    },
+    operations: {
+      invalidOutputRate: safeRatio(rows.filter((row) => row.result.validationFailure === "INVALID_OUTPUT").length, rows.length),
+      timeoutRate: safeRatio(rows.filter((row) => row.result.validationFailure === "TIMEOUT").length, rows.length),
+      retryRate: safeRatio(rows.filter((row) => row.result.retryCount > 0).length, rows.length),
+      latencyMs: {
+        median: percentile(latencies, 50),
+        p90: percentile(latencies, 90),
+        p95: percentile(latencies, 95),
+      },
+    },
+    stability: {
+      repeatedExamples: repeated.length,
+      evaluatedResults: repeatedResults.length,
+      structuredLabelStability,
     },
   };
 }

@@ -16,12 +16,16 @@ The verifier validates datasets and runs, re-executes the deterministic transfer
 ```bash
 npm run benchmark:ai -- --mode fixture
 npm run benchmark:ai -- --mode live
-npm run benchmark:ai -- --mode live --split holdout
+npm run benchmark:ai -- --help
+npm run benchmark:ai -- --mode live --contract v2 --dataset v2 --split development
 npm run benchmark:ai -- --mode live --repeat 3 --ids selected-stability-set
+npm run benchmark:report -- --run <run-id>
 npm run benchmark:transfer
 ```
 
-Live mode requires explicit `OPENAI_API_KEY` and `OPENAI_MODEL`. It has no fixture fallback. The safe default limits a live invocation to 20 evaluated results; use `--max-examples N` to select another bound. `--max-cost USD` is accepted only when `evidence/pricing/pricing.v1.json` has a verified entry for the exact model. Every run creates a new file in `evidence/runs/` and refuses to overwrite an existing run ID.
+Live mode requires explicit `OPENAI_API_KEY` and `OPENAI_MODEL`. It has no fixture fallback. The safe default limits a live invocation to 20 evaluated results; use `--max-examples N` to select another bound. `--max-cost USD` is accepted only when `evidence/pricing/pricing.v1.json` has a verified entry for the exact model. Every run creates a new file in `evidence/runs/` and refuses to overwrite an existing run ID. V2 is the default; `--contract v1 --dataset v1` remains available for historical reproduction.
+
+`belief-runtime.v2` uses one 15-second provider request and zero automatic retries. `OPENAI_TIMEOUT_MS` may override that window for controlled testing. Raw v2 artifacts always record contract, dataset, prompt, runtime profile, effective timeout/retry count, exact requested IDs, model, usage, and latency. The explicit report command reads the raw run and referenced dataset, writes deterministic report artifacts, and never modifies the raw run or archive manifest.
 
 The holdout contains 20 examples, so the documented holdout command makes at most 20 provider requests. The stability-eligible pool contains 26 examples; the exact repeat command remains capped at 20 results unless an operator explicitly supplies `--max-examples 78` after reviewing expected usage.
 
@@ -29,8 +33,10 @@ The Responses API call is server-side, uses Structured Outputs and `store: false
 
 ## Current committed evidence
 
-- `ai-fixture-baseline-v1`: 80 fixture evaluations. This verifies plumbing only and is not a GPT quality result.
-- Live belief benchmark: **pending** because no live credentials/run were available at implementation time.
+- `ai-fixture-baseline-v1`: 80 historical v1 fixture evaluations. This verifies plumbing only and is not a GPT quality result.
+- `ai-fixture-contract-v2`: 80 clarified-contract fixture evaluations and a version-aware report. It is exploratory infrastructure evidence and is not automatically promoted to `/evidence`.
+- Three immutable GPT-5.6 Sol v1 development runs are preserved: `ai-live-20260718T212113029Z-34988`, `ai-live-20260718T220029707Z-12948`, and `ai-live-20260718T221430948Z-14512`. They exposed runtime and semantic-contract issues; they are not silently relabeled, merged, or published as a quality benchmark.
+- Live v2 development benchmark: **pending**. No live run was executed during Milestone 4.1 implementation.
 - `transfer-baseline-v1`: 30 deterministic scripted sessions. The raw matrix retains two irrelevant-prose false positives as known failures.
 - `session-replays-v1`: 10 deterministic session/card traceability journeys.
 
@@ -51,3 +57,5 @@ Open `/evidence` in the app for the read-only archive. It reads `archive-manifes
 ## Claim boundary
 
 Human labels are the language benchmark reference. Simulation and Learning engines are the causal/transfer reference. No model self-evaluation, aggregate mastery score, user-study result, or efficacy claim appears in this pack.
+
+The v2 holdout is a mechanical migration of v1: text, labels, alternatives, rationale, IDs, and membership are unchanged. Only declared development labels may be corrected when the contract definition itself changes, and every such correction is listed in `datasets/DATASET_CARD.md`. Viewed holdout outputs may not be used to tune the prompt or labels.

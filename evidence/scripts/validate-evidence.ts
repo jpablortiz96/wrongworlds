@@ -1,8 +1,11 @@
+import { createHash } from "node:crypto";
 import { readFile, readdir, access } from "node:fs/promises";
 import path from "node:path";
 import {
   aiBenchmarkRunSchema,
+  aiBenchmarkRunV2Schema,
   beliefBenchmarkExampleSchema,
+  beliefBenchmarkExampleV2Schema,
   sessionReplayFixtureSchema,
   transferBenchmarkExampleSchema,
   transferBenchmarkRunSchema,
@@ -30,12 +33,16 @@ async function requireFile(relativePath: string): Promise<void> {
 export async function validateEvidence(): Promise<string[]> {
   const checks: string[] = [];
   const beliefs = await readJsonLines("evidence/datasets/belief-benchmark.v1.jsonl", beliefBenchmarkExampleSchema);
+  const beliefsV2 = await readJsonLines("evidence/datasets/belief-benchmark.v2.jsonl", beliefBenchmarkExampleV2Schema);
   const transfers = await readJsonLines("evidence/datasets/transfer-benchmark.v1.jsonl", transferBenchmarkExampleSchema);
   const replays = await readJsonLines("evidence/replays/session-replays.v1.jsonl", sessionReplayFixtureSchema);
   if (beliefs.length < 80 || beliefs.filter((item) => item.language === "en").length < 40 || beliefs.filter((item) => item.language === "es").length < 40) {
     throw new Error("Belief dataset does not meet the 80 / 40 EN / 40 ES minimum.");
   }
   if (beliefs.filter((item) => item.split === "holdout").length !== 20) throw new Error("Frozen holdout must contain 20 examples in v1.");
+  if (beliefsV2.length !== beliefs.length || beliefsV2.filter((item) => item.split === "holdout").length !== 20) {
+    throw new Error("V2 belief dataset must preserve the 80-example / 20-holdout split.");
+  }
   if (transfers.length < 30) throw new Error("Transfer dataset must contain at least 30 sessions.");
   if (replays.length !== 10) throw new Error("Exactly 10 milestone replay fixtures are required.");
   const ids = new Set<string>();
@@ -48,7 +55,7 @@ export async function validateEvidence(): Promise<string[]> {
     if (priorSplit && priorSplit !== example.split) throw new Error(`Input leakage across splits: ${example.id}`);
     inputs.set(normalized, example.split);
   }
-  checks.push(`datasets: ${beliefs.length} belief, ${transfers.length} transfer, ${replays.length} replay fixtures`);
+  checks.push(`datasets: ${beliefs.length} belief v1, ${beliefsV2.length} belief v2, ${transfers.length} transfer, ${replays.length} replay fixtures`);
 
   const runFiles = (await readdir(path.join(repositoryRoot, "evidence/runs"))).filter((name) => name.endsWith(".json"));
   if (runFiles.length === 0) throw new Error("No committed raw run artifacts found.");
@@ -60,11 +67,27 @@ export async function validateEvidence(): Promise<string[]> {
       if (ai.data.mode === "fixture" && ai.data.model !== "fixture-belief-v1") throw new Error(`${file} disguises fixture mode.`);
       continue;
     }
+    const aiV2 = aiBenchmarkRunV2Schema.safeParse(raw);
+    if (aiV2.success) {
+      if (aiV2.data.datasetHash !== sha256(beliefsV2)) throw new Error(`${file} v2 dataset hash does not match.`);
+      if (aiV2.data.mode === "fixture" && aiV2.data.model !== "fixture-belief-v2") throw new Error(`${file} disguises v2 fixture mode.`);
+      continue;
+    }
     const transfer = transferBenchmarkRunSchema.safeParse(raw);
     if (!transfer.success) throw new Error(`Invalid raw run ${file}.`);
     if (transfer.data.datasetHash !== sha256(transfers)) throw new Error(`${file} dataset hash does not match.`);
     const recalculated = transfers.map(evaluateTransferExample);
     if (JSON.stringify(recalculated) !== JSON.stringify(transfer.data.results)) throw new Error(`${file} differs from current transfer implementation.`);
+  }
+  const preservedLiveHashes: Readonly<Record<string, string>> = {
+    "ai-live-20260718T212113029Z-34988.json": "c57da7ff1099de0104e888f2d80c9479ee3034dad075bb0f86b39b25a916316b",
+    "ai-live-20260718T220029707Z-12948.json": "3236e24a07d026a76af5a4b91cc55dcfa3cab45a785739fe599788a4cf01cccc",
+    "ai-live-20260718T221430948Z-14512.json": "4bd814c9182b01d167954c623d6bef78baf07c02944ff8618b62a275457c35be",
+  };
+  for (const [file, expectedHash] of Object.entries(preservedLiveHashes)) {
+    const bytes = await readFile(path.join(repositoryRoot, "evidence/runs", file));
+    const actualHash = createHash("sha256").update(bytes).digest("hex");
+    if (actualHash !== expectedHash) throw new Error(`Immutable exploratory run changed: ${file}.`);
   }
   checks.push(`raw runs: ${runFiles.length} schema-valid append-only artifacts`);
 

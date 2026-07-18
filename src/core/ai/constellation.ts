@@ -24,20 +24,24 @@ export function createBeliefConstellation(
   experiments: readonly ExperimentRecord[],
   changeMap?: ReasoningChangeMap,
 ): BeliefConstellationModel {
-  const initialMentioned = new Set(initial?.beliefModel.mentionedVariables ?? []);
-  const revisedMentioned = new Set(revised?.beliefModel.mentionedVariables ?? []);
+  const initialMentioned = new Set(initial?.beliefModel.mentionedExplanatoryVariables ?? []);
+  const revisedMentioned = new Set(revised?.beliefModel.mentionedExplanatoryVariables ?? []);
   const evidenceFactors = [...new Set(experiments.flatMap((record) =>
     record.comparison.classification === "temporal" ? [] : record.comparison.changedFactors,
   ))];
   return {
-    nodes: [...variables, "sales" as const].map((id) => ({
-      id,
-      initial: initialMentioned.has(id),
-      revised: revisedMentioned.has(id),
-      status: evidenceFactors.includes(id) ? "evidence"
-        : initialMentioned.has(id) ? "claimed"
-          : revisedMentioned.has(id) ? "considered" : "unexamined",
-    })),
+    nodes: [...variables, "sales" as const].map((id) => {
+      const initiallyPresent = id === "sales" ? initial !== undefined : initialMentioned.has(id);
+      const revisedPresent = id === "sales" ? revised !== undefined : revisedMentioned.has(id);
+      return {
+        id,
+        initial: initiallyPresent,
+        revised: revisedPresent,
+        status: evidenceFactors.includes(id) ? "evidence"
+          : initiallyPresent ? "claimed"
+            : revisedPresent ? "considered" : "unexamined",
+      };
+    }),
     initialCause: initial?.beliefModel.claimedCause,
     revisedCause: revised?.beliefModel.claimedCause,
     evidenceFactors,

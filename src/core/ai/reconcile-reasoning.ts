@@ -26,10 +26,10 @@ export function reconcileReasoningChange(
   locale: Locale,
 ): ReasoningChangeMap {
   const tested = evidencedFactors(comparisons);
-  const initialVariables = new Set(initial.mentionedVariables);
-  const newlyConsideredVariables = revised.mentionedVariables.filter(
+  const initialVariables = new Set(initial.mentionedExplanatoryVariables);
+  const newlyConsideredVariables = revised.mentionedExplanatoryVariables.filter(
     (variable): variable is RelevantBeliefVariable =>
-      variable !== "sales" && !initialVariables.has(variable),
+      !initialVariables.has(variable),
   );
   const retainedClaims = initial.claimedCause === revised.claimedCause ? [claimFor(revised)] : [];
   const revisedClaims = initial.claimedCause !== revised.claimedCause || initial.causalStrength !== revised.causalStrength
@@ -37,7 +37,7 @@ export function reconcileReasoningChange(
     : [];
 
   const revisedCauses = revised.claimedCause === "multiple"
-    ? revised.mentionedVariables.filter((variable) => ["campaign", "festival", "district"].includes(variable))
+    ? revised.mentionedExplanatoryVariables.filter((variable) => ["campaign", "festival", "district"].includes(variable))
     : [revised.claimedCause];
   const supportedCauses = revisedCauses.filter((cause) => tested.has(cause));
   const unsupportedCauses = revisedCauses.filter(
