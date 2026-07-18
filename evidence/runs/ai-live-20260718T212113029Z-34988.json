@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "evidence-benchmark.v1",
+  "runId": "ai-live-20260718T212113029Z-34988",
+  "createdAt": "2026-07-18T21:21:13.030Z",
+  "mode": "live",
+  "model": "gpt-5.6-sol",
+  "promptVersion": "belief-model.v1",
+  "outputSchemaVersion": "1.0.0",
+  "datasetVersion": "belief-benchmark.v1",
+  "datasetHash": "c41fa20e3aa90eb7c58cfc73396010732045029182e0eb615f2d7e92d6a0314d",
+  "split": "development",
+  "repeat": 1,
+  "maxExamples": 1,
+  "pricingVersion": "pricing.v1",
+  "costStatus": "unresolved",
+  "stoppedReason": "max_examples",
+  "results": [
+    {
+      "exampleId": "belief-en-001",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 3641,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "6f4342031da916dce740c04eee4d4460d03c038acc84fd72e0025ff3b5e89c7c",
+      "outputHash": "b7ba7db75661b62ea6e14df8501422804c5148eaf274663ac750585c143638db",
+      "sanitizedRawOutput": {
+        "schemaVersion": "1.0.0",
+        "language": "en",
+        "primaryClaim": "The marketing campaign caused sales to increase.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedVariables": [
+          "campaign",
+          "sales"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You attribute the sales increase to the marketing campaign."
+      },
+      "parsed": {
+        "schemaVersion": "1.0.0",
+        "language": "en",
+        "primaryClaim": "The marketing campaign caused sales to increase.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedVariables": [
+          "campaign",
+          "sales"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You attribute the sales increase to the marketing campaign."
+      },
+      "usage": {
+        "inputTokens": 457,
+        "outputTokens": 101,
+        "totalTokens": 558
+      }
+    }
+  ]
+}
