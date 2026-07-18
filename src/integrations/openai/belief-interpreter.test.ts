@@ -24,6 +24,31 @@ describe("AI belief interpreter boundary", () => {
     }
   });
 
+  it("keeps deterministic E2E mode in fixture when credentials are inherited", () => {
+    const config = resolveAiRuntimeConfig({
+      NODE_ENV: "test",
+      WRONGWORLDS_E2E_MODE: "deterministic",
+      OPENAI_API_KEY: "inherited-test-key",
+      OPENAI_MODEL: "inherited-test-model",
+    } as NodeJS.ProcessEnv);
+
+    expect(config).toEqual({ mode: "fixture", model: "fixture-belief-v1" });
+  });
+
+  it("keeps manual credential-based mode selection when E2E mode is absent", () => {
+    const config = resolveAiRuntimeConfig({
+      NODE_ENV: "development",
+      OPENAI_API_KEY: "manual-test-key",
+      OPENAI_MODEL: "manual-test-model",
+    } as NodeJS.ProcessEnv);
+
+    expect(config).toEqual({
+      mode: "openai",
+      model: "manual-test-model",
+      apiKey: "manual-test-key",
+    });
+  });
+
   it("does not silently fall back after provider failure", async () => {
     const provider: BeliefModelProvider = {
       parse: async () => {

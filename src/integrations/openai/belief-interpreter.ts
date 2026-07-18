@@ -16,6 +16,7 @@ import {
   beliefModelDeveloperPrompt,
   beliefModelPromptVersion,
 } from "./prompts/belief-model.v1";
+import { isDeterministicE2eMode } from "../testing/deterministic-e2e-mode";
 
 export interface AiRuntimeConfig {
   readonly mode: "openai" | "fixture";
@@ -57,6 +58,9 @@ function sha256(value: unknown): string {
 }
 
 export function resolveAiRuntimeConfig(env: NodeJS.ProcessEnv): AiRuntimeConfig {
+  if (isDeterministicE2eMode(env)) {
+    return { mode: "fixture", model: "fixture-belief-v1" };
+  }
   const apiKey = env.OPENAI_API_KEY?.trim();
   const model = env.OPENAI_MODEL?.trim();
   if (apiKey && model) return { mode: "openai", model, apiKey };

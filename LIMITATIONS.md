@@ -32,6 +32,7 @@ WrongWorlds does **not** claim that:
 - Automated Playwright/axe checks ran in Chromium only. No manual NVDA, VoiceOver, forced-colors, 400% zoom, touch-device, or full WCAG 2.2 AA conformance audit has been completed.
 - Responsive CSS exists, but the mobile layout has not received a documented physical-device review.
 - The limited orbit camera is optional and progression uses DOM controls; pointer/touch camera ergonomics and canvas contrast still require manual review. Screenshot baselines are platform-specific (`chromium-win32`).
+- Development-mode R3F currently reports upstream `THREE.Clock` and `PCFSoftShadowMap` deprecations. They did not appear in the production-build E2E gate and were not changed without a behavior-preserving dependency path; cleanup remains a focused follow-up.
 - The evidence pack is local and repository-backed; it is not signed, independently hosted, externally audited, or protected by cryptographic attestations. The archive artifact route is a strict read-only allowlist, not a general public API.
 - Hosting topology, authentication, Supabase, row-level security, rate limits, privacy notice, consent, telemetry, retention/deletion, and threat model remain unimplemented and undecided.
 - Deterministic FNV-1a IDs support replay/traceability but are not cryptographic integrity proofs and must not be used for security.

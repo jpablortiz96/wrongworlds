@@ -5,6 +5,15 @@ async function activate(page: Page, role: "button" | "radio" | "checkbox", name:
   await control.press(role === "button" ? "Enter" : "Space");
 }
 
+async function waitForDeterministicApp(page: Page, phase: string) {
+  await expect(page.getByTestId("deterministic-app-ready")).toHaveAttribute("data-phase", phase);
+  await expect(page.getByTestId("deterministic-app-ready")).toHaveAttribute("data-state", "ready");
+}
+
+async function waitForImmersiveScene(page: Page) {
+  await expect(page.getByTestId("immersive-scene-ready")).toHaveAttribute("data-state", "ready");
+}
+
 async function enterImmersiveLab(page: Page) {
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Immersive" })).toHaveAttribute(
@@ -55,6 +64,7 @@ test("completes the immersive golden path through accessible DOM controls", asyn
   }
   await activate(page, "button", "Continue to transfer challenge");
   await expect(page.getByRole("heading", { name: "Bloom Station" })).toBeFocused();
+  await waitForDeterministicApp(page, "transfer");
   await expect(page.locator(".bloomTransfer")).toHaveScreenshot("bloom-station-entry.png", {
     animations: "disabled",
     timeout: 15_000,
@@ -127,12 +137,15 @@ test("renders stable immersive states and simplifies the fracture with reduced m
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await enterImmersiveLab(page);
+  await waitForDeterministicApp(page, "world_lab");
+  await waitForImmersiveScene(page);
   await expect(page.getByTestId("immersive-stage")).toHaveScreenshot("signal-city-entry.png", {
     animations: "disabled",
     timeout: 15_000,
   });
 
   await runExperiment(page, "Before vs. after");
+  await waitForImmersiveScene(page);
   await expect(page.getByTestId("immersive-stage")).toHaveScreenshot("signal-city-active.png", {
     animations: "disabled",
     timeout: 15_000,

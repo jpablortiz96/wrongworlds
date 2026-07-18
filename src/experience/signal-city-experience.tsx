@@ -57,7 +57,11 @@ function formatSigned(value: number): string {
   return value > 0 ? `+${value}` : String(value);
 }
 
-export function SignalCityExperience() {
+interface SignalCityExperienceProps {
+  readonly deterministicE2e?: boolean;
+}
+
+export function SignalCityExperience({ deterministicE2e = false }: SignalCityExperienceProps) {
   const session = useLearningStore((state) => state.session);
   const errorCode = useLearningStore((state) => state.errorCode);
   const lastExperimentId = useLearningStore((state) => state.lastExperimentId);
@@ -319,6 +323,7 @@ export function SignalCityExperience() {
                   readModel={readModel}
                   reduceMotion={reduceMotion}
                   confidence={confidence}
+                  deterministicRendering={deterministicE2e}
                 />
                 <p>
                   {translate(locale, "commit.core.caption", {
@@ -390,7 +395,11 @@ export function SignalCityExperience() {
 
             {viewMode === "immersive" && webglStatus === "supported" ? (
               <>
-                <ImmersiveStage readModel={readModel} reduceMotion={reduceMotion} />
+                <ImmersiveStage
+                  readModel={readModel}
+                  reduceMotion={reduceMotion}
+                  deterministicRendering={deterministicE2e}
+                />
                 <dl className="immersiveStateStrip" aria-label={translate(locale, "lab.scene.label")}>
                   <div><dt>{translate(locale, "factor.campaign")}</dt><dd>{translateDynamic(locale, `level.${readModel.worldState.campaign}`)}</dd></div>
                   <div><dt>{translate(locale, "factor.festival")}</dt><dd>{translateDynamic(locale, `level.${readModel.worldState.festival}`)}</dd></div>
@@ -553,6 +562,7 @@ export function SignalCityExperience() {
                   readModel={readModel}
                   reduceMotion={reduceMotion}
                   fractureSequence={fractureSequence}
+                  deterministicRendering={deterministicE2e}
                 />
                 <p className="fractureClaim">{translate(locale, "fracture.claim")}</p>
                 {fractureSequence && !reduceMotion && (
@@ -736,6 +746,14 @@ export function SignalCityExperience() {
           </section>
         )}
 
+        {deterministicE2e && (
+          <span
+            data-testid="deterministic-app-ready"
+            data-phase={session.phase}
+            data-state={interpretationStatus === "loading" ? "pending" : "ready"}
+            hidden
+          />
+        )}
         <div className="srStatus" role="status" aria-live="polite" aria-atomic="true">
           {statusMessage || (lastExperimentId ? "" : "")}
         </div>

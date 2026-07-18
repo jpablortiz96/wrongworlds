@@ -1,7 +1,7 @@
 "use client";
 
 import { OrbitControls } from "@react-three/drei";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import type { Group, Mesh } from "three";
 import type { Confidence } from "../../core/learning/types";
@@ -30,6 +30,36 @@ interface SceneProps {
   readonly reduceMotion: boolean;
   readonly confidence?: Confidence;
   readonly fractureSequence: boolean;
+}
+
+interface SignalCityCanvasProps extends SceneProps {
+  readonly deterministicRendering: boolean;
+  readonly sceneKey: string;
+  readonly onSceneReady: (sceneKey: string) => void;
+}
+
+function SceneReadySignal({
+  sceneKey,
+  onSceneReady,
+}: Pick<SignalCityCanvasProps, "sceneKey" | "onSceneReady">) {
+  const renderedFrames = useRef(0);
+  const invalidate = useThree((state) => state.invalidate);
+
+  useEffect(() => {
+    renderedFrames.current = 0;
+    invalidate();
+  }, [invalidate, sceneKey]);
+
+  useFrame(() => {
+    renderedFrames.current += 1;
+    if (renderedFrames.current < 3) {
+      invalidate();
+      return;
+    }
+    if (renderedFrames.current === 3) onSceneReady(sceneKey);
+  });
+
+  return null;
 }
 
 function Building({
@@ -323,12 +353,13 @@ function SignalCityWorld({ readModel, reduceMotion, confidence, fractureSequence
   );
 }
 
-export function SignalCityCanvas(props: SceneProps) {
+export function SignalCityCanvas(props: SignalCityCanvasProps) {
+  const reduceSceneMotion = props.reduceMotion || props.deterministicRendering;
   return (
     <Canvas
       aria-hidden="true"
       dpr={1}
-      frameloop={props.reduceMotion ? "demand" : "always"}
+      frameloop={reduceSceneMotion ? "demand" : "always"}
       shadows
       camera={{
         position: props.readModel.phase === "fracture" ? [6.9, 5.35, 7.6] : [8.8, 7.2, 9.4],
@@ -338,7 +369,8 @@ export function SignalCityCanvas(props: SceneProps) {
       }}
       gl={{ antialias: true, alpha: false, preserveDrawingBuffer: true }}
     >
-      <SignalCityWorld {...props} />
+      <SignalCityWorld {...props} reduceMotion={reduceSceneMotion} />
+      <SceneReadySignal sceneKey={props.sceneKey} onSceneReady={props.onSceneReady} />
     </Canvas>
   );
 }
