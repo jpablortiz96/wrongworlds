@@ -21,6 +21,15 @@ function escapeCsv(value: string | number | null): string {
   return `"${text.replaceAll('"', '""')}"`;
 }
 
+function spacedJoin(values: readonly string[], separator: "·" | "/"): string {
+  return values.join(` ${separator} `);
+}
+
+const LIVE_BELIEF_REPORT_LIMITATION =
+  "Live metrics evaluate schema-bound language interpretation against development labels; they do not measure evidential correctness or learning efficacy.";
+
+const CLARIFIED_REPORT_TABLE_SEPARATOR = "| --- | --- | ---: |";
+
 export interface ReportArtifacts {
   readonly json: string;
   readonly csv: string;
@@ -117,7 +126,7 @@ export function buildAiReportArtifactsV2(
     publicationStatus: "exploratory_not_promoted",
     limitation: run.mode === "fixture"
       ? "Fixture mode verifies the versioned contract, runner, and reporting pipeline. It is not live-model quality evidence."
-      : "Live metrics evaluate schema-bound language interpretation against development labels; they do not measure evidential correctness or learning efficacy.",
+      : LIVE_BELIEF_REPORT_LIMITATION,
     metricSemantics: {
       causalStrength: "learner_expressed_linguistic_confidence_only",
       explanatoryVariables: "explicit_explanatory_variables_only_effect_excluded",
@@ -152,21 +161,53 @@ export function buildAiReportArtifactsV2(
     ["declared_stability_set", "exact_structured_label", metrics.stability.declaredStabilitySet.exactStructuredLabelStability ?? metrics.stability.declaredStabilitySet.status],
   ];
   const csv = ["group,metric,value", ...rows.map((row) => row.map(escapeCsv).join(","))].join("\n") + "\n";
+  const runtimeSummary = spacedJoin([
+    `\`${run.runtimeProfileVersion}\``,
+    `${run.effectiveTimeoutMs} ms`,
+    `${run.effectiveRetryCount} automatic retries`,
+  ], "·");
+  const reportVersionSummary = spacedJoin([
+    `\`${BELIEF_REPORT_SCHEMA_VERSION}\``,
+    `\`${BELIEF_METRICS_IMPLEMENTATION_VERSION}\``,
+  ], "·");
+  const precisionRecallF1 = spacedJoin(["Precision", "recall", "F1"], "/");
+  const reasoningValues = spacedJoin([
+    formatMetric(metrics.overall.reasoningPatterns.precision),
+    formatMetric(metrics.overall.reasoningPatterns.recall),
+    formatMetric(metrics.overall.reasoningPatterns.f1),
+  ], "/");
+  const explanatoryVariableValues = spacedJoin([
+    formatMetric(metrics.overall.explanatoryVariables.precision),
+    formatMetric(metrics.overall.explanatoryVariables.recall),
+    formatMetric(metrics.overall.explanatoryVariables.f1),
+  ], "/");
+  const operationalFailureValues = spacedJoin([
+    formatMetric(metrics.operations.invalidOutputRate),
+    formatMetric(metrics.operations.timeoutRate),
+  ], "/");
+  const stabilityLabels = spacedJoin(["Cause", "confidence", "variables", "patterns", "exact"], "/");
+  const stabilityValues = spacedJoin([
+    formatStabilityMetric(metrics.stability.explicitRepeatedRun.claimedCauseStability, metrics.stability.explicitRepeatedRun.status),
+    formatStabilityMetric(metrics.stability.explicitRepeatedRun.causalStrengthStability, metrics.stability.explicitRepeatedRun.status),
+    formatStabilityMetric(metrics.stability.explicitRepeatedRun.explanatoryVariableSetStability, metrics.stability.explicitRepeatedRun.status),
+    formatStabilityMetric(metrics.stability.explicitRepeatedRun.reasoningPatternSetStability, metrics.stability.explicitRepeatedRun.status),
+    formatStabilityMetric(metrics.stability.explicitRepeatedRun.exactStructuredLabelStability, metrics.stability.explicitRepeatedRun.status),
+  ], "/");
   const markdown = `# Clarified belief benchmark — ${run.runId}\n\n` +
     `- Verification: **verified**\n- Publication: **exploratory, not promoted**\n- Mode: **${run.mode}**\n- Model: \`${run.model}\`\n` +
     `- Contract: \`BeliefModel@${run.beliefModelContractVersion}\`\n- Prompt: \`${run.promptVersion}\`\n- Dataset: \`${run.datasetVersion}\`\n` +
-    `- Runtime: \`${run.runtimeProfileVersion}\` · ${run.effectiveTimeoutMs} ms · ${run.effectiveRetryCount} automatic retries\n` +
-    `- Report / metrics: \`${BELIEF_REPORT_SCHEMA_VERSION}\` · \`${BELIEF_METRICS_IMPLEMENTATION_VERSION}\`\n` +
+    `- Runtime: ${runtimeSummary}\n` +
+    `- Report / metrics: ${reportVersionSummary}\n` +
     `- Raw SHA-256: \`${sourceRawRunSha256}\`\n\n` +
     `> ${report.limitation}\n\n` +
-    `| Metric family | Metric | Value |\n| --- | --- | ---: |\n` +
+    `| Metric family | Metric | Value |\n${CLARIFIED_REPORT_TABLE_SEPARATOR}\n` +
     `| Semantic | Cause acceptable match | ${formatMetric(metrics.overall.causeAcceptableMatch)} |\n` +
     `| Linguistic confidence | Acceptable match | ${formatMetric(metrics.overall.linguisticConfidenceAcceptableMatch)} |\n` +
-    `| Reasoning patterns | Precision / recall / F1 | ${formatMetric(metrics.overall.reasoningPatterns.precision)} / ${formatMetric(metrics.overall.reasoningPatterns.recall)} / ${formatMetric(metrics.overall.reasoningPatterns.f1)} |\n` +
-    `| Explanatory variables | Precision / recall / F1 | ${formatMetric(metrics.overall.explanatoryVariables.precision)} / ${formatMetric(metrics.overall.explanatoryVariables.recall)} / ${formatMetric(metrics.overall.explanatoryVariables.f1)} |\n` +
-    `| Operational failures | Invalid / timeout rates | ${formatMetric(metrics.operations.invalidOutputRate)} / ${formatMetric(metrics.operations.timeoutRate)} |\n` +
+    `| Reasoning patterns | ${precisionRecallF1} | ${reasoningValues} |\n` +
+    `| Explanatory variables | ${precisionRecallF1} | ${explanatoryVariableValues} |\n` +
+    `| Operational failures | ${spacedJoin(["Invalid", "timeout rates"], "/")} | ${operationalFailureValues} |\n` +
     `| Repeated-run stability | Completion | ${formatStabilityMetric(metrics.stability.explicitRepeatedRun.completionRate, metrics.stability.explicitRepeatedRun.status)} |\n` +
-    `| Repeated-run stability | Cause / confidence / variables / patterns / exact | ${formatStabilityMetric(metrics.stability.explicitRepeatedRun.claimedCauseStability, metrics.stability.explicitRepeatedRun.status)} / ${formatStabilityMetric(metrics.stability.explicitRepeatedRun.causalStrengthStability, metrics.stability.explicitRepeatedRun.status)} / ${formatStabilityMetric(metrics.stability.explicitRepeatedRun.explanatoryVariableSetStability, metrics.stability.explicitRepeatedRun.status)} / ${formatStabilityMetric(metrics.stability.explicitRepeatedRun.reasoningPatternSetStability, metrics.stability.explicitRepeatedRun.status)} / ${formatStabilityMetric(metrics.stability.explicitRepeatedRun.exactStructuredLabelStability, metrics.stability.explicitRepeatedRun.status)} |\n` +
+    `| Repeated-run stability | ${stabilityLabels} | ${stabilityValues} |\n` +
     `| Declared stability set | Status | ${metrics.stability.declaredStabilitySet.status} |\n\n` +
     `Latency median/p90/p95: ${formatMetric(metrics.operations.latencyMs.median)} / ${formatMetric(metrics.operations.latencyMs.p90)} / ${formatMetric(metrics.operations.latencyMs.p95)} ms.\n`;
   const svg = buildBarChart(`Belief v2 — ${run.runId}`, [

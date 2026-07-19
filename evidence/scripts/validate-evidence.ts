@@ -84,6 +84,7 @@ export async function validateEvidence(): Promise<string[]> {
     "ai-live-20260718T220029707Z-12948.json": "3236e24a07d026a76af5a4b91cc55dcfa3cab45a785739fe599788a4cf01cccc",
     "ai-live-20260718T221430948Z-14512.json": "4bd814c9182b01d167954c623d6bef78baf07c02944ff8618b62a275457c35be",
     "ai-live-20260719T015829469Z-22428.json": "c008da1aba6e4bcfdc04ed3415bdc2c806647b346f3a5dc8804ad81f332bb1d3",
+    "ai-live-20260719T195109823Z-24680.json": "940de840c360a3ceeacf90393cd25aa18d6ab2dc4739dc153668f55688b071b4",
   };
   for (const [file, expectedHash] of Object.entries(preservedLiveHashes)) {
     const bytes = await readFile(path.join(repositoryRoot, "evidence/runs", file));
@@ -119,7 +120,7 @@ export async function validateEvidence(): Promise<string[]> {
   }
   checks.push(`archive: ${archive.collections.filter((item) => item.verificationStatus === "verified").length} verified, ${archive.collections.filter((item) => item.verificationStatus === "pending").length} pending`);
 
-  for (const runId of ["ai-fixture-contract-v2", "ai-live-20260719T015829469Z-22428"]) {
+  for (const runId of ["ai-fixture-contract-v2", "ai-live-20260719T015829469Z-22428", "ai-live-20260719T195109823Z-24680"]) {
     const regenerated = await buildArtifactsForRun(`evidence/runs/${runId}.json`);
     const committed = {
       json: await readFile(path.join(repositoryRoot, `evidence/reports/${runId}.json`), "utf8"),

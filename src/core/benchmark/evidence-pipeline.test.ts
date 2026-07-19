@@ -10,6 +10,14 @@ import { evaluateTransferExample } from "../../../evidence/scripts/run-transfer-
 import { readJsonLines, writeNewJson } from "../../../evidence/scripts/lib";
 import { benchmarkAiHelp, requireLiveBenchmarkConfig, resolveMaximumExamples, runAiBenchmark } from "../../../evidence/scripts/run-ai-benchmark";
 
+const publicReportTypographyDefects = [
+  ["middle-dot spacing", /(?:\S·|·\S)/u],
+  ["merged prose", /\b(?:correctnessor|orlearning|learningefficacy|evidentialcorrectness)\b/iu],
+  ["metric-label slash spacing", /(?:Precision|precision|recall|Recall|F1)\/|\/(?:recall|Recall|F1)\b/u],
+  ["metric-value slash spacing", /(?:\d+\.\d+)\/|\/(?:\d+\.\d+)/u],
+  ["Markdown separator spacing", /(?:^\|---|---:?\|$)/mu],
+] as const;
+
 describe("raw-first evidence pipeline", () => {
   it("requires explicit live credentials and never resolves fixture mode", () => {
     expect(() => requireLiveBenchmarkConfig({})).toThrow(/requires both/u);
@@ -104,6 +112,51 @@ describe("raw-first evidence pipeline", () => {
     expect(report.metrics.stability.declaredStabilitySet.status).toBe("not_applicable");
   });
 
+  it("renders the calibrated v2.1 live report with exact natural spacing and unchanged metrics", async () => {
+    const rawPath = "evidence/runs/ai-live-20260719T195109823Z-24680.json";
+    const rawHash = createHash("sha256").update(await readFile(rawPath)).digest("hex");
+    const artifacts = await buildArtifactsForRun(rawPath);
+    expect(rawHash).toBe("940de840c360a3ceeacf90393cd25aa18d6ab2dc4739dc153668f55688b071b4");
+    expect(artifacts.markdown).toContain("`belief-runtime.v2` · 15000 ms · 0 automatic retries");
+    expect(artifacts.markdown).toContain("they do not measure evidential correctness or learning efficacy");
+    expect(artifacts.markdown).toContain("Precision / recall / F1");
+    expect(artifacts.markdown).toContain("1.0000 / 1.0000 / 1.0000");
+    expect(artifacts.markdown).toContain("| --- | --- | ---: |");
+    for (const [label, pattern] of publicReportTypographyDefects) {
+      expect(artifacts.markdown, label).not.toMatch(pattern);
+    }
+    const report = JSON.parse(artifacts.json) as {
+      sourceRawRunSha256: string;
+      generatedFromPromptVersion: string;
+      publicationStatus: string;
+      metrics: {
+        overall: {
+          causeAcceptableMatch: number;
+          linguisticConfidenceAcceptableMatch: number;
+          reasoningPatterns: { precision: number; recall: number; f1: number };
+          explanatoryVariables: { precision: number; recall: number; f1: number };
+        };
+        operations: { latencyMs: { median: number; p90: number; p95: number } };
+        stability: { explicitRepeatedRun: { exactStructuredLabelStability: number } };
+      };
+    };
+    expect(report).toMatchObject({
+      sourceRawRunSha256: rawHash,
+      generatedFromPromptVersion: "belief-model.v2.1",
+      publicationStatus: "exploratory_not_promoted",
+      metrics: {
+        overall: {
+          causeAcceptableMatch: 1,
+          linguisticConfidenceAcceptableMatch: 1,
+          reasoningPatterns: { precision: 1, recall: 1, f1: 1 },
+          explanatoryVariables: { precision: 1, recall: 1, f1: 1 },
+        },
+        operations: { latencyMs: { median: 4602, p90: 6108, p95: 6119 } },
+        stability: { explicitRepeatedRun: { exactStructuredLabelStability: 1 } },
+      },
+    });
+  });
+
   it("keeps v1 and v2 report semantics isolated and raw input immutable", async () => {
     const v1 = JSON.parse(await readFile("evidence/runs/ai-fixture-baseline-v1.json", "utf8")) as unknown;
     const v2Path = "evidence/runs/ai-fixture-contract-v2.json";
@@ -141,6 +194,11 @@ describe("raw-first evidence pipeline", () => {
         const bytes = await readFile(path.join(directory, entry.name));
         const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
         expect(text, `${directory}/${entry.name}`).not.toMatch(/Ã|Â|â€|ðŸ|ï¿½|learningefficacy/u);
+        if (entry.name.endsWith(".md")) {
+          for (const [label, pattern] of publicReportTypographyDefects) {
+            expect(text, `${directory}/${entry.name}: ${label}`).not.toMatch(pattern);
+          }
+        }
       }
     }
   });
