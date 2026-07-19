@@ -27,7 +27,7 @@
     "mode": { "enum": ["fixture", "live"] },
     "model": { "type": "string", "minLength": 1 },
     "beliefModelContractVersion": { "const": "2.0.0" },
-    "promptVersion": { "const": "belief-model.v2" },
+    "promptVersion": { "enum": ["belief-model.v2", "belief-model.v2.1"] },
     "outputSchemaVersion": { "const": "2.0.0" },
     "runtimeProfileVersion": { "const": "belief-runtime.v2" },
     "effectiveTimeoutMs": { "type": "integer", "minimum": 1 },

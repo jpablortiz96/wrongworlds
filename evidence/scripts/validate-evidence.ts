@@ -83,6 +83,7 @@ export async function validateEvidence(): Promise<string[]> {
     "ai-live-20260718T212113029Z-34988.json": "c57da7ff1099de0104e888f2d80c9479ee3034dad075bb0f86b39b25a916316b",
     "ai-live-20260718T220029707Z-12948.json": "3236e24a07d026a76af5a4b91cc55dcfa3cab45a785739fe599788a4cf01cccc",
     "ai-live-20260718T221430948Z-14512.json": "4bd814c9182b01d167954c623d6bef78baf07c02944ff8618b62a275457c35be",
+    "ai-live-20260719T015829469Z-22428.json": "c008da1aba6e4bcfdc04ed3415bdc2c806647b346f3a5dc8804ad81f332bb1d3",
   };
   for (const [file, expectedHash] of Object.entries(preservedLiveHashes)) {
     const bytes = await readFile(path.join(repositoryRoot, "evidence/runs", file));
@@ -118,16 +119,35 @@ export async function validateEvidence(): Promise<string[]> {
   }
   checks.push(`archive: ${archive.collections.filter((item) => item.verificationStatus === "verified").length} verified, ${archive.collections.filter((item) => item.verificationStatus === "pending").length} pending`);
 
+  for (const runId of ["ai-fixture-contract-v2", "ai-live-20260719T015829469Z-22428"]) {
+    const regenerated = await buildArtifactsForRun(`evidence/runs/${runId}.json`);
+    const committed = {
+      json: await readFile(path.join(repositoryRoot, `evidence/reports/${runId}.json`), "utf8"),
+      csv: await readFile(path.join(repositoryRoot, `evidence/reports/${runId}.csv`), "utf8"),
+      markdown: await readFile(path.join(repositoryRoot, `evidence/reports/${runId}.md`), "utf8"),
+      svg: await readFile(path.join(repositoryRoot, `evidence/plots/${runId}.svg`), "utf8"),
+    };
+    if (JSON.stringify(regenerated) !== JSON.stringify(committed)) throw new Error(`Generated artifacts drifted for ${runId}.`);
+  }
+
   const replayReport = await runReplays(false);
   const committedReplay = await readFile(path.join(repositoryRoot, "evidence/reports/session-replays-v1.json"), "utf8");
   if (replayReport !== committedReplay) throw new Error("Session replay report cannot be regenerated exactly.");
   checks.push("reports: metrics, CSV, Markdown, SVG, and replay projections regenerate byte-for-byte");
 
+  const reportFiles = [
+    ...(await readdir(path.join(repositoryRoot, "evidence/reports"))).map((file) => `evidence/reports/${file}`),
+    ...(await readdir(path.join(repositoryRoot, "evidence/plots"))).map((file) => `evidence/plots/${file}`),
+  ];
   const sensitivePattern = /(sk-[a-zA-Z0-9_-]{16,}|OPENAI_API_KEY\s*=\s*[^\s]+)/gu;
-  for (const relativePath of ["evidence/archive-manifest.json", ...runFiles.map((file) => `evidence/runs/${file}`)]) {
-    const text = await readFile(path.join(repositoryRoot, relativePath), "utf8");
+  const mojibakePattern = /Ã|Â|â€|ðŸ|ï¿½|learningefficacy/gu;
+  for (const relativePath of ["evidence/archive-manifest.json", ...runFiles.map((file) => `evidence/runs/${file}`), ...reportFiles]) {
+    const bytes = await readFile(path.join(repositoryRoot, relativePath));
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     if (sensitivePattern.test(text)) throw new Error(`Potential credential found in ${relativePath}.`);
     sensitivePattern.lastIndex = 0;
+    if (mojibakePattern.test(text)) throw new Error(`Common mojibake found in ${relativePath}.`);
+    mojibakePattern.lastIndex = 0;
   }
   checks.push("privacy: no credential-like values in public evidence artifacts");
   const pilotTemplate = await readFile(path.join(repositoryRoot, "evidence/pilot/RESPONSE_TEMPLATE.csv"), "utf8");

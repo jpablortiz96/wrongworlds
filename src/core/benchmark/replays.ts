@@ -15,7 +15,7 @@ function fixtureInterpretation(text: string, locale: "en" | "es", stage: "initia
     beliefModel,
     provenance: {
       contractVersion: "2.0.0",
-      promptVersion: "belief-model.v2",
+      promptVersion: "belief-model.v2.1",
       runtimeProfileVersion: "belief-runtime.v2",
       effectiveTimeoutMs: 15_000,
       effectiveRetryCount: 0,

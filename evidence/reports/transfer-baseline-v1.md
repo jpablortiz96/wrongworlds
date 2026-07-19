@@ -6,7 +6,7 @@
 > This scripted benchmark tests observable transfer-rule behavior. It is not a learner study or efficacy result.
 
 | | Expected success | Expected non-success |
-|---|---:|---:|
+| --- | ---: | ---: |
 | Actual success | 10 | 2 |
 | Actual non-success | 0 | 18 |
 

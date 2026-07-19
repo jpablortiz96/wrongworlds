@@ -34,7 +34,7 @@ Usage:
 Options:
   --help                         Show this help and exit 0; --mode is not required.
   --mode <fixture|live>          Required for an evaluation run. Live never falls back.
-  --contract <v1|v2>            Belief contract; default v2.
+  --contract <v1|v2>            Belief contract; default v2 (current prompt belief-model.v2.1).
   --dataset <v1|v2>             Matching belief dataset; default follows contract.
   --split <all|development|holdout>  Default all.
   --ids <id,id|selected-stability-set> Exact IDs or the declared stability subset.
@@ -220,7 +220,7 @@ export async function runAiBenchmark(
         ...common,
         schemaVersion: "evidence-benchmark.v2",
         beliefModelContractVersion: "2.0.0",
-        promptVersion: "belief-model.v2",
+        promptVersion: "belief-model.v2.1",
         outputSchemaVersion: "2.0.0",
         runtimeProfileVersion: config.runtimeProfileVersion,
         effectiveTimeoutMs: config.timeoutMs,

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wrongworlds.local/schemas/evidence-report.v2.1.schema.json",
+  "title": "WrongWorlds clarified belief benchmark report",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "metricsImplementationVersion",
+    "reportType",
+    "sourceRawRunSha256",
+    "generationMetadata",
+    "generatedFromRunId",
+    "generatedFromDatasetVersion",
+    "generatedFromContractVersion",
+    "generatedFromPromptVersion",
+    "generatedFromRuntimeProfileVersion",
+    "verificationStatus",
+    "publicationStatus",
+    "limitation",
+    "metricSemantics",
+    "metrics"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "evidence-report.v2.1" },
+    "metricsImplementationVersion": { "const": "belief-metrics.v2.1" },
+    "reportType": { "const": "belief_interpretation_clarified" },
+    "sourceRawRunSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "generationMetadata": {
+      "type": "object",
+      "required": ["mode", "sourceRunCreatedAt"],
+      "properties": {
+        "mode": { "const": "deterministic_projection" },
+        "sourceRunCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "generatedFromRunId": { "type": "string", "minLength": 1 },
+    "generatedFromDatasetVersion": { "const": "belief-benchmark.v2" },
+    "generatedFromContractVersion": { "const": "2.0.0" },
+    "generatedFromPromptVersion": { "enum": ["belief-model.v2", "belief-model.v2.1"] },
+    "generatedFromRuntimeProfileVersion": { "const": "belief-runtime.v2" },
+    "verificationStatus": { "const": "verified" },
+    "publicationStatus": { "const": "exploratory_not_promoted" },
+    "limitation": { "type": "string", "minLength": 1 },
+    "metricSemantics": { "type": "object" },
+    "metrics": { "type": "object" }
+  },
+  "additionalProperties": false
+}

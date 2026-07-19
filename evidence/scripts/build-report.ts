@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { aiBenchmarkRunSchema, aiBenchmarkRunV2Schema, beliefBenchmarkExampleSchema, beliefBenchmarkExampleV2Schema, transferBenchmarkExampleSchema, transferBenchmarkRunSchema } from "../../src/core/benchmark/schemas";
@@ -5,11 +6,13 @@ import { buildAiReportArtifacts, buildAiReportArtifactsV2, buildTransferReportAr
 import { isMain, parseArguments, readJsonLines, repositoryRoot, writeText } from "./lib";
 
 export async function buildArtifactsForRun(relativeRunPath: string): Promise<ReportArtifacts> {
-  const raw: unknown = JSON.parse(await readFile(path.join(repositoryRoot, relativeRunPath), "utf8"));
+  const rawBytes = await readFile(path.join(repositoryRoot, relativeRunPath));
+  const rawRunSha256 = createHash("sha256").update(rawBytes).digest("hex");
+  const raw: unknown = JSON.parse(rawBytes.toString("utf8"));
   const aiV2 = aiBenchmarkRunV2Schema.safeParse(raw);
   if (aiV2.success) {
     const examples = await readJsonLines("evidence/datasets/belief-benchmark.v2.jsonl", beliefBenchmarkExampleV2Schema);
-    return buildAiReportArtifactsV2(aiV2.data, examples);
+    return buildAiReportArtifactsV2(aiV2.data, examples, rawRunSha256);
   }
   const ai = aiBenchmarkRunSchema.safeParse(raw);
   if (ai.success) {

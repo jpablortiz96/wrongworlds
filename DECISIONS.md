@@ -135,6 +135,14 @@ Short ADRs record consequential decisions. Status values are `Accepted (locked)`
 - Compatibility: all v1 schemas, dataset, prompt, runtime behavior, raw runs, and metric semantics remain parseable/reportable. Report dispatch is version-aware, and an exploratory report is never promoted to the public archive implicitly.
 - Consequence: v1 and v2 metric names cannot be compared as though they shared semantics. V2 reports separate cause, linguistic confidence, reasoning patterns, explanatory variables, operational failures, latency, retry, and structured-label stability; they still make no quality, mastery, or efficacy aggregate claim.
 
+## ADR-018 — Calibrate prompts without rewriting evidence
+
+- Status: **Accepted (reversible)** — 2026-07-18; approved as part of Milestone 4.2.
+- Decision: Preserve `belief-model.v2` and advance the active prompt to `belief-model.v2.1` without changing `BeliefModel@2.0.0`, `belief-benchmark.v2`, or `belief-runtime.v2`. V2.1 limits `insufficient_information` to explicit unknown/unavailable/insufficient information, evidence, magnitude, or attribution; recognizing multiple contributors or rejecting a sole-cause account is `confounder_awareness` unless insufficiency is stated separately.
+- Measurement policy: Conventional median averages the two central sorted values for even samples. Repeated-run stability is detected from repeated `(exampleId, repetition)` observations independently of dataset `stabilitySet`; declared-set stability is reported separately. Failed attempts reduce completion and are excluded from label-agreement denominators. Set fields are compared order-insensitively, and stability remains distinct from accuracy.
+- Report policy: Corrected v2 projections use `evidence-report.v2.1` and `belief-metrics.v2.1`, pin the source raw SHA-256 and historical prompt/runtime/dataset/contract, carry deterministic generation metadata, and remain exploratory unless the archive manifest is changed separately. Immutable raw artifacts are never relabeled with later prompt semantics.
+- Consequence: `ai-live-20260719T015829469Z-22428` remains a `belief-model.v2` run. Its regenerated report may correct arithmetic and reporting semantics but cannot claim v2.1 behavior or promotion.
+
 ## Open human decisions
 
 - Production hosting topology, Supabase region, and data retention/deletion policy.

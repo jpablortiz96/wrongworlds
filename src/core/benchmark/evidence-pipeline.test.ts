@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -68,6 +68,42 @@ describe("raw-first evidence pipeline", () => {
     }
   });
 
+  it("keeps the repeated v2 live run historical and ties its corrected report to raw bytes", async () => {
+    const rawPath = "evidence/runs/ai-live-20260719T015829469Z-22428.json";
+    const rawBytes = await readFile(rawPath);
+    const rawHash = createHash("sha256").update(rawBytes).digest("hex");
+    const run = aiBenchmarkRunV2Schema.parse(JSON.parse(rawBytes.toString("utf8")) as unknown);
+    const report = JSON.parse((await buildArtifactsForRun(rawPath)).json) as {
+      schemaVersion: string;
+      metricsImplementationVersion: string;
+      sourceRawRunSha256: string;
+      generatedFromPromptVersion: string;
+      publicationStatus: string;
+      metrics: {
+        operations: { latencyMs: { median: number } };
+        stability: {
+          explicitRepeatedRun: { completionRate: number; exactStructuredLabelStability: number };
+          declaredStabilitySet: { status: string };
+        };
+      };
+    };
+    expect(run.promptVersion).toBe("belief-model.v2");
+    expect(rawHash).toBe("c008da1aba6e4bcfdc04ed3415bdc2c806647b346f3a5dc8804ad81f332bb1d3");
+    expect(report).toMatchObject({
+      schemaVersion: "evidence-report.v2.1",
+      metricsImplementationVersion: "belief-metrics.v2.1",
+      sourceRawRunSha256: rawHash,
+      generatedFromPromptVersion: "belief-model.v2",
+      publicationStatus: "exploratory_not_promoted",
+    });
+    expect(report.metrics.operations.latencyMs.median).toBe(4672.5);
+    expect(report.metrics.stability.explicitRepeatedRun).toMatchObject({
+      completionRate: 1,
+      exactStructuredLabelStability: 1,
+    });
+    expect(report.metrics.stability.declaredStabilitySet.status).toBe("not_applicable");
+  });
+
   it("keeps v1 and v2 report semantics isolated and raw input immutable", async () => {
     const v1 = JSON.parse(await readFile("evidence/runs/ai-fixture-baseline-v1.json", "utf8")) as unknown;
     const v2Path = "evidence/runs/ai-fixture-contract-v2.json";
@@ -93,7 +129,20 @@ describe("raw-first evidence pipeline", () => {
     const aiRunV2 = aiBenchmarkRunV2Schema.parse(JSON.parse(await readFile(path.join(process.cwd(), "evidence/runs/ai-fixture-contract-v2.json"), "utf8")) as unknown);
     expect(buildAiReportArtifacts(aiRun, beliefs).json).toBe(await readFile(path.join(process.cwd(), "evidence/reports/ai-fixture-baseline-v1.json"), "utf8"));
     expect(buildTransferReportArtifacts(transferRun, transfers).json).toBe(await readFile(path.join(process.cwd(), "evidence/reports/transfer-baseline-v1.json"), "utf8"));
-    expect(buildAiReportArtifactsV2(aiRunV2, beliefsV2).json).toBe(await readFile(path.join(process.cwd(), "evidence/reports/ai-fixture-contract-v2.json"), "utf8"));
+    const rawV2Bytes = await readFile(path.join(process.cwd(), "evidence/runs/ai-fixture-contract-v2.json"));
+    const rawV2Hash = createHash("sha256").update(rawV2Bytes).digest("hex");
+    expect(buildAiReportArtifactsV2(aiRunV2, beliefsV2, rawV2Hash).json).toBe(await readFile(path.join(process.cwd(), "evidence/reports/ai-fixture-contract-v2.json"), "utf8"));
+  });
+
+  it("keeps generated public reports valid UTF-8 and free of common mojibake", async () => {
+    for (const directory of ["evidence/reports", "evidence/plots"]) {
+      for (const entry of await readdir(directory, { withFileTypes: true })) {
+        if (!entry.isFile()) continue;
+        const bytes = await readFile(path.join(directory, entry.name));
+        const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+        expect(text, `${directory}/${entry.name}`).not.toMatch(/Ã|Â|â€|ðŸ|ï¿½|learningefficacy/u);
+      }
+    }
   });
 
   it("calls the real transfer state machine and preserves the measured confusion matrix failures", async () => {

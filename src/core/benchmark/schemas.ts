@@ -155,7 +155,7 @@ export const aiBenchmarkRunV2Schema = z.object({
   mode: z.enum(["fixture", "live"]),
   model: z.string().trim().min(1),
   beliefModelContractVersion: z.literal("2.0.0"),
-  promptVersion: z.literal("belief-model.v2"),
+  promptVersion: z.enum(["belief-model.v2", "belief-model.v2.1"]),
   outputSchemaVersion: z.literal("2.0.0"),
   runtimeProfileVersion: z.literal("belief-runtime.v2"),
   effectiveTimeoutMs: z.number().int().positive(),
@@ -171,7 +171,20 @@ export const aiBenchmarkRunV2Schema = z.object({
   costStatus: z.enum(["resolved", "unresolved"]),
   stoppedReason: z.enum(["complete", "max_examples", "max_cost"]).default("complete"),
   results: z.array(beliefBenchmarkResultV2Schema),
-}).strict();
+}).strict().superRefine((value, context) => {
+  const seen = new Set<string>();
+  value.results.forEach((result, index) => {
+    const key = `${result.exampleId}:${result.repetition}`;
+    if (seen.has(key)) {
+      context.addIssue({
+        code: "custom",
+        path: ["results", index, "repetition"],
+        message: "Each example ID and repetition pair must be unique.",
+      });
+    }
+    seen.add(key);
+  });
+});
 
 export const versionedAiBenchmarkRunSchema = z.union([aiBenchmarkRunSchema, aiBenchmarkRunV2Schema]);
 

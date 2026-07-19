@@ -1,9 +1,16 @@
 {
-  "schemaVersion": "evidence-report.v2",
+  "schemaVersion": "evidence-report.v2.1",
+  "metricsImplementationVersion": "belief-metrics.v2.1",
   "reportType": "belief_interpretation_clarified",
+  "sourceRawRunSha256": "2b951e1d7373c03266edbdb22594967a28beed50ed0cc3940414f28a446ccfae",
+  "generationMetadata": {
+    "mode": "deterministic_projection",
+    "sourceRunCreatedAt": "2026-07-18T22:57:12.290Z"
+  },
   "generatedFromRunId": "ai-fixture-contract-v2",
   "generatedFromDatasetVersion": "belief-benchmark.v2",
   "generatedFromContractVersion": "2.0.0",
+  "generatedFromPromptVersion": "belief-model.v2",
   "generatedFromRuntimeProfileVersion": "belief-runtime.v2",
   "verificationStatus": "verified",
   "publicationStatus": "exploratory_not_promoted",
@@ -105,9 +112,33 @@
       }
     },
     "stability": {
-      "repeatedExamples": 0,
-      "evaluatedResults": 0,
-      "structuredLabelStability": null
+      "failedAttemptsPolicy": "excluded_from_label_agreement_reported_in_completion_rate",
+      "explicitRepeatedRun": {
+        "status": "not_applicable",
+        "repeatedExamples": 0,
+        "attemptedResults": 0,
+        "successfulResults": 0,
+        "evaluatedExamples": 0,
+        "completionRate": null,
+        "claimedCauseStability": null,
+        "causalStrengthStability": null,
+        "explanatoryVariableSetStability": null,
+        "reasoningPatternSetStability": null,
+        "exactStructuredLabelStability": null
+      },
+      "declaredStabilitySet": {
+        "status": "not_applicable",
+        "repeatedExamples": 0,
+        "attemptedResults": 0,
+        "successfulResults": 0,
+        "evaluatedExamples": 0,
+        "completionRate": null,
+        "claimedCauseStability": null,
+        "causalStrengthStability": null,
+        "explanatoryVariableSetStability": null,
+        "reasoningPatternSetStability": null,
+        "exactStructuredLabelStability": null
+      }
     }
   }
 }

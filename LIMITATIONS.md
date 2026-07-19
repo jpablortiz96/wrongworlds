@@ -1,6 +1,6 @@
 # Limitations and Non-Claims
 
-Status: Milestone 4.1 build limitations. These are not release claims for the full MVP.
+Status: Milestone 4.2 build limitations. These are not release claims for the full MVP.
 
 ## What the product does not claim
 
@@ -27,7 +27,7 @@ WrongWorlds does **not** claim that:
 - Immersive and accessible views share tested commands and state, but the diorama has been automated only with Playwright Chromium/SwiftShader on one Windows environment. No representative low-end GPU, Safari/WebKit, Firefox, battery, thermal, or memory profile has been measured.
 - WebGL absence falls back automatically to 2D. Context loss after successful startup and dynamic-chunk failure do not yet have dedicated recovery UI beyond browser/runtime failure behavior.
 - There is no PWA installation/offline behavior, embed route, REST API, or MCP server.
-- OpenAI interpretation runs only when both environment variables are configured. The verified default path uses a visibly labeled deterministic fixture. Three preserved v1 development runs are exploratory and do not establish GPT-5.6 quality, availability, fairness, or bilingual equivalence; no v2 live evaluation was run during this patch.
+- OpenAI interpretation runs only when both environment variables are configured. The verified default path uses a visibly labeled deterministic fixture. Three preserved v1 development runs and one repeated v2 development run are exploratory and do not establish GPT-5.6 quality, availability, fairness, or bilingual equivalence. No v2.1 live evaluation was run during this patch.
 - Signal City values, Bloom Station values, narrative, bilingual copy, fixture heuristics, and prompt behavior still require human subject-matter and fluent-language review.
 - Automated Playwright/axe checks ran in Chromium only. No manual NVDA, VoiceOver, forced-colors, 400% zoom, touch-device, or full WCAG 2.2 AA conformance audit has been completed.
 - Responsive CSS exists, but the mobile layout has not received a documented physical-device review.
@@ -42,7 +42,7 @@ WrongWorlds does **not** claim that:
 
 The language interpreter may fail on ambiguity, code-switching, spelling, dialect, indirect reasoning, prompt injection, or model drift. Structured Outputs constrain shape, not truth. Fixture mode is intentionally simple phrase matching and is not a proxy evaluation of GPT-5.6. V2 uses one 15-second request with no automatic retry; repeated v1 timeouts show that this remains an operational hypothesis, not an availability guarantee. There is no circuit breaker, quota UI, moderation workflow, consent flow, retention policy, or production telemetry. Structured selections and recorded comparisons remain the deterministic completion path.
 
-Three v1 live development artifacts are committed and immutable, but their targeted scope, v1 semantic ambiguity, and observed timeouts make them exploratory rather than a publishable quality benchmark. The archive therefore keeps v2 live quality, bilingual alignment, latency, tokens, and cost pending. Both 80-example corpus versions are small, synthetic, team-authored, and not independently annotated; the v2 holdout is only a mechanical migration of the visible v1 holdout. Acceptable alternatives can create leakage if widened after results, so holdout changes require a future dataset version and explicit review.
+Three v1 live development artifacts and one 12-result v2 repeated development artifact are committed and immutable. The v2 run exposed one systematic English reasoning-pattern false positive under preserved prompt v2; its other selected labels and within-ID structured outputs were stable, but four selected development IDs cannot establish general quality or bilingual equivalence. The archive therefore keeps v2.1 quality pending and does not promote this run. Both 80-example corpus versions are small, synthetic, team-authored, and not independently annotated; the v2 holdout is only a mechanical migration of the visible v1 holdout. Acceptable alternatives can create leakage if widened after results, so holdout changes require a future dataset version and explicit review.
 
 The deterministic transfer benchmark found two false positives (`transfer-017` and `transfer-018`): irrelevant but sufficiently long prose combined with correct structured choices and a controlled action passes the current observable rubric. This is preserved as a known semantic limitation, not hidden or repaired by keyword rules. The other 28 scripted expectations matched. The benchmark does not establish behavior on real learner language.
 

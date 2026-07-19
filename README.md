@@ -36,7 +36,7 @@ npm run evidence:verify
 npm run verify
 ```
 
-## Implemented through Milestone 4.1
+## Implemented through Milestone 4.2
 
 - Next.js App Router, React, strict TypeScript, CSS, and Zustand client orchestration.
 - `ScenarioManifest@1.0.0` with runtime validation.
@@ -48,19 +48,19 @@ npm run verify
 - React Three Fiber/Three.js isometric Signal City with campaign, festival, coast, commerce, Belief Core, Evidence Tray, and fracture/reconstruction treatments driven only by the shared read model.
 - Typed accessible/immersive parity adapters, visible view switch, dynamic loading, limited camera, demand rendering under reduced motion, and automatic WebGL fallback.
 - Deterministic Learning Evidence Card and `EvidenceManifest@1.0.0`; no numeric educational score.
-- Strict `BeliefModel@2.0.0` Structured Outputs with linguistic-confidence and explanatory-variable semantics; historical v1 schemas/artifacts remain valid and reportable.
+- Strict `BeliefModel@2.0.0` Structured Outputs with current prompt `belief-model.v2.1`; historical v1/v2 prompts and artifacts remain valid and reportable without reinterpretation.
 - Explicit deterministic fixture mode, recoverable live-provider errors, and no silent model fallback or loss of deterministic work.
 - Shared DOM/SVG and 3D orbital Belief Constellation with deterministic `ReasoningChangeMap` reconciliation.
 - Bloom Station `ScenarioManifest@1.0.0`: growth `80→142`, with irrigation `+12`, rainfall `+32`, and glasshouse zone `+18`; transfer success is a pure action-based rubric.
 - Protocol-neutral Integration Layer contracts without public endpoints.
 - Vitest unit/invariant/boundary tests and Playwright E2E/axe checks.
 - Versioned `belief-benchmark.v1` and clarified `v2` corpora with 80 synthetic examples each; v2 protects the mechanically migrated holdout and declares every development correction.
-- Append-only fixture/live runners with explicit v1/v2 selection, live credential/request/cost guards, versioned runtime policy, raw provenance/usage capture, explicit deterministic report generation, and offline verification.
+- Append-only fixture/live runners with explicit v1/v2 contract selection, live credential/request/cost guards, versioned runtime policy, raw provenance/usage capture, conventional median, separated repeated/declared stability, source-hashed deterministic reports, and offline verification.
 - A 30-session deterministic transfer benchmark and 10 end-to-end session/card replays that call existing production rules rather than duplicate them.
-- A bilingual `/evidence` museum archive that exposes only allowlisted promoted artifacts, preserves three exploratory v1 live runs, and reports a v2 live evaluation as pending.
+- A bilingual `/evidence` museum archive that exposes only allowlisted promoted artifacts, preserves three exploratory v1 runs and one repeated v2 run, and reports a v2.1 live evaluation as pending.
 - An exploratory 8–12 adult pilot protocol, privacy/consent text, empty response template, and descriptive analysis script; no pilot result is claimed.
 
-Current source artifacts are [documented here](evidence/README.md). Fixture runs are plumbing evidence; three targeted v1 live runs are exploratory and must not be read as a promoted quality result. The committed transfer matrix retains two known irrelevant-prose false positives. Run `npm run evidence:verify` to reproduce every public metric from raw files.
+Current source artifacts are [documented here](evidence/README.md). Fixture runs are plumbing evidence; the targeted v1 runs and repeated v2 development run are exploratory and must not be read as promoted quality results. The committed transfer matrix retains two known irrelevant-prose false positives. Run `npm run evidence:verify` to reproduce every public metric from raw files.
 
 ## Intentionally not implemented
 

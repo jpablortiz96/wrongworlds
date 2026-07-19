@@ -12,6 +12,10 @@ function formatMetric(value: number | null): string {
   return value === null ? "unresolved" : value.toFixed(4);
 }
 
+function formatStabilityMetric(value: number | null, status: string): string {
+  return value === null ? status : value.toFixed(4);
+}
+
 function escapeCsv(value: string | number | null): string {
   const text = value === null ? "unresolved" : String(value);
   return `"${text.replaceAll('"', '""')}"`;
@@ -23,6 +27,9 @@ export interface ReportArtifacts {
   readonly markdown: string;
   readonly svg: string;
 }
+
+export const BELIEF_REPORT_SCHEMA_VERSION = "evidence-report.v2.1" as const;
+export const BELIEF_METRICS_IMPLEMENTATION_VERSION = "belief-metrics.v2.1" as const;
 
 export function buildAiReportArtifacts(run: AiBenchmarkRun, examples: readonly BeliefBenchmarkExample[]): ReportArtifacts {
   const metrics = buildBeliefMetrics(run, examples);
@@ -67,7 +74,7 @@ export function buildAiReportArtifacts(run: AiBenchmarkRun, examples: readonly B
   const markdown = `# Belief interpretation benchmark — ${run.runId}\n\n` +
     `- Verification: **verified**\n- Mode: **${run.mode}**\n- Model: \`${run.model}\`\n- Prompt: \`${run.promptVersion}\`\n- Dataset: \`${run.datasetVersion}\` (${metrics.overall.examples} evaluated results)\n- Cost: **${metrics.operations.costStatus}**\n\n` +
     `> ${report.limitation}\n\n` +
-    `| Metric | Overall | EN | ES | Absolute EN/ES delta |\n|---|---:|---:|---:|---:|\n` +
+    `| Metric | Overall | EN | ES | Absolute EN/ES delta |\n| --- | ---: | ---: | ---: | ---: |\n` +
     `| Acceptable cause match | ${formatMetric(metrics.overall.causeAcceptableMatch)} | ${formatMetric(metrics.en.causeAcceptableMatch)} | ${formatMetric(metrics.es.causeAcceptableMatch)} | ${formatMetric(metrics.bilingualDelta.causeAcceptableMatch)} |\n` +
     `| Acceptable strength match | ${formatMetric(metrics.overall.strengthAcceptableMatch)} | ${formatMetric(metrics.en.strengthAcceptableMatch)} | ${formatMetric(metrics.es.strengthAcceptableMatch)} | ${formatMetric(metrics.bilingualDelta.strengthAcceptableMatch)} |\n` +
     `| Reasoning-pattern F1 | ${formatMetric(metrics.overall.reasoningPatterns.f1)} | ${formatMetric(metrics.en.reasoningPatterns.f1)} | ${formatMetric(metrics.es.reasoningPatterns.f1)} | ${formatMetric(metrics.bilingualDelta.patternF1)} |\n` +
@@ -86,14 +93,25 @@ export function buildAiReportArtifacts(run: AiBenchmarkRun, examples: readonly B
 export function buildAiReportArtifactsV2(
   run: AiBenchmarkRunV2,
   examples: readonly BeliefBenchmarkExampleV2[],
+  sourceRawRunSha256: string,
 ): ReportArtifacts {
+  if (!/^[a-f0-9]{64}$/u.test(sourceRawRunSha256)) {
+    throw new Error("V2 reports require the exact lowercase SHA-256 of the source raw artifact.");
+  }
   const metrics = buildBeliefMetricsV2(run, examples);
   const report = {
-    schemaVersion: "evidence-report.v2",
+    schemaVersion: BELIEF_REPORT_SCHEMA_VERSION,
+    metricsImplementationVersion: BELIEF_METRICS_IMPLEMENTATION_VERSION,
     reportType: "belief_interpretation_clarified",
+    sourceRawRunSha256,
+    generationMetadata: {
+      mode: "deterministic_projection",
+      sourceRunCreatedAt: run.createdAt,
+    },
     generatedFromRunId: run.runId,
     generatedFromDatasetVersion: run.datasetVersion,
     generatedFromContractVersion: run.beliefModelContractVersion,
+    generatedFromPromptVersion: run.promptVersion,
     generatedFromRuntimeProfileVersion: run.runtimeProfileVersion,
     verificationStatus: "verified",
     publicationStatus: "exploratory_not_promoted",
@@ -122,21 +140,34 @@ export function buildAiReportArtifactsV2(
     ["operations", "latency_median_ms", metrics.operations.latencyMs.median],
     ["operations", "latency_p90_ms", metrics.operations.latencyMs.p90],
     ["operations", "latency_p95_ms", metrics.operations.latencyMs.p95],
-    ["stability", "structured_label_stability", metrics.stability.structuredLabelStability],
+    ["repeated_run_stability", "status", metrics.stability.explicitRepeatedRun.status],
+    ["repeated_run_stability", "completion_rate", metrics.stability.explicitRepeatedRun.completionRate ?? metrics.stability.explicitRepeatedRun.status],
+    ["repeated_run_stability", "claimed_cause", metrics.stability.explicitRepeatedRun.claimedCauseStability ?? metrics.stability.explicitRepeatedRun.status],
+    ["repeated_run_stability", "causal_strength", metrics.stability.explicitRepeatedRun.causalStrengthStability ?? metrics.stability.explicitRepeatedRun.status],
+    ["repeated_run_stability", "explanatory_variable_set", metrics.stability.explicitRepeatedRun.explanatoryVariableSetStability ?? metrics.stability.explicitRepeatedRun.status],
+    ["repeated_run_stability", "reasoning_pattern_set", metrics.stability.explicitRepeatedRun.reasoningPatternSetStability ?? metrics.stability.explicitRepeatedRun.status],
+    ["repeated_run_stability", "exact_structured_label", metrics.stability.explicitRepeatedRun.exactStructuredLabelStability ?? metrics.stability.explicitRepeatedRun.status],
+    ["declared_stability_set", "status", metrics.stability.declaredStabilitySet.status],
+    ["declared_stability_set", "completion_rate", metrics.stability.declaredStabilitySet.completionRate ?? metrics.stability.declaredStabilitySet.status],
+    ["declared_stability_set", "exact_structured_label", metrics.stability.declaredStabilitySet.exactStructuredLabelStability ?? metrics.stability.declaredStabilitySet.status],
   ];
   const csv = ["group,metric,value", ...rows.map((row) => row.map(escapeCsv).join(","))].join("\n") + "\n";
   const markdown = `# Clarified belief benchmark — ${run.runId}\n\n` +
     `- Verification: **verified**\n- Publication: **exploratory, not promoted**\n- Mode: **${run.mode}**\n- Model: \`${run.model}\`\n` +
     `- Contract: \`BeliefModel@${run.beliefModelContractVersion}\`\n- Prompt: \`${run.promptVersion}\`\n- Dataset: \`${run.datasetVersion}\`\n` +
-    `- Runtime: \`${run.runtimeProfileVersion}\` · ${run.effectiveTimeoutMs} ms · ${run.effectiveRetryCount} automatic retries\n\n` +
+    `- Runtime: \`${run.runtimeProfileVersion}\` · ${run.effectiveTimeoutMs} ms · ${run.effectiveRetryCount} automatic retries\n` +
+    `- Report / metrics: \`${BELIEF_REPORT_SCHEMA_VERSION}\` · \`${BELIEF_METRICS_IMPLEMENTATION_VERSION}\`\n` +
+    `- Raw SHA-256: \`${sourceRawRunSha256}\`\n\n` +
     `> ${report.limitation}\n\n` +
-    `| Metric family | Metric | Value |\n|---|---|---:|\n` +
+    `| Metric family | Metric | Value |\n| --- | --- | ---: |\n` +
     `| Semantic | Cause acceptable match | ${formatMetric(metrics.overall.causeAcceptableMatch)} |\n` +
     `| Linguistic confidence | Acceptable match | ${formatMetric(metrics.overall.linguisticConfidenceAcceptableMatch)} |\n` +
     `| Reasoning patterns | Precision / recall / F1 | ${formatMetric(metrics.overall.reasoningPatterns.precision)} / ${formatMetric(metrics.overall.reasoningPatterns.recall)} / ${formatMetric(metrics.overall.reasoningPatterns.f1)} |\n` +
     `| Explanatory variables | Precision / recall / F1 | ${formatMetric(metrics.overall.explanatoryVariables.precision)} / ${formatMetric(metrics.overall.explanatoryVariables.recall)} / ${formatMetric(metrics.overall.explanatoryVariables.f1)} |\n` +
     `| Operational failures | Invalid / timeout rates | ${formatMetric(metrics.operations.invalidOutputRate)} / ${formatMetric(metrics.operations.timeoutRate)} |\n` +
-    `| Stability | Structured-label stability | ${formatMetric(metrics.stability.structuredLabelStability)} |\n\n` +
+    `| Repeated-run stability | Completion | ${formatStabilityMetric(metrics.stability.explicitRepeatedRun.completionRate, metrics.stability.explicitRepeatedRun.status)} |\n` +
+    `| Repeated-run stability | Cause / confidence / variables / patterns / exact | ${formatStabilityMetric(metrics.stability.explicitRepeatedRun.claimedCauseStability, metrics.stability.explicitRepeatedRun.status)} / ${formatStabilityMetric(metrics.stability.explicitRepeatedRun.causalStrengthStability, metrics.stability.explicitRepeatedRun.status)} / ${formatStabilityMetric(metrics.stability.explicitRepeatedRun.explanatoryVariableSetStability, metrics.stability.explicitRepeatedRun.status)} / ${formatStabilityMetric(metrics.stability.explicitRepeatedRun.reasoningPatternSetStability, metrics.stability.explicitRepeatedRun.status)} / ${formatStabilityMetric(metrics.stability.explicitRepeatedRun.exactStructuredLabelStability, metrics.stability.explicitRepeatedRun.status)} |\n` +
+    `| Declared stability set | Status | ${metrics.stability.declaredStabilitySet.status} |\n\n` +
     `Latency median/p90/p95: ${formatMetric(metrics.operations.latencyMs.median)} / ${formatMetric(metrics.operations.latencyMs.p90)} / ${formatMetric(metrics.operations.latencyMs.p95)} ms.\n`;
   const svg = buildBarChart(`Belief v2 — ${run.runId}`, [
     ["Cause", metrics.overall.causeAcceptableMatch],
@@ -169,7 +200,7 @@ export function buildTransferReportArtifacts(run: TransferBenchmarkRun, examples
   const markdown = `# Transfer benchmark — ${run.runId}\n\n` +
     `- Verification: **verified**\n- Dataset: \`${run.datasetVersion}\` (${metrics.examples} sessions)\n\n` +
     `> ${report.limitation}\n\n` +
-    `| | Expected success | Expected non-success |\n|---|---:|---:|\n` +
+    `| | Expected success | Expected non-success |\n| --- | ---: | ---: |\n` +
     `| Actual success | ${matrix.truePositive} | ${matrix.falsePositive} |\n` +
     `| Actual non-success | ${matrix.falseNegative} | ${matrix.trueNegative} |\n\n` +
     `Failed example IDs: ${metrics.failedExampleIds.length === 0 ? "none" : metrics.failedExampleIds.join(", ")}\n`;

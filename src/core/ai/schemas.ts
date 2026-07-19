@@ -92,7 +92,7 @@ export const reasoningChangeMapSchema = z
 export const aiProvenanceSchema = z
   .object({
     contractVersion: z.literal("2.0.0"),
-    promptVersion: z.literal("belief-model.v2"),
+    promptVersion: z.literal("belief-model.v2.1"),
     runtimeProfileVersion: z.literal("belief-runtime.v2"),
     effectiveTimeoutMs: z.number().int().positive(),
     effectiveRetryCount: z.literal(0),

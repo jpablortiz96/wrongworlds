@@ -44,6 +44,17 @@ export function percentile(values: readonly number[], percentileValue: number): 
   return sorted[Math.max(0, Math.min(index, sorted.length - 1))] ?? null;
 }
 
+export function median(values: readonly number[]): number | null {
+  if (values.length === 0) return null;
+  const sorted = [...values].sort((left, right) => left - right);
+  const upperIndex = Math.floor(sorted.length / 2);
+  const upper = sorted[upperIndex];
+  if (upper === undefined) return null;
+  if (sorted.length % 2 === 1) return upper;
+  const lower = sorted[upperIndex - 1];
+  return lower === undefined ? null : (lower + upper) / 2;
+}
+
 interface EvaluatedResult {
   readonly example: BeliefBenchmarkExample;
   readonly result: BeliefBenchmarkResult;
@@ -181,7 +192,7 @@ export function buildBeliefMetrics(run: AiBenchmarkRun, examples: readonly Belie
       variableF1: difference(en.relevantVariables.f1, es.relevantVariables.f1),
     },
     operations: {
-      latencyMs: { median: percentile(latencies, 50), p90: percentile(latencies, 90), p95: percentile(latencies, 95) },
+      latencyMs: { median: median(latencies), p90: percentile(latencies, 90), p95: percentile(latencies, 95) },
       retryRate: safeRatio(retries, totalRequests),
       failureRate: safeRatio(rows.filter((row) => row.result.status === "error").length, totalRequests),
       tokens: usageRows.length === 0 ? null : {
@@ -267,6 +278,63 @@ function stableStructuredLabel(model: BeliefModelV2 | undefined): string | undef
   });
 }
 
+type StabilityStatus = "computed" | "not_applicable" | "insufficient_successful_repetitions";
+
+function modalAgreement(values: readonly string[]): number | null {
+  if (values.length < 2) return null;
+  const modalCount = [...new Set(values)].reduce(
+    (maximum, value) => Math.max(maximum, values.filter((candidate) => candidate === value).length),
+    0,
+  );
+  return modalCount / values.length;
+}
+
+function repeatedGroups(results: readonly BeliefBenchmarkResultV2[]): BeliefBenchmarkResultV2[][] {
+  const byId = new Map<string, BeliefBenchmarkResultV2[]>();
+  for (const result of results) {
+    const group = byId.get(result.exampleId) ?? [];
+    group.push(result);
+    byId.set(result.exampleId, group);
+  }
+  return [...byId.values()].filter((group) => new Set(group.map((item) => item.repetition)).size > 1);
+}
+
+function calculateRepeatedStability(groups: readonly (readonly BeliefBenchmarkResultV2[])[]) {
+  const attempts = groups.flat();
+  const successfulGroups = groups.map((group) => group.filter(
+    (item): item is BeliefBenchmarkResultV2 & { parsed: BeliefModelV2 } => item.status === "success" && item.parsed !== undefined,
+  ));
+  const successfulResults = successfulGroups.flat().length;
+  const evaluableGroups = successfulGroups.filter((group) => group.length > 1);
+  const averageAgreement = (select: (model: BeliefModelV2) => string): number | null => {
+    if (evaluableGroups.length === 0) return null;
+    return evaluableGroups.reduce(
+      (sum, group) => sum + (modalAgreement(group.map((item) => select(item.parsed))) ?? 0),
+      0,
+    ) / evaluableGroups.length;
+  };
+  const status: StabilityStatus = groups.length === 0
+    ? "not_applicable"
+    : evaluableGroups.length === 0 ? "insufficient_successful_repetitions" : "computed";
+  return {
+    status,
+    repeatedExamples: groups.length,
+    attemptedResults: attempts.length,
+    successfulResults,
+    evaluatedExamples: evaluableGroups.length,
+    completionRate: safeRatio(successfulResults, attempts.length),
+    claimedCauseStability: averageAgreement((model) => model.claimedCause),
+    causalStrengthStability: averageAgreement((model) => model.causalStrength),
+    explanatoryVariableSetStability: averageAgreement(
+      (model) => JSON.stringify([...model.mentionedExplanatoryVariables].sort()),
+    ),
+    reasoningPatternSetStability: averageAgreement(
+      (model) => JSON.stringify([...model.reasoningPatterns].sort()),
+    ),
+    exactStructuredLabelStability: averageAgreement((model) => stableStructuredLabel(model) ?? ""),
+  };
+}
+
 export function buildBeliefMetricsV2(run: AiBenchmarkRunV2, examples: readonly BeliefBenchmarkExampleV2[]) {
   const byId = new Map(examples.map((example) => [example.id, example]));
   const rows: EvaluatedResultV2[] = run.results.map((result) => {
@@ -277,23 +345,12 @@ export function buildBeliefMetricsV2(run: AiBenchmarkRunV2, examples: readonly B
   const en = calculateV2Group(rows.filter((row) => row.example.language === "en"));
   const es = calculateV2Group(rows.filter((row) => row.example.language === "es"));
   const overall = calculateV2Group(rows);
-  const repeatedById = new Map<string, BeliefBenchmarkResultV2[]>();
-  for (const row of rows.filter((entry) => entry.example.stabilitySet)) {
-    const group = repeatedById.get(row.example.id) ?? [];
-    group.push(row.result);
-    repeatedById.set(row.example.id, group);
-  }
-  const repeated = [...repeatedById.values()].filter((group) => group.length > 1);
-  const repeatedResults = repeated.flat();
-  const structuredLabelStability = repeated.length === 0 ? null : repeated.reduce((sum, group) => {
-    const labels = group.map((item) => stableStructuredLabel(item.parsed));
-    const modalCount = [...new Set(labels)].reduce(
-      (maximum, label) => Math.max(maximum, labels.filter((candidate) => candidate === label).length),
-      0,
-    );
-    return sum + modalCount / group.length;
-  }, 0) / repeated.length;
   const latencies = rows.map((row) => row.result.latencyMs);
+  const explicitRepeatedRun = calculateRepeatedStability(repeatedGroups(run.results));
+  const declaredIds = new Set(examples.filter((example) => example.stabilitySet).map((example) => example.id));
+  const declaredStabilitySet = calculateRepeatedStability(repeatedGroups(
+    run.results.filter((result) => declaredIds.has(result.exampleId)),
+  ));
   const difference = (left: number | null, right: number | null) =>
     left === null || right === null ? null : Math.abs(left - right);
   return {
@@ -322,15 +379,15 @@ export function buildBeliefMetricsV2(run: AiBenchmarkRunV2, examples: readonly B
       timeoutRate: safeRatio(rows.filter((row) => row.result.validationFailure === "TIMEOUT").length, rows.length),
       retryRate: safeRatio(rows.filter((row) => row.result.retryCount > 0).length, rows.length),
       latencyMs: {
-        median: percentile(latencies, 50),
+        median: median(latencies),
         p90: percentile(latencies, 90),
         p95: percentile(latencies, 95),
       },
     },
     stability: {
-      repeatedExamples: repeated.length,
-      evaluatedResults: repeatedResults.length,
-      structuredLabelStability,
+      failedAttemptsPolicy: "excluded_from_label_agreement_reported_in_completion_rate",
+      explicitRepeatedRun,
+      declaredStabilitySet,
     },
   };
 }

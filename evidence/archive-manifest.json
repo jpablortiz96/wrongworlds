@@ -31,7 +31,7 @@
       "title": "Live belief interpretation",
       "verificationStatus": "pending",
       "mode": "live",
-      "limitation": "Three committed v1 development runs are preserved as exploratory operational evidence but are not promoted as a quality result. A versioned v2 live development run remains pending; fixture results are never substituted."
+      "limitation": "Three v1 development runs and one repeated v2 development run using belief-model.v2 are preserved as exploratory evidence but are not promoted as quality results. A belief-model.v2.1 live evaluation remains pending; fixture results are never substituted."
     },
     {
       "id": "transfer",

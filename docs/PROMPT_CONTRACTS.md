@@ -1,8 +1,8 @@
 # Prompt Contracts
 
-## Belief interpretation v2 — current
+## Belief interpretation v2.1 — current
 
-Source: `src/integrations/openai/prompts/belief-model.v2.ts`
+Source: `src/integrations/openai/prompts/belief-model.v2.1.ts`
 Schema: `BeliefModel@2.0.0`
 
 Inputs remain limited to locale, stage (`initial` or `revised`), and learner text. The contract separates three ideas that v1 could blur:
@@ -13,9 +13,15 @@ Inputs remain limited to locale, stage (`initial` or `revised`), and learner tex
 
 Examples: “The campaign may have contributed” and “La campaña podría haber contribuido” are `possible`. “The festival probably contributed” and “El festival probablemente contribuyó” are `probable`. “Festival and district contributed” and “Festival y distrito contribuyeron” are `certain` when unhedged, even though deterministic evidence may still be incomplete.
 
-`single_cause_assumption` requires an explicit or strong alone/full-cause implication. `insufficient_information` applies to explicit insufficiency or unresolved causal magnitude/evidence. The prompt still forbids diagnosis, correctness judgment, hidden-value inference, and grading.
+`single_cause_assumption` requires an explicit or strong alone/full-cause implication. `insufficient_information` requires an explicit statement that information, evidence, causal magnitude, or attribution is unknown, unavailable, or insufficient. Multiple contributors, named confounders, or rejection of a sole-cause account do not imply insufficiency. `confounder_awareness` covers direct and confident recognition of competing factors. Equivalent EN/ES examples encode both sides of this general boundary. The prompt still forbids diagnosis, correctness judgment, hidden-value inference, and grading.
 
 The response passes Structured Outputs and a second local Zod parse. Refusal, missing output, invalid schema, timeout, or provider error returns a typed recoverable failure.
+
+## Belief interpretation v2 — preserved historical prompt
+
+Source: `src/integrations/openai/prompts/belief-model.v2.ts`
+
+V2 remains byte-preserved for historical interpretation of raw artifacts. Its broader insufficiency wording produced the exploratory English `belief-en-009` false-positive pattern in `ai-live-20260719T015829469Z-22428`. Reports retain `belief-model.v2`; v2.1 semantics are never applied retroactively to its outputs.
 
 ## Belief interpretation v1 — historical compatibility
 
@@ -39,7 +45,7 @@ Sanitized fixtures under `evidence/ai/fixtures/` contain a locale, stage, synthe
 
 ## Benchmark/versioning contract
 
-Prompt `belief-model.v1` is evaluated only against `belief-benchmark.v1`; prompt `belief-model.v2` is evaluated only against `belief-benchmark.v2`. Report generation dispatches by raw schema/dataset so v1 metrics never acquire v2 meanings.
+Prompt `belief-model.v1` is evaluated only against `belief-benchmark.v1`; prompts `belief-model.v2` and `belief-model.v2.1` use unchanged `belief-benchmark.v2`. Report generation dispatches by raw schema/dataset and preserves the raw prompt version, so v1 metrics never acquire v2 meanings and v2 outputs never acquire v2.1 semantics.
 
 The v2 dataset mechanically preserves all holdout inputs, substantive labels, alternatives, rationales, IDs, and split membership. Only declared development examples receive semantic corrections. Observed live outputs cannot widen holdout alternatives or tune labels.
 

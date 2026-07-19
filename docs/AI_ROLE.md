@@ -1,10 +1,10 @@
 # AI Role and Authority
 
-Status: **Milestone 4.1 clarified contract**. This document supplements the binding authority boundaries in `PRODUCT_CONSTITUTION.md`, ADR-015, ADR-016, and ADR-017.
+Status: **Milestone 4.2 calibrated contract**. This document supplements the binding authority boundaries in `PRODUCT_CONSTITUTION.md`, ADR-015, ADR-016, ADR-017, and ADR-018.
 
 ## What GPT-5.6 does
 
-- Interprets a new English or Spanish explanation into `BeliefModel@2.0.0`; v1 remains available only for historical artifact compatibility.
+- Interprets a new English or Spanish explanation with `belief-model.v2.1` into unchanged `BeliefModel@2.0.0`; v1 and v2 remain available for historical artifact compatibility.
 - Mirrors the learner's claim without diagnosis, insult, or correctness judgment.
 - Identifies explicitly stated explanatory variables, omitted relevant explanatory variables, linguistic-confidence wording, and bounded reasoning-pattern labels.
 - May phrase a concise, non-leading narrative summary.
@@ -40,7 +40,7 @@ Official implementation references: [Structured model outputs](https://developer
 
 ## Evaluation authority
 
-`belief-benchmark.v2` compares the clarified schema with human-authored labels and predeclared alternatives. Cause acceptable match, linguistic-confidence acceptable match, reasoning-pattern precision/recall/F1, explanatory-variable precision/recall/F1, invalid output, timeout, retry, latency, and structured-label stability remain separate; there is no combined quality or mastery score. V1 reports retain their original strength/variable names and meanings.
+`belief-benchmark.v2` compares the clarified schema with human-authored labels and predeclared alternatives. Cause acceptable match, linguistic-confidence acceptable match, reasoning-pattern precision/recall/F1, explanatory-variable precision/recall/F1, invalid output, timeout, retry, latency, and stability remain separate; there is no combined quality or mastery score. Explicit repeated-run stability is computed whenever IDs repeat, while declared `stabilitySet` evaluation is a separate view. Failed attempts lower completion but do not enter label agreement. V1 reports retain their original strength/variable names and meanings.
 
 The development/holdout split is process-frozen, not secret. Looking at holdout results and then changing the prompt requires a new prompt version. Changing a holdout input, label, membership, or acceptable alternative requires a new dataset version. Fixture results validate plumbing only. Live results, when present, measure language-contract behavior and operations—not learning.
 

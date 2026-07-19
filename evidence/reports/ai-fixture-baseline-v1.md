@@ -10,7 +10,7 @@
 > Fixture mode verifies schemas, runners, and reporting. It is not evidence of live model quality.
 
 | Metric | Overall | EN | ES | Absolute EN/ES delta |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | Acceptable cause match | 0.8947 | 0.8684 | 0.9211 | 0.0526 |
 | Acceptable strength match | 0.5789 | 0.5789 | 0.5789 | 0.0000 |
 | Reasoning-pattern F1 | 0.4639 | 0.4632 | 0.4646 | 0.0015 |

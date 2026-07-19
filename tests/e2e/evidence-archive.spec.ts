@@ -6,8 +6,8 @@ test("publishes only traceable verified evidence and an honest live pending stat
   await expect(page.getByRole("heading", { name: "Evidence Archive" })).toBeVisible();
   await expect(page.getByText("Verified", { exact: true })).toHaveCount(3);
   await expect(page.getByText("Pending", { exact: true })).toHaveCount(1);
-  await expect(page.getByText("Three committed v1 development runs are preserved", { exact: false })).toBeVisible();
-  await expect(page.getByText("A versioned v2 live development run remains pending", { exact: false })).toBeVisible();
+  await expect(page.getByText("Three v1 development runs and one repeated v2 development run", { exact: false })).toBeVisible();
+  await expect(page.getByText("A belief-model.v2.1 live evaluation remains pending", { exact: false })).toBeVisible();
   await expect(page.getByText("ai-fixture-baseline-v1", { exact: true })).toBeVisible();
 
   const rawResponse = await page.request.get("/evidence/artifacts/runs/ai-fixture-baseline-v1.json");

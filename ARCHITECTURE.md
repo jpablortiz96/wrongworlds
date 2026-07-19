@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **MVP architecture baseline with Milestone 4.1 versioned language interpretation and evidence contracts implemented**. Locked boundaries are identified below; internal module layout remains reversible.
+Status: **MVP architecture baseline with Milestone 4.2 prompt calibration and benchmark-integrity contracts implemented**. Locked boundaries are identified below; internal module layout remains reversible.
 
 ## Architectural goals
 
@@ -100,7 +100,7 @@ Owns:
 - Transfer Challenge definition/evaluation.
 - Learning Evidence Card projection.
 
-Milestone 4.1 parses new interactive interpretations into `BeliefModel@2.0.0`, then deterministically reconciles them with recorded comparisons. V1 remains a historical contract for preserved fixtures and raw runs. In v2, linguistic confidence is not evidential validity, explanatory variables exclude the `sales` effect, and structured selections/action rules still determine reconstruction and transfer; model output cannot unlock or grade.
+New interactive interpretations use prompt `belief-model.v2.1` with unchanged `BeliefModel@2.0.0`, then deterministic reconciliation combines them with recorded comparisons. Prompts v1 and v2 remain historical contracts for preserved fixtures and raw runs. Linguistic confidence is not evidential validity, explanatory variables exclude the `sales` effect, and structured selections/action rules still determine reconstruction and transfer; model output cannot unlock or grade.
 
 ### 3. Experience UI — locked boundary
 
@@ -170,8 +170,8 @@ The evidence package is an offline evaluation and publication pipeline, not a fi
 1. Versioned JSONL datasets contain synthetic inputs and human-authored reference labels. Development and frozen holdout membership are explicit. V1 and v2 belief datasets are separate; v2 holdout is a mechanical migration while development corrections are declared.
 2. Thin CLI runners call the production belief interpreter and Bloom transfer implementation. Live AI mode is opt-in, bounded, server-side, `store: false`, and has no fixture fallback.
 3. Every invocation writes one new schema-valid raw artifact. Existing run files are never overwritten.
-4. Pure metric functions dispatch by raw contract. V1 retains its original strength/variable semantics; v2 separately derives cause acceptable match, linguistic-confidence acceptable match, reasoning/explanatory-variable precision/recall/F1, invalid-output/timeout/retry rates, latency percentiles, and structured-label stability. No opaque combined score is computed.
-5. Reports, CSV tables, and SVG plots are regenerated from raw artifacts. `evidence:verify` recalculates them offline and rejects mismatches or untraceable public references.
+4. Pure metric functions dispatch by raw contract. V1 retains its original strength/variable semantics; v2 separately derives cause acceptable match, linguistic-confidence acceptable match, reasoning/explanatory-variable precision/recall/F1, invalid-output/timeout/retry rates, conventional latency median, nearest-rank tail percentiles, explicit repeated-run stability, and declared stability-set evaluation. Accuracy and stability remain separate; no opaque combined score is computed.
+5. Reports, CSV tables, and SVG plots are regenerated from immutable raw artifacts. V2 reports pin their report/metrics versions, source raw SHA-256, deterministic generation metadata, contract, historical prompt, dataset, runtime, and publication status. `evidence:verify` recalculates them offline and rejects drift, common mojibake, or untraceable public references.
 6. The server-rendered `/evidence` archive reads a committed manifest that points only to verified raw/report artifacts. Missing live evidence is rendered as pending.
 
 Benchmark code may observe integration diagnostics, but it cannot mutate a learning session or replace deterministic reconciliation. Replays rebuild session/card projections from recorded actions and verify provenance; they do not manufacture learner events.
