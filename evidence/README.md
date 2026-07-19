@@ -31,6 +31,20 @@ Repeated-run stability groups results by example ID whenever at least two distin
 
 The holdout contains 20 examples, so the documented holdout command makes at most 20 provider requests. The stability-eligible pool contains 26 examples; the exact repeat command remains capped at 20 results unless an operator explicitly supplies `--max-examples 78` after reviewing expected usage.
 
+## Frozen balanced development selection
+
+`selections/balanced-development-20.v1.json` freezes 10 mirrored English/Spanish development pairs (20 unique IDs) before any new live output is observed. The selection is coverage-driven, not performance-driven: it spans direct/certain, probable, possible, correlation-only, before/after, single-cause, confounder, controlled-comparison, insufficient/unclear, and high-risk boundary language. It excludes the four prior calibration records (`belief-en/es-005` and `belief-en/es-009`) and contains neither dataset text nor expected labels. It is development evidence, not holdout evidence, and may inform at most one final development-only prompt decision before the prompt is frozen.
+
+The offline verifier checks its schema, dataset hash, split membership, bilingual mirroring, exclusions, metadata, exact flattened order, and byte-for-byte serialization. A human-authorized future run can consume the frozen order exactly with PowerShell:
+
+```powershell
+$selection = Get-Content -Raw -Encoding UTF8 evidence/selections/balanced-development-20.v1.json | ConvertFrom-Json
+$ids = $selection.ids -join ","
+npm run benchmark:ai -- --mode live --contract v2 --dataset v2 --split development --ids $ids --max-examples 20
+```
+
+These commands are documentation only; freezing this selection performs no provider call.
+
 The Responses API call is server-side, uses Structured Outputs and `store: false`, and records prompt/schema version, configured and returned model context, latency, explicit retries, provider usage when available, hashes, parsed output, and sanitized structured raw output. It records no key or request header. See the [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs) and [Responses create reference](https://developers.openai.com/api/reference/resources/responses/methods/create).
 
 ## Current committed evidence
@@ -39,7 +53,8 @@ The Responses API call is server-side, uses Structured Outputs and `store: false
 - `ai-fixture-contract-v2`: 80 clarified-contract fixture evaluations and a version-aware report. It is exploratory infrastructure evidence and is not automatically promoted to `/evidence`.
 - Three immutable GPT-5.6 Sol v1 development runs are preserved: `ai-live-20260718T212113029Z-34988`, `ai-live-20260718T220029707Z-12948`, and `ai-live-20260718T221430948Z-14512`. They exposed runtime and semantic-contract issues; they are not silently relabeled, merged, or published as a quality benchmark.
 - `ai-live-20260719T015829469Z-22428`: immutable repeated v2 development run over four EN/ES IDs, three repetitions each. Its corrected `evidence-report.v2.1` projection retains prompt `belief-model.v2`, uses conventional median and explicit repeated-run stability, and remains exploratory/unpromoted.
-- Live `belief-model.v2.1` development evaluation: **pending**. No live call was executed during Milestone 4.2 implementation.
+- `ai-live-20260719T195109823Z-24680`: immutable calibrated v2.1 development run over four EN/ES IDs, three repetitions each. It remains `exploratory_not_promoted`; it is not the frozen balanced 20-case evaluation.
+- Frozen balanced 20-case `belief-model.v2.1` development evaluation: **pending**. No live call was executed while creating the selection.
 - `transfer-baseline-v1`: 30 deterministic scripted sessions. The raw matrix retains two irrelevant-prose false positives as known failures.
 - `session-replays-v1`: 10 deterministic session/card traceability journeys.
 
@@ -48,6 +63,7 @@ Open `/evidence` in the app for the read-only archive. It reads `archive-manifes
 ## Evidence structure
 
 - `datasets/`: manually labeled JSONL and dataset card.
+- `selections/`: deterministic metadata-only development selections frozen before model outputs.
 - `runs/`: append-only raw benchmark artifacts.
 - `reports/`: regenerated machine, tabular, and narrative projections.
 - `plots/`: dependency-light SVG projections.

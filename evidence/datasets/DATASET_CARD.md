@@ -39,6 +39,12 @@ These are the only 24 development records with substantive label/rationale corre
 
 `evidence/scripts/migrate-belief-dataset-v2.ts` is the executable migration ledger. It refuses to modify v1 and applies corrections only to development IDs listed above.
 
+## Frozen balanced development evaluation
+
+`evidence/selections/balanced-development-20.v1.json` declares 10 numeric EN/ES mirror pairs from the development split in a fixed English-then-Spanish order. The pairs were selected from pre-existing metadata and human rationales for category coverage before observing any new live outputs; they were not selected for prior performance or ease. The four records used for prompt calibration (`belief-en/es-005` and `belief-en/es-009`) are explicitly excluded. The selection contract contains IDs, coverage category, risk metadata, tags, and a selection rationale only; it cannot copy dataset inputs or expected labels.
+
+This 20-case set is not the frozen holdout and does not change dataset membership, text, labels, rationales, or hashes. Its results may inform one final development-only prompt decision, with any change requiring a new prompt version. Neither the selection nor a future run establishes educational efficacy, learner mastery, fairness, or bilingual equivalence.
+
 ## Transfer benchmark
 
 `transfer-benchmark.v1.jsonl` contains 30 scripted EN/ES Bloom sessions. Each record provides the learner representation, actual experiment action IDs, structured conclusion concepts, expected terminal state/success, and human rationale. The runner invokes `transitionBloomTransfer`; it does not duplicate the evaluator.
@@ -50,6 +56,7 @@ These are the only 24 development records with substantive label/rationale corre
 - Development and holdout inputs must not normalize to the same text.
 - Raw runs precede summaries and are append-only.
 - Fixture runs test infrastructure, not model quality.
+- Development selections must be frozen independently of model outputs, identify prior calibration exclusions, and preserve deterministic pair/ID order.
 
 ## Known limits
 

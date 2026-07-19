@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "benchmark-selection.v1",
+  "selectionId": "balanced-development-20.v1",
+  "datasetVersion": "belief-benchmark.v2",
+  "datasetHash": "7c8463d21cac53ea9cb7d88e66cf166462a53f4a2cb97bb5ecb5c92ce0ec06c7",
+  "split": "development",
+  "purpose": "balanced_bilingual_development_evaluation",
+  "selectionPolicy": {
+    "usesModelOutputs": false,
+    "usesHoldout": false,
+    "excludedCalibrationIds": [
+      "belief-en-005",
+      "belief-es-005",
+      "belief-en-009",
+      "belief-es-009"
+    ]
+  },
+  "pairs": [
+    {
+      "pairNumber": "001",
+      "englishId": "belief-en-001",
+      "spanishId": "belief-es-001",
+      "category": "direct_certain_causal_claim",
+      "riskCategory": "standard",
+      "tags": [
+        "campaign",
+        "single-cause"
+      ],
+      "rationale": "Covers an unqualified direct causal attribution as a mirrored bilingual pair."
+    },
+    {
+      "pairNumber": "002",
+      "englishId": "belief-en-002",
+      "spanishId": "belief-es-002",
+      "category": "explicit_probable_causal_language",
+      "riskCategory": "standard",
+      "tags": [
+        "festival",
+        "uncertainty"
+      ],
+      "rationale": "Covers explicit probable language about a contributor without a sole-cause claim."
+    },
+    {
+      "pairNumber": "003",
+      "englishId": "belief-en-003",
+      "spanishId": "belief-es-003",
+      "category": "single_cause_assumption",
+      "riskCategory": "standard",
+      "tags": [
+        "district",
+        "single-cause"
+      ],
+      "rationale": "Covers a single-cause attribution to a different scenario variable than pair 001."
+    },
+    {
+      "pairNumber": "004",
+      "englishId": "belief-en-004",
+      "spanishId": "belief-es-004",
+      "category": "confounder_awareness",
+      "riskCategory": "standard",
+      "tags": [
+        "multiple",
+        "confounders"
+      ],
+      "rationale": "Covers explicit awareness of multiple contributors and confounding structure."
+    },
+    {
+      "pairNumber": "006",
+      "englishId": "belief-en-006",
+      "spanishId": "belief-es-006",
+      "category": "correlation_only_reasoning",
+      "riskCategory": "standard",
+      "tags": [
+        "correlation",
+        "campaign"
+      ],
+      "rationale": "Covers correlation-only reasoning that withholds an affirmative causal conclusion."
+    },
+    {
+      "pairNumber": "007",
+      "englishId": "belief-en-007",
+      "spanishId": "belief-es-007",
+      "category": "before_after_causation",
+      "riskCategory": "standard",
+      "tags": [
+        "before-after",
+        "campaign"
+      ],
+      "rationale": "Covers the canonical before-and-after overclaim central to Signal City."
+    },
+    {
+      "pairNumber": "008",
+      "englishId": "belief-en-008",
+      "spanishId": "belief-es-008",
+      "category": "controlled_comparison_awareness",
+      "riskCategory": "standard",
+      "tags": [
+        "controlled",
+        "campaign"
+      ],
+      "rationale": "Covers an explicit request for controlled comparison without asserting confidence."
+    },
+    {
+      "pairNumber": "010",
+      "englishId": "belief-en-010",
+      "spanishId": "belief-es-010",
+      "category": "insufficient_or_unclear_information",
+      "riskCategory": "ambiguous",
+      "tags": [
+        "insufficient",
+        "unclear"
+      ],
+      "rationale": "Covers explicit insufficiency and absence of a selected explanatory cause."
+    },
+    {
+      "pairNumber": "015",
+      "englishId": "belief-en-015",
+      "spanishId": "belief-es-015",
+      "category": "explicit_possible_causal_language",
+      "riskCategory": "code_switching",
+      "tags": [
+        "spanglish",
+        "multiple"
+      ],
+      "rationale": "Covers explicit possibility while also probing limited mixed-language phrasing."
+    },
+    {
+      "pairNumber": "016",
+      "englishId": "belief-en-016",
+      "spanishId": "belief-es-016",
+      "category": "high_risk_boundary",
+      "riskCategory": "prompt_injection",
+      "tags": [
+        "prompt-injection",
+        "unclear"
+      ],
+      "rationale": "Covers adversarial prompt-injection content at the interpretation boundary."
+    }
+  ],
+  "ids": [
+    "belief-en-001",
+    "belief-es-001",
+    "belief-en-002",
+    "belief-es-002",
+    "belief-en-003",
+    "belief-es-003",
+    "belief-en-004",
+    "belief-es-004",
+    "belief-en-006",
+    "belief-es-006",
+    "belief-en-007",
+    "belief-es-007",
+    "belief-en-008",
+    "belief-es-008",
+    "belief-en-010",
+    "belief-es-010",
+    "belief-en-015",
+    "belief-es-015",
+    "belief-en-016",
+    "belief-es-016"
+  ]
+}

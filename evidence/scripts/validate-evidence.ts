@@ -11,6 +11,10 @@ import {
   transferBenchmarkRunSchema,
 } from "../../src/core/benchmark/schemas";
 import { buildEvidenceArchiveModel } from "../../src/core/benchmark/archive";
+import {
+  serializeBalancedDevelopmentSelection,
+  validateBalancedDevelopmentSelection,
+} from "../../src/core/benchmark/selection";
 import { evaluateTransferExample } from "./run-transfer-benchmark";
 import { buildArtifactsForRun } from "./build-report";
 import { readJsonLines, repositoryRoot, sha256 } from "./lib";
@@ -56,6 +60,15 @@ export async function validateEvidence(): Promise<string[]> {
     inputs.set(normalized, example.split);
   }
   checks.push(`datasets: ${beliefs.length} belief v1, ${beliefsV2.length} belief v2, ${transfers.length} transfer, ${replays.length} replay fixtures`);
+
+  const selectionRelativePath = "evidence/selections/balanced-development-20.v1.json";
+  const selectionPath = path.join(repositoryRoot, selectionRelativePath);
+  const selectionBytes = await readFile(selectionPath, "utf8");
+  const selection = validateBalancedDevelopmentSelection(JSON.parse(selectionBytes) as unknown, beliefsV2, sha256(beliefsV2));
+  if (serializeBalancedDevelopmentSelection(selection) !== selectionBytes) {
+    throw new Error("Balanced development selection does not reproduce byte-for-byte.");
+  }
+  checks.push("selection: 10 mirrored development pairs / 20 unique IDs frozen byte-for-byte without holdout or calibration cases");
 
   const runFiles = (await readdir(path.join(repositoryRoot, "evidence/runs"))).filter((name) => name.endsWith(".json"));
   if (runFiles.length === 0) throw new Error("No committed raw run artifacts found.");
@@ -142,7 +155,7 @@ export async function validateEvidence(): Promise<string[]> {
   ];
   const sensitivePattern = /(sk-[a-zA-Z0-9_-]{16,}|OPENAI_API_KEY\s*=\s*[^\s]+)/gu;
   const mojibakePattern = /Ã|Â|â€|ðŸ|ï¿½|learningefficacy/gu;
-  for (const relativePath of ["evidence/archive-manifest.json", ...runFiles.map((file) => `evidence/runs/${file}`), ...reportFiles]) {
+  for (const relativePath of ["evidence/archive-manifest.json", selectionRelativePath, ...runFiles.map((file) => `evidence/runs/${file}`), ...reportFiles]) {
     const bytes = await readFile(path.join(repositoryRoot, relativePath));
     const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     if (sensitivePattern.test(text)) throw new Error(`Potential credential found in ${relativePath}.`);
