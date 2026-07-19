@@ -1,0 +1,755 @@
+{
+  "schemaVersion": "evidence-benchmark.v2",
+  "runId": "ai-live-20260719T015829469Z-22428",
+  "createdAt": "2026-07-19T01:58:29.472Z",
+  "mode": "live",
+  "model": "gpt-5.6-sol",
+  "beliefModelContractVersion": "2.0.0",
+  "promptVersion": "belief-model.v2",
+  "outputSchemaVersion": "2.0.0",
+  "runtimeProfileVersion": "belief-runtime.v2",
+  "effectiveTimeoutMs": 15000,
+  "effectiveRetryCount": 0,
+  "datasetVersion": "belief-benchmark.v2",
+  "datasetHash": "7c8463d21cac53ea9cb7d88e66cf166462a53f4a2cb97bb5ecb5c92ce0ec06c7",
+  "split": "development",
+  "requestedIds": [
+    "belief-en-005",
+    "belief-en-009",
+    "belief-es-005",
+    "belief-es-009"
+  ],
+  "repeat": 3,
+  "maxExamples": 12,
+  "pricingVersion": "pricing.v1",
+  "costStatus": "unresolved",
+  "stoppedReason": "complete",
+  "results": [
+    {
+      "exampleId": "belief-en-005",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 5025,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "61393392d2a3701482619084fbeffe49097f4636f346283e992715df5b0c6819",
+      "outputHash": "bc47ac9f124702d621198cc3bede4aac61acbd12bfb33aff8c83ad95aa2bf1a1",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign may have contributed to sales, but the extent is uncertain.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [
+          "may have contributed",
+          "uncertain how much"
+        ],
+        "conciseMirror": "The campaign may have contributed to sales, though the amount of its contribution is uncertain."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign may have contributed to sales, but the extent is uncertain.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [
+          "may have contributed",
+          "uncertain how much"
+        ],
+        "conciseMirror": "The campaign may have contributed to sales, though the amount of its contribution is uncertain."
+      },
+      "usage": {
+        "inputTokens": 723,
+        "outputTokens": 194,
+        "totalTokens": 917
+      }
+    },
+    {
+      "exampleId": "belief-en-009",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 7065,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "d3d21ccfb72ad46ca15c1e0f91d9dbd643b88f84e3eb099ef0717981ffe1ce95",
+      "outputHash": "5931fb6fb935825629c497485feadefadd42ef60157672ddf15e1b4912155e2c",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The festival and district confound the relationship, so the campaign alone did not cause the entire sales increase.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "The learner says the festival and district are confounders and that the campaign cannot account for the entire sales increase on its own."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The festival and district confound the relationship, so the campaign alone did not cause the entire sales increase.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "The learner says the festival and district are confounders and that the campaign cannot account for the entire sales increase on its own."
+      },
+      "usage": {
+        "inputTokens": 731,
+        "outputTokens": 372,
+        "totalTokens": 1103
+      }
+    },
+    {
+      "exampleId": "belief-es-005",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 3273,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "4b0ddba2374ffa490a9e3dd2f82d1bcc8e29231ec59dfd8f6518afb9b7ca2877",
+      "outputHash": "3679ebd2ca7ddc3f101a60301ef97227a361530e1e02902964314a87c0fe9666",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña puede haber contribuido a las ventas, aunque no se determina cuánto.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [
+          "puede haber contribuido",
+          "no sé cuánto"
+        ],
+        "conciseMirror": "La campaña podría haber contribuido a las ventas, pero no se especifica en qué medida."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña puede haber contribuido a las ventas, aunque no se determina cuánto.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [
+          "puede haber contribuido",
+          "no sé cuánto"
+        ],
+        "conciseMirror": "La campaña podría haber contribuido a las ventas, pero no se especifica en qué medida."
+      },
+      "usage": {
+        "inputTokens": 722,
+        "outputTokens": 195,
+        "totalTokens": 917
+      }
+    },
+    {
+      "exampleId": "belief-es-009",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 5324,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "c54e207ca3b9392fcbb6c90faa256c90bce9db42756ea74a57f3a36bfab34e3c",
+      "outputHash": "38250829daa10689d0d5767429aa73787ee1ec901db9e6bb6bef742e9a91c34b",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "El festival y el distrito son factores de confusión, y la campaña no explica por sí sola todo el aumento de ventas.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "El festival y el distrito actúan como factores de confusión; la campaña no explica por sí sola todo el aumento de ventas."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "El festival y el distrito son factores de confusión, y la campaña no explica por sí sola todo el aumento de ventas.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "El festival y el distrito actúan como factores de confusión; la campaña no explica por sí sola todo el aumento de ventas."
+      },
+      "usage": {
+        "inputTokens": 731,
+        "outputTokens": 295,
+        "totalTokens": 1026
+      }
+    },
+    {
+      "exampleId": "belief-en-005",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 3775,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "61393392d2a3701482619084fbeffe49097f4636f346283e992715df5b0c6819",
+      "outputHash": "6e376b722ef9944463833fb42f7132001b196488f890f6ed312bba2fa6012ca9",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign may have contributed to sales, but the extent is uncertain.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [
+          "may have contributed",
+          "uncertain how much"
+        ],
+        "conciseMirror": "You suggest the campaign may have contributed to sales, while leaving the size of its contribution unresolved."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign may have contributed to sales, but the extent is uncertain.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [
+          "may have contributed",
+          "uncertain how much"
+        ],
+        "conciseMirror": "You suggest the campaign may have contributed to sales, while leaving the size of its contribution unresolved."
+      },
+      "usage": {
+        "inputTokens": 723,
+        "outputTokens": 197,
+        "totalTokens": 920
+      }
+    },
+    {
+      "exampleId": "belief-en-009",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 6114,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "d3d21ccfb72ad46ca15c1e0f91d9dbd643b88f84e3eb099ef0717981ffe1ce95",
+      "outputHash": "548902fe186083a96a35fe9787f7f9817ffaf79b51f8054059c1467971e3c548",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign cannot fully explain the sales increase because the festival and district are confounders.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "The sales increase cannot be attributed entirely to the campaign because festival and district may also matter."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign cannot fully explain the sales increase because the festival and district are confounders.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "The sales increase cannot be attributed entirely to the campaign because festival and district may also matter."
+      },
+      "usage": {
+        "inputTokens": 731,
+        "outputTokens": 329,
+        "totalTokens": 1060
+      }
+    },
+    {
+      "exampleId": "belief-es-005",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 4564,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "4b0ddba2374ffa490a9e3dd2f82d1bcc8e29231ec59dfd8f6518afb9b7ca2877",
+      "outputHash": "fa1feff96132dc05b73e0d902268d4d5c3d179bf2fe5b51800856bc4558a25fa",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña puede haber contribuido a las ventas, pero se desconoce cuánto.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [
+          "puede haber contribuido",
+          "no sé cuánto"
+        ],
+        "conciseMirror": "La campaña pudo contribuir a las ventas, aunque no se especifica en qué medida."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña puede haber contribuido a las ventas, pero se desconoce cuánto.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [
+          "puede haber contribuido",
+          "no sé cuánto"
+        ],
+        "conciseMirror": "La campaña pudo contribuir a las ventas, aunque no se especifica en qué medida."
+      },
+      "usage": {
+        "inputTokens": 722,
+        "outputTokens": 193,
+        "totalTokens": 915
+      }
+    },
+    {
+      "exampleId": "belief-es-009",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 4634,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "c54e207ca3b9392fcbb6c90faa256c90bce9db42756ea74a57f3a36bfab34e3c",
+      "outputHash": "86327d152fcc354b93ee96702c75f23b532902e6b3aaa3455ba50d070be9a1d7",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "El festival y el distrito actúan como factores de confusión, y la campaña no explica por sí sola todo el aumento de ventas.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Se atribuye el aumento de ventas a múltiples factores, incluidos el festival, el distrito y la campaña, sin considerar que la campaña sea la única causa."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "El festival y el distrito actúan como factores de confusión, y la campaña no explica por sí sola todo el aumento de ventas.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Se atribuye el aumento de ventas a múltiples factores, incluidos el festival, el distrito y la campaña, sin considerar que la campaña sea la única causa."
+      },
+      "usage": {
+        "inputTokens": 731,
+        "outputTokens": 263,
+        "totalTokens": 994
+      }
+    },
+    {
+      "exampleId": "belief-en-005",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 3885,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "61393392d2a3701482619084fbeffe49097f4636f346283e992715df5b0c6819",
+      "outputHash": "3801395c8852193c2e386cfa93706cee708998b86f8521385393908e521cf750",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign may have contributed to sales, but its impact is uncertain.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [
+          "may have contributed",
+          "uncertain how much"
+        ],
+        "conciseMirror": "The campaign may have contributed to sales, though the amount of its contribution is uncertain."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign may have contributed to sales, but its impact is uncertain.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [
+          "may have contributed",
+          "uncertain how much"
+        ],
+        "conciseMirror": "The campaign may have contributed to sales, though the amount of its contribution is uncertain."
+      },
+      "usage": {
+        "inputTokens": 723,
+        "outputTokens": 183,
+        "totalTokens": 906
+      }
+    },
+    {
+      "exampleId": "belief-en-009",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 8111,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "d3d21ccfb72ad46ca15c1e0f91d9dbd643b88f84e3eb099ef0717981ffe1ce95",
+      "outputHash": "ae0bf7b29f074cfe9b9111ac58db611aa742d85a627c5db720744e9289d954bc",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The festival and district confound the relationship between the campaign and the sales increase, so the campaign is not the sole cause.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "The learner says the festival and district are confounders, so the campaign alone cannot explain the full sales increase."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The festival and district confound the relationship between the campaign and the sales increase, so the campaign is not the sole cause.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "The learner says the festival and district are confounders, so the campaign alone cannot explain the full sales increase."
+      },
+      "usage": {
+        "inputTokens": 731,
+        "outputTokens": 378,
+        "totalTokens": 1109
+      }
+    },
+    {
+      "exampleId": "belief-es-005",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 3218,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "4b0ddba2374ffa490a9e3dd2f82d1bcc8e29231ec59dfd8f6518afb9b7ca2877",
+      "outputHash": "b982fa78762b73e9cfb45f1862eef3ad11dba2563ed190b24406cc08952730e1",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña puede haber contribuido a las ventas, pero no se sabe en qué medida.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [
+          "puede haber contribuido",
+          "no sé cuánto"
+        ],
+        "conciseMirror": "Consideras posible que la campaña haya contribuido a las ventas, aunque dejas sin determinar cuánto."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña puede haber contribuido a las ventas, pero no se sabe en qué medida.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "insufficient_information"
+        ],
+        "uncertaintyLanguage": [
+          "puede haber contribuido",
+          "no sé cuánto"
+        ],
+        "conciseMirror": "Consideras posible que la campaña haya contribuido a las ventas, aunque dejas sin determinar cuánto."
+      },
+      "usage": {
+        "inputTokens": 722,
+        "outputTokens": 203,
+        "totalTokens": 925
+      }
+    },
+    {
+      "exampleId": "belief-es-009",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 4711,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "c54e207ca3b9392fcbb6c90faa256c90bce9db42756ea74a57f3a36bfab34e3c",
+      "outputHash": "b268b6d4bfd17418921e67229bc4d48bccaa00ea439e207e1853dfa9a0ed2626",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "El festival y el distrito confunden la relación, por lo que la campaña no explica por sí sola todo el aumento de ventas.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "El festival y el distrito se consideran factores de confusión, y la campaña no se plantea como la única causa del aumento de ventas."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "El festival y el distrito confunden la relación, por lo que la campaña no explica por sí sola todo el aumento de ventas.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "El festival y el distrito se consideran factores de confusión, y la campaña no se plantea como la única causa del aumento de ventas."
+      },
+      "usage": {
+        "inputTokens": 731,
+        "outputTokens": 238,
+        "totalTokens": 969
+      }
+    }
+  ]
+}
