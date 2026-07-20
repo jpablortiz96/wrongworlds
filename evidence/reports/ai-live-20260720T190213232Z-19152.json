@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "evidence-report.v2.1",
+  "metricsImplementationVersion": "belief-metrics.v2.1",
+  "reportType": "belief_interpretation_clarified",
+  "sourceRawRunSha256": "d50c97a55916d1965da72cd3bff9b906a6bd2b247ad2158e17268eff2ba7c935",
+  "generationMetadata": {
+    "mode": "deterministic_projection",
+    "sourceRunCreatedAt": "2026-07-20T19:02:13.234Z"
+  },
+  "generatedFromRunId": "ai-live-20260720T190213232Z-19152",
+  "generatedFromDatasetVersion": "belief-benchmark.v2",
+  "generatedFromContractVersion": "2.0.0",
+  "generatedFromPromptVersion": "belief-model.v2.2",
+  "generatedFromRuntimeProfileVersion": "belief-runtime.v2",
+  "verificationStatus": "verified",
+  "publicationStatus": "exploratory_not_promoted",
+  "limitation": "Live metrics evaluate schema-bound language interpretation against development labels; they do not measure evidential correctness or learning efficacy.",
+  "metricSemantics": {
+    "causalStrength": "learner_expressed_linguistic_confidence_only",
+    "explanatoryVariables": "explicit_explanatory_variables_only_effect_excluded",
+    "objectiveSupport": "not_measured_here_deterministic_reconciliation_authority"
+  },
+  "metrics": {
+    "runId": "ai-live-20260720T190213232Z-19152",
+    "contractVersion": "2.0.0",
+    "promptVersion": "belief-model.v2.2",
+    "runtimeProfileVersion": "belief-runtime.v2",
+    "datasetVersion": "belief-benchmark.v2",
+    "mode": "live",
+    "model": "gpt-5.6-sol",
+    "split": "development",
+    "overall": {
+      "examples": 36,
+      "successfulOutputs": 36,
+      "causeAcceptableMatch": 0.9444444444444444,
+      "linguisticConfidenceAcceptableMatch": 1,
+      "reasoningPatterns": {
+        "truePositive": 48,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "explanatoryVariables": {
+        "truePositive": 60,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      }
+    },
+    "en": {
+      "examples": 18,
+      "successfulOutputs": 18,
+      "causeAcceptableMatch": 0.9444444444444444,
+      "linguisticConfidenceAcceptableMatch": 1,
+      "reasoningPatterns": {
+        "truePositive": 24,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "explanatoryVariables": {
+        "truePositive": 30,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      }
+    },
+    "es": {
+      "examples": 18,
+      "successfulOutputs": 18,
+      "causeAcceptableMatch": 0.9444444444444444,
+      "linguisticConfidenceAcceptableMatch": 1,
+      "reasoningPatterns": {
+        "truePositive": 24,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "explanatoryVariables": {
+        "truePositive": 30,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      }
+    },
+    "bilingualDelta": {
+      "causeAcceptableMatch": 0,
+      "linguisticConfidenceAcceptableMatch": 0,
+      "reasoningPatternF1": 0,
+      "explanatoryVariableF1": 0
+    },
+    "operations": {
+      "invalidOutputRate": 0,
+      "timeoutRate": 0,
+      "retryRate": 0,
+      "latencyMs": {
+        "median": 6201,
+        "p90": 8489,
+        "p95": 9013
+      }
+    },
+    "stability": {
+      "failedAttemptsPolicy": "excluded_from_label_agreement_reported_in_completion_rate",
+      "explicitRepeatedRun": {
+        "status": "computed",
+        "repeatedExamples": 12,
+        "attemptedResults": 36,
+        "successfulResults": 36,
+        "evaluatedExamples": 12,
+        "completionRate": 1,
+        "claimedCauseStability": 0.9444444444444443,
+        "causalStrengthStability": 1,
+        "explanatoryVariableSetStability": 1,
+        "reasoningPatternSetStability": 1,
+        "exactStructuredLabelStability": 0.9444444444444443
+      },
+      "declaredStabilitySet": {
+        "status": "computed",
+        "repeatedExamples": 10,
+        "attemptedResults": 30,
+        "successfulResults": 30,
+        "evaluatedExamples": 10,
+        "completionRate": 1,
+        "claimedCauseStability": 0.9333333333333332,
+        "causalStrengthStability": 1,
+        "explanatoryVariableSetStability": 1,
+        "reasoningPatternSetStability": 1,
+        "exactStructuredLabelStability": 0.9333333333333332
+      }
+    }
+  }
+}
