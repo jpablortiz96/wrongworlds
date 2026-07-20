@@ -143,6 +143,14 @@ Short ADRs record consequential decisions. Status values are `Accepted (locked)`
 - Report policy: Corrected v2 projections use `evidence-report.v2.1` and `belief-metrics.v2.1`, pin the source raw SHA-256 and historical prompt/runtime/dataset/contract, carry deterministic generation metadata, and remain exploratory unless the archive manifest is changed separately. Immutable raw artifacts are never relabeled with later prompt semantics.
 - Consequence: `ai-live-20260719T015829469Z-22428` remains a `belief-model.v2` run. Its regenerated report may correct arithmetic and reporting semantics but cannot claim v2.1 behavior or promotion.
 
+## ADR-019 — Freeze the final pre-holdout semantic prompt
+
+- Status: **Accepted (reversible)** — 2026-07-20; explicitly approved by the human product owner for Milestone 4.4.
+- Decision: Preserve `belief-model.v2` and `belief-model.v2.1` and advance the active interpreter to `belief-model.v2.2`, the final development-only prompt revision before holdout. V2.2 defines direct unhedged single-factor attribution, multilabel before/after reasoning, correlation-versus-insufficiency, operational confounder control, least-certain mixed-confidence aggregation, and instruction-only versus genuine-belief boundaries in equivalent English and Spanish examples.
+- Development boundary: The frozen 20-case `belief-model.v2.1` run `ai-live-20260720T162933063Z-24792` exposed these prompt boundaries. Its raw and reports remain immutable and exploratory. No holdout output or label informed v2.2, and dataset labels remain unchanged. After one targeted v2.2 development check, no further prompt tuning is permitted before holdout.
+- Compatibility: `BeliefModel@2.0.0`, `belief-benchmark.v2`, `belief-runtime.v2`, `belief-metrics.v2.1`, and `evidence-report.v2.1` retain their versions, structure, and semantics. Provenance allowlists add `belief-model.v2.2`; historical artifacts retain and reproduce their recorded prompt versions. The Archive remains pending for v2.2 until a separately authorized live artifact exists.
+- Verification: Offline bilingual contract fixtures assert expected semantic boundaries without calling a model or adding a production language parser. Deterministic reconciliation remains evidence-authoritative and insensitive to reasoning-pattern order.
+
 ## Open human decisions
 
 - Production hosting topology, Supabase region, and data retention/deletion policy.

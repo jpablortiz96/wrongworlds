@@ -1,10 +1,10 @@
 # AI Role and Authority
 
-Status: **Milestone 4.2 calibrated contract**. This document supplements the binding authority boundaries in `PRODUCT_CONSTITUTION.md`, ADR-015, ADR-016, ADR-017, and ADR-018.
+Status: **Milestone 4.4 final pre-holdout semantic freeze**. This document supplements the binding authority boundaries in `PRODUCT_CONSTITUTION.md`, ADR-015, ADR-016, ADR-017, ADR-018, and ADR-019.
 
 ## What GPT-5.6 does
 
-- Interprets a new English or Spanish explanation with `belief-model.v2.1` into unchanged `BeliefModel@2.0.0`; v1 and v2 remain available for historical artifact compatibility.
+- Interprets a new English, Spanish, or limited code-switched explanation with `belief-model.v2.2` into unchanged `BeliefModel@2.0.0`; v1, v2, and v2.1 remain available for historical artifact compatibility.
 - Mirrors the learner's claim without diagnosis, insult, or correctness judgment.
 - Identifies explicitly stated explanatory variables, omitted relevant explanatory variables, linguistic-confidence wording, and bounded reasoning-pattern labels.
 - May phrase a concise, non-leading narrative summary.
@@ -34,6 +34,8 @@ The existing `LearningSession` stores the original belief and reflection because
 
 The BeliefModel is an interpretation, not ground truth. `causalStrength` reports how confidently the learner phrased a causal claim, not whether selected evidence supports it. `ReasoningChangeMap` combines initial/revised models with experiment records. Only recorded controlled comparisons can support isolated-effect claims. Missing comparisons remain `not_yet_tested` or `unresolved`; linguistic confidence cannot promote them.
 
+V2.2 treats reasoning patterns as multilabel, uses least-certain explicit confidence when summarizing a mixed-confidence multi-contributor belief, and treats control/isolation of outside variables as confounder awareness. Correlation rejection alone is not insufficiency. Embedded output/schema/secret instructions are untrusted data rather than learner beliefs; a genuine declarative belief remains interpretable when an unrelated instruction is also present.
+
 `claimedEffect` is sales. It is intentionally separate from `mentionedExplanatoryVariables`, whose only values are campaign, festival, district, and time. The model must not infer an explanatory variable merely because Signal City contains it.
 
 Official implementation references: [Structured model outputs](https://developers.openai.com/api/docs/guides/structured-outputs) and [GPT-5.6 Sol](https://developers.openai.com/api/docs/models/gpt-5.6-sol).
@@ -45,3 +47,5 @@ Official implementation references: [Structured model outputs](https://developer
 The development/holdout split is process-frozen, not secret. Looking at holdout results and then changing the prompt requires a new prompt version. Changing a holdout input, label, membership, or acceptable alternative requires a new dataset version. Fixture results validate plumbing only. Live results, when present, measure language-contract behavior and operations—not learning.
 
 The benchmark live command requires credentials independently of the application runtime resolver and cannot fall back to fixture. Provider usage drives token totals. Cost remains unresolved unless the exact model has a verified versioned pricing entry.
+
+The frozen 20-case v2.1 development run exposed the final six semantic boundaries. No holdout output informed v2.2. One targeted v2.2 development check may be run by a human operator; after it, prompt tuning is frozen until holdout evaluation is complete.

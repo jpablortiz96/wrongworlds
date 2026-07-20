@@ -4,6 +4,7 @@ import {
   type AiRuntimeConfig,
 } from "../../src/integrations/openai/belief-interpreter";
 import { resolveBeliefRuntimeProfile, type BeliefContractVersion } from "../../src/integrations/openai/runtime-profiles";
+import { beliefModelPromptVersion as currentBeliefModelPromptVersion } from "../../src/integrations/openai/prompts/belief-model.v2.2";
 import {
   aiBenchmarkRunSchema,
   aiBenchmarkRunV2Schema,
@@ -34,7 +35,7 @@ Usage:
 Options:
   --help                         Show this help and exit 0; --mode is not required.
   --mode <fixture|live>          Required for an evaluation run. Live never falls back.
-  --contract <v1|v2>            Belief contract; default v2 (current prompt belief-model.v2.1).
+  --contract <v1|v2>            Belief contract; default v2 (current prompt ${currentBeliefModelPromptVersion}).
   --dataset <v1|v2>             Matching belief dataset; default follows contract.
   --split <all|development|holdout>  Default all.
   --ids <id,id|selected-stability-set> Exact IDs or the declared stability subset.
@@ -220,7 +221,7 @@ export async function runAiBenchmark(
         ...common,
         schemaVersion: "evidence-benchmark.v2",
         beliefModelContractVersion: "2.0.0",
-        promptVersion: "belief-model.v2.1",
+        promptVersion: currentBeliefModelPromptVersion,
         outputSchemaVersion: "2.0.0",
         runtimeProfileVersion: config.runtimeProfileVersion,
         effectiveTimeoutMs: config.timeoutMs,

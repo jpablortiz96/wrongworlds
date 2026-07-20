@@ -37,7 +37,7 @@
     "generatedFromRunId": { "type": "string", "minLength": 1 },
     "generatedFromDatasetVersion": { "const": "belief-benchmark.v2" },
     "generatedFromContractVersion": { "const": "2.0.0" },
-    "generatedFromPromptVersion": { "enum": ["belief-model.v2", "belief-model.v2.1"] },
+    "generatedFromPromptVersion": { "enum": ["belief-model.v2", "belief-model.v2.1", "belief-model.v2.2"] },
     "generatedFromRuntimeProfileVersion": { "const": "belief-runtime.v2" },
     "verificationStatus": { "const": "verified" },
     "publicationStatus": { "const": "exploratory_not_promoted" },

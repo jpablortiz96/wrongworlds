@@ -17,7 +17,7 @@ import {
 import {
   beliefModelDeveloperPrompt,
   beliefModelPromptVersion,
-} from "./prompts/belief-model.v2.1";
+} from "./prompts/belief-model.v2.2";
 import {
   beliefModelDeveloperPrompt as beliefModelDeveloperPromptV1,
   beliefModelPromptVersion as beliefModelPromptVersionV1,
@@ -68,7 +68,7 @@ export interface VersionedBeliefInterpretation {
   readonly beliefModel: VersionedBeliefModel;
   readonly provenance: {
     readonly contractVersion: BeliefContractVersion;
-    readonly promptVersion: "belief-model.v1" | "belief-model.v2.1";
+    readonly promptVersion: "belief-model.v1" | typeof beliefModelPromptVersion;
     readonly runtimeProfileVersion: "belief-runtime.v1" | "belief-runtime.v2";
     readonly effectiveTimeoutMs: number;
     readonly effectiveRetryCount: 0 | 1;

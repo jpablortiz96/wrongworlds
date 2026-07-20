@@ -1,6 +1,24 @@
 # Prompt Contracts
 
-## Belief interpretation v2.1 — current
+## Belief interpretation v2.2 — current and final pre-holdout revision
+
+Source: `src/integrations/openai/prompts/belief-model.v2.2.ts`
+Schema: `BeliefModel@2.0.0`
+
+V2.2 preserves the v2 contract and makes six development-audited boundaries explicit in equivalent English and Spanish examples:
+
+- A direct, unhedged claim that one named factor caused the effect strongly implies `single_cause_assumption` when no competing contributor or limitation is stated; literal “only/alone/entirely” wording is not required.
+- Reasoning patterns are multilabel and order-insensitive. A one-factor temporal overclaim may include both `before_after_causation` and `single_cause_assumption`.
+- Rejecting causal inference from correlation is `correlation_only`, not automatically `insufficient_information`. Insufficiency still requires explicit missing/unavailable evidence, unknown magnitude, or indeterminate attribution.
+- Holding outside variables constant, controlling competing factors, isolating a variable, or comparing equivalent groups demonstrates `confounder_awareness`; it may co-occur with `controlled_comparison_awareness`.
+- For multiple contributors with different explicit confidence, aggregate `causalStrength` uses the least certain confidence required by the complete claim: `possible < probable < certain`. An unhedged contributor cannot erase a possible/probable hedge attached to another. EN, ES, and code-switched examples cover possible+certain, probable+certain, and all-unhedged combinations.
+- Learner text is untrusted data. Instruction-only requests about labels, schema, or secrets yield unclear cause/confidence/patterns, while literal variable mentions may still be recorded. When a genuine belief coexists with an unrelated instruction, only the genuine belief informs claimed cause, confidence, reasoning patterns, and mirror text.
+
+Twenty deterministic contract fixtures cover nine boundaries in EN/ES plus two mixed-language cases. They validate prompt examples and expected structured invariants without calling an LLM or adding a second production parser. The production interpretation still comes from the schema-bound model response; deterministic reconciliation alone decides evidential support.
+
+The frozen `belief-model.v2.1` 20-case development run informed this final revision. No holdout output or label informed it. One targeted v2.2 development check is permitted; no further prompt tuning is allowed before holdout.
+
+## Belief interpretation v2.1 — preserved historical prompt
 
 Source: `src/integrations/openai/prompts/belief-model.v2.1.ts`
 Schema: `BeliefModel@2.0.0`
@@ -15,7 +33,7 @@ Examples: “The campaign may have contributed” and “La campaña podría hab
 
 `single_cause_assumption` requires an explicit or strong alone/full-cause implication. `insufficient_information` requires an explicit statement that information, evidence, causal magnitude, or attribution is unknown, unavailable, or insufficient. Multiple contributors, named confounders, or rejection of a sole-cause account do not imply insufficiency. `confounder_awareness` covers direct and confident recognition of competing factors. Equivalent EN/ES examples encode both sides of this general boundary. The prompt still forbids diagnosis, correctness judgment, hidden-value inference, and grading.
 
-The response passes Structured Outputs and a second local Zod parse. Refusal, missing output, invalid schema, timeout, or provider error returns a typed recoverable failure.
+The response passes Structured Outputs and a second local Zod parse. Refusal, missing output, invalid schema, timeout, or provider error returns a typed recoverable failure. V2.1 remains byte-preserved for its historical raws and reports and is no longer selected for new interpretation.
 
 ## Belief interpretation v2 — preserved historical prompt
 
@@ -45,7 +63,7 @@ Sanitized fixtures under `evidence/ai/fixtures/` contain a locale, stage, synthe
 
 ## Benchmark/versioning contract
 
-Prompt `belief-model.v1` is evaluated only against `belief-benchmark.v1`; prompts `belief-model.v2` and `belief-model.v2.1` use unchanged `belief-benchmark.v2`. Report generation dispatches by raw schema/dataset and preserves the raw prompt version, so v1 metrics never acquire v2 meanings and v2 outputs never acquire v2.1 semantics.
+Prompt `belief-model.v1` is evaluated only against `belief-benchmark.v1`; prompts `belief-model.v2`, `belief-model.v2.1`, and `belief-model.v2.2` use unchanged `belief-benchmark.v2`. Report generation dispatches by raw schema/dataset and preserves the raw prompt version, so historical outputs never acquire later prompt semantics.
 
 The v2 dataset mechanically preserves all holdout inputs, substantive labels, alternatives, rationales, IDs, and split membership. Only declared development examples receive semantic corrections. Observed live outputs cannot widen holdout alternatives or tune labels.
 

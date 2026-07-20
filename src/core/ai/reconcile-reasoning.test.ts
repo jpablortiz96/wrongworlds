@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { runSignalCityExperiment } from "../../scenarios/signal-city/experiments";
 import { createFixtureBeliefModel } from "./fixture-interpreter";
 import { reconcileReasoningChange } from "./reconcile-reasoning";
+import { beliefModelSchema } from "./schemas";
 
 describe("deterministic reasoning change reconciliation", () => {
   it("supports only claims backed by recorded isolating evidence", () => {
@@ -40,5 +41,23 @@ describe("deterministic reasoning change reconciliation", () => {
     );
     expect(change.claimsSupportedByEvidence).toEqual([]);
     expect(change.claimsNotYetSupported).toEqual(["campaign:not_yet_tested"]);
+  });
+
+  it("reconciles multi-label reasoning patterns independently of array order", () => {
+    const initial = createFixtureBeliefModel("The campaign caused the sales increase.", "en", "initial");
+    const revised = createFixtureBeliefModel(
+      "Hold festival and district constant in a controlled comparison of the campaign.",
+      "en",
+      "revised",
+    );
+    const reordered = beliefModelSchema.parse({
+      ...revised,
+      reasoningPatterns: [...revised.reasoningPatterns].reverse(),
+    });
+    const comparisons = [runSignalCityExperiment("isolate-campaign")];
+
+    expect(reconcileReasoningChange(initial, revised, comparisons, "en")).toEqual(
+      reconcileReasoningChange(initial, reordered, comparisons, "en"),
+    );
   });
 });

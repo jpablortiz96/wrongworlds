@@ -26,6 +26,7 @@ describe("raw-first evidence pipeline", () => {
 
   it("prints standalone help with supported version and runtime arguments", () => {
     expect(benchmarkAiHelp()).toContain("--contract <v1|v2>");
+    expect(benchmarkAiHelp()).toContain("current prompt belief-model.v2.2");
     const cli = spawnSync(
       process.execPath,
       ["node_modules/tsx/dist/cli.mjs", "evidence/scripts/run-ai-benchmark.ts", "--help"],
@@ -153,6 +154,62 @@ describe("raw-first evidence pipeline", () => {
         },
         operations: { latencyMs: { median: 4602, p90: 6108, p95: 6119 } },
         stability: { explicitRepeatedRun: { exactStructuredLabelStability: 1 } },
+      },
+    });
+  });
+
+  it("preserves the frozen 20-case v2.1 development run and report provenance", async () => {
+    const rawPath = "evidence/runs/ai-live-20260720T162933063Z-24792.json";
+    const rawHash = createHash("sha256").update(await readFile(rawPath)).digest("hex");
+    const run = aiBenchmarkRunV2Schema.parse(JSON.parse(await readFile(rawPath, "utf8")) as unknown);
+    const report = JSON.parse((await buildArtifactsForRun(rawPath)).json) as {
+      sourceRawRunSha256: string;
+      generatedFromPromptVersion: string;
+      publicationStatus: string;
+      metrics: {
+        overall: {
+          examples: number;
+          successfulOutputs: number;
+          causeAcceptableMatch: number;
+          linguisticConfidenceAcceptableMatch: number;
+          reasoningPatterns: { precision: number; recall: number; f1: number };
+          explanatoryVariables: { precision: number; recall: number; f1: number };
+        };
+        operations: {
+          invalidOutputRate: number;
+          timeoutRate: number;
+          retryRate: number;
+          latencyMs: { p95: number };
+        };
+      };
+    };
+
+    expect(rawHash).toBe("63901d07b7c6430fbc11245850fcc693a221f6f96f4d2c703b5580989038b9d3");
+    expect(run).toMatchObject({
+      promptVersion: "belief-model.v2.1",
+      beliefModelContractVersion: "2.0.0",
+      datasetVersion: "belief-benchmark.v2",
+      runtimeProfileVersion: "belief-runtime.v2",
+      effectiveRetryCount: 0,
+    });
+    expect(report).toMatchObject({
+      sourceRawRunSha256: rawHash,
+      generatedFromPromptVersion: "belief-model.v2.1",
+      publicationStatus: "exploratory_not_promoted",
+      metrics: {
+        overall: {
+          examples: 20,
+          successfulOutputs: 20,
+          causeAcceptableMatch: 0.9,
+          linguisticConfidenceAcceptableMatch: 0.95,
+          reasoningPatterns: {
+            precision: 0.8333333333333334,
+            recall: 0.8333333333333334,
+            f1: 0.8333333333333334,
+          },
+          explanatoryVariables: { precision: 1, recall: 1, f1: 1 },
+        },
+        operations: { invalidOutputRate: 0, timeoutRate: 0, retryRate: 0, latencyMs: { p95: 9574 } },
       },
     });
   });

@@ -155,7 +155,7 @@ export const aiBenchmarkRunV2Schema = z.object({
   mode: z.enum(["fixture", "live"]),
   model: z.string().trim().min(1),
   beliefModelContractVersion: z.literal("2.0.0"),
-  promptVersion: z.enum(["belief-model.v2", "belief-model.v2.1"]),
+  promptVersion: z.enum(["belief-model.v2", "belief-model.v2.1", "belief-model.v2.2"]),
   outputSchemaVersion: z.literal("2.0.0"),
   runtimeProfileVersion: z.literal("belief-runtime.v2"),
   effectiveTimeoutMs: z.number().int().positive(),

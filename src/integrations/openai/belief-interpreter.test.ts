@@ -24,7 +24,7 @@ describe("AI belief interpreter boundary", () => {
     expect(result.status).toBe("success");
     if (result.status === "success") {
       expect(result.interpretation.provenance.mode).toBe("fixture");
-      expect(result.interpretation.provenance.promptVersion).toBe("belief-model.v2.1");
+      expect(result.interpretation.provenance.promptVersion).toBe("belief-model.v2.2");
       expect(result.interpretation.provenance.latencyMs).toBe(0);
       expect(result.interpretation.provenance.inputHash).toHaveLength(64);
     }
