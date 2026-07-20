@@ -7,7 +7,7 @@ async function activate(page: Page, role: "button" | "radio" | "checkbox", name:
 }
 
 async function enterLab(page: Page) {
-  await activate(page, "button", "Begin investigation");
+  await activate(page, "button", "Try your own belief");
   const belief = page.getByRole("textbox", { name: "Your explanation" });
   await belief.focus();
   await page.keyboard.type("The campaign probably caused the increase.");
@@ -50,7 +50,7 @@ test("completes the golden path using keyboard operations and preserves traceabl
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "Signal City" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "WrongWorlds" })).toBeVisible();
   await reachFracture(page);
 
   await expect(
@@ -127,26 +127,26 @@ test("intro has no serious or critical automated accessibility violations", asyn
 test("shows bilingual fixture interpretation and preserves it across view switches", async ({ page }) => {
   await page.goto("/");
   await activate(page, "button", "ES");
-  await activate(page, "button", "Comenzar investigaci\u00f3n");
+  await activate(page, "button", "Probar tu propia creencia");
   await page.getByRole("textbox", { name: "Tu explicaci\u00f3n" }).fill(
     "La campa\u00f1a probablemente produjo el aumento de ventas despu\u00e9s de comenzar.",
   );
   await activate(page, "button", "Confirmar y entrar al Laboratorio");
-  await expect(page.getByText("DETERMINISTIC FIXTURE", { exact: true })).toBeVisible();
+  await expect(page.getByText("DETERMINISTIC E2E FIXTURE", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Constelaci\u00f3n de Creencias" })).toBeVisible();
   await activate(page, "button", "2D accesible");
-  await expect(page.getByText("DETERMINISTIC FIXTURE", { exact: true })).toBeVisible();
+  await expect(page.getByText("DETERMINISTIC E2E FIXTURE", { exact: true })).toBeVisible();
 });
 
 test("completes the Spanish fixture path from Signal City through Bloom Station", async ({ page }) => {
   await page.goto("/");
   await activate(page, "button", "ES");
-  await activate(page, "button", "Comenzar investigaci\u00f3n");
+  await activate(page, "button", "Probar tu propia creencia");
   await page.getByRole("textbox", { name: "Tu explicaci\u00f3n" }).fill(
     "La campa\u00f1a probablemente produjo el aumento observado de las ventas.",
   );
   await activate(page, "button", "Confirmar y entrar al Laboratorio");
-  await expect(page.getByText("DETERMINISTIC FIXTURE", { exact: true })).toBeVisible();
+  await expect(page.getByText("DETERMINISTIC E2E FIXTURE", { exact: true })).toBeVisible();
   for (const experiment of ["Antes frente a despu\u00e9s", "Campa\u00f1a apagada frente a activa", "Festival apagado frente a activo"]) {
     await activate(page, "radio", experiment);
     await activate(page, "button", "Ejecutar comparaci\u00f3n");
@@ -189,7 +189,7 @@ test("reports an API transport failure and recovers without losing the session",
     await route.continue();
   });
   await page.goto("/");
-  await activate(page, "button", "Begin investigation");
+  await activate(page, "button", "Try your own belief");
   await page.getByRole("textbox", { name: "Your explanation" }).fill(
     "The campaign probably caused the observed increase in sales.",
   );
@@ -197,6 +197,6 @@ test("reports an API transport failure and recovers without losing the session",
   await expect(page.getByText("No action or evidence was lost.", { exact: false })).toBeVisible();
   await page.unroute("**/*");
   await activate(page, "button", "Retry interpretation");
-  await expect(page.getByText("DETERMINISTIC FIXTURE", { exact: true })).toBeVisible();
+  await expect(page.getByText("DETERMINISTIC E2E FIXTURE", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Separate the signals" })).toBeVisible();
 });

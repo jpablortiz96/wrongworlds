@@ -19,12 +19,16 @@ export const signalCityExperimentIds = [
   "compare-district",
 ] as const satisfies readonly SignalCityExperimentId[];
 
-export function runSignalCityExperiment(id: SignalCityExperimentId): ScenarioComparison {
+export function runSignalCityExperiment(
+  id: SignalCityExperimentId,
+  contextFrameId: "before" | "after" = "after",
+): ScenarioComparison {
   if (id === "before-after") {
     return compareFrames(signalCityManifest, "before", "after");
   }
 
   const afterState = getFrameState(signalCityManifest, "after");
+  const contextState = getFrameState(signalCityManifest, contextFrameId);
   const definition = signalCityManifest.allowedInterventions.find(
     (candidate) => candidate.id === id,
   );
@@ -35,7 +39,7 @@ export function runSignalCityExperiment(id: SignalCityExperimentId): ScenarioCom
   if (!factor) throw new Error(`Missing factor for Signal City experiment: ${id}`);
   const afterLevelId = afterState[factor.id];
   if (!afterLevelId) throw new Error(`After frame is missing factor: ${factor.id}`);
-  const comparisonStart = { ...afterState, [factor.id]: factor.defaultLevelId };
+  const comparisonStart = { ...contextState, [factor.id]: factor.defaultLevelId };
 
   return applyIntervention(signalCityManifest, comparisonStart, {
     interventionId: id,

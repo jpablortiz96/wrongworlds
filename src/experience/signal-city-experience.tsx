@@ -12,10 +12,13 @@ import type {
 import { requiredReconstructionConcepts } from "../core/learning/types";
 import type { BehaviorId } from "../core/evidence/types";
 import type { ComparisonClassification } from "../core/simulation/types";
+import type { JudgeEvidenceSummary } from "../integrations/evidence/load-final-evaluation-summary";
 import {
+  runSignalCityExperiment,
   signalCityExperimentIds,
   type SignalCityExperimentId,
 } from "../scenarios/signal-city/experiments";
+import { getJudgeReplay } from "../scenarios/signal-city/judge-replay";
 import {
   translate,
   translateDynamic,
@@ -26,6 +29,7 @@ import { CityScene } from "./components/city-scene";
 import { BeliefConstellation } from "./components/belief-constellation";
 import { BloomStationTransfer } from "./components/bloom-station-transfer";
 import { ProgressRail } from "./components/progress-rail";
+import { JudgeExperience } from "./components/judge-experience";
 import {
   accessibleExperienceAdapter,
   immersiveExperienceAdapter,
@@ -59,9 +63,18 @@ function formatSigned(value: number): string {
 
 interface SignalCityExperienceProps {
   readonly deterministicE2e?: boolean;
+  readonly initialJudgeMode?: boolean;
+  readonly evidenceSummary: JudgeEvidenceSummary;
 }
 
-export function SignalCityExperience({ deterministicE2e = false }: SignalCityExperienceProps) {
+type JourneyMode = "entrance" | "judge" | "live";
+type JudgeTransferChoice = "temporal" | "controlled" | "opinion";
+
+export function SignalCityExperience({
+  deterministicE2e = false,
+  initialJudgeMode = false,
+  evidenceSummary,
+}: SignalCityExperienceProps) {
   const session = useLearningStore((state) => state.session);
   const errorCode = useLearningStore((state) => state.errorCode);
   const lastExperimentId = useLearningStore((state) => state.lastExperimentId);
@@ -81,6 +94,7 @@ export function SignalCityExperience({ deterministicE2e = false }: SignalCityExp
   const receiveInterpretation = useLearningStore((state) => state.receiveInterpretation);
   const bloom = useLearningStore((state) => state.bloom);
   const dispatchBloom = useLearningStore((state) => state.dispatchBloom);
+  const reset = useLearningStore((state) => state.reset);
   const locale = session.locale as Locale;
   const phaseHeadingRef = useRef<HTMLHeadingElement>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -92,6 +106,11 @@ export function SignalCityExperience({ deterministicE2e = false }: SignalCityExp
   const [concepts, setConcepts] = useState<ReconstructionConcept[]>([]);
   const [statusMessage, setStatusMessage] = useState("");
   const [fractureSequence, setFractureSequence] = useState(true);
+  const [journeyMode, setJourneyMode] = useState<JourneyMode>("entrance");
+  const [judgeAct, setJudgeAct] = useState(1);
+  const [judgeTransferChoice, setJudgeTransferChoice] = useState<JudgeTransferChoice>();
+  const [judgeTransferGap, setJudgeTransferGap] = useState(false);
+  const judgeReplay = getJudgeReplay(locale);
   const constellation = createBeliefConstellation(
     initialInterpretation, revisedInterpretation, session.experiments, reasoningChangeMap,
   );
@@ -211,6 +230,141 @@ export function SignalCityExperience({ deterministicE2e = false }: SignalCityExp
     );
   };
 
+  const replaceDemoUrl = (judge: boolean) => {
+    window.history.replaceState(null, "", judge ? "/?mode=judge" : "/");
+  };
+
+  const startJudgeDemo = () => {
+    reset(locale);
+    const store = useLearningStore.getState();
+    store.dispatch({ type: "BEGIN_INVESTIGATION" });
+    store.dispatch({
+      type: "COMMIT_BELIEF",
+      belief: judgeReplay.belief,
+      confidence: judgeReplay.confidence,
+    });
+    store.receiveInterpretation("initial", { status: "success", interpretation: judgeReplay.initial });
+    setJourneyMode("judge");
+    setJudgeAct(1);
+    setJudgeTransferChoice(undefined);
+    setJudgeTransferGap(false);
+    setStatusMessage(locale === "es" ? "Replay verificado iniciado. Acto 1 de 5: Creencia." : "Verified replay started. Act 1 of 5: Belief.");
+    replaceDemoUrl(true);
+  };
+
+  const startLiveBelief = () => {
+    reset(locale);
+    useLearningStore.getState().dispatch({ type: "BEGIN_INVESTIGATION" });
+    setJourneyMode("live");
+    setBelief("");
+    setStatusMessage(locale === "es" ? "Modo de creencia propia. La procedencia se mostrará antes de usar la interpretación." : "Own-belief mode. Provenance will be shown before an interpretation is used.");
+    replaceDemoUrl(false);
+  };
+
+  const restartExperience = () => {
+    reset(locale);
+    setJourneyMode("entrance");
+    setJudgeAct(1);
+    setJudgeTransferChoice(undefined);
+    setJudgeTransferGap(false);
+    setBelief("");
+    setReflection("");
+    setConcepts([]);
+    setStatusMessage(locale === "es" ? "Experiencia reiniciada." : "Experience restarted.");
+    replaceDemoUrl(initialJudgeMode || window.location.search.includes("mode=judge"));
+  };
+
+  const enterWrongWorld = () => {
+    if (!dispatch({
+      type: "RECORD_EXPERIMENT",
+      comparison: runSignalCityExperiment("isolate-campaign", "before"),
+    })) return;
+    setJudgeAct(2);
+    setStatusMessage(locale === "es" ? "Acto 2 de 5: Mundo." : "Act 2 of 5: World.");
+  };
+
+  const openJudgeFracture = () => {
+    const store = useLearningStore.getState();
+    for (const comparison of [
+      runSignalCityExperiment("before-after"),
+      runSignalCityExperiment("isolate-festival", "before"),
+      runSignalCityExperiment("compare-district", "before"),
+    ]) {
+      if (!store.dispatch({ type: "RECORD_EXPERIMENT", comparison })) return;
+    }
+    if (!store.dispatch({ type: "OPEN_FRACTURE" })) return;
+    setFractureSequence(true);
+    setJudgeAct(3);
+    setStatusMessage(locale === "es" ? "Acto 3 de 5: Fractura." : "Act 3 of 5: Fracture.");
+  };
+
+  const openJudgeRebuild = () => {
+    const store = useLearningStore.getState();
+    if (!store.dispatch({ type: "ACKNOWLEDGE_FRACTURE" })) return;
+    store.receiveInterpretation("revised", { status: "success", interpretation: judgeReplay.revised });
+    setJudgeAct(4);
+    setStatusMessage(locale === "es" ? "Acto 4 de 5: Reconstrucción." : "Act 4 of 5: Rebuild.");
+  };
+
+  const enterJudgeTransfer = () => {
+    if (!dispatch({
+      type: "SUBMIT_REBUILD",
+      reflection: judgeReplay.revisedBelief,
+      concepts: requiredReconstructionConcepts,
+    })) return;
+    setJudgeAct(5);
+    setStatusMessage(locale === "es" ? "Acto 5 de 5: Transferencia." : "Act 5 of 5: Transfer.");
+  };
+
+  const completeJudgeTransfer = () => {
+    const store = useLearningStore.getState();
+    if (!judgeTransferChoice) {
+      setJudgeTransferGap(true);
+      setStatusMessage(locale === "es" ? "Elige una comparación antes de probar la transferencia." : "Choose a comparison before testing transfer.");
+      return;
+    }
+    if (store.bloom.phase === "hypothesis") {
+      store.dispatchBloom({
+        type: "COMMIT_HYPOTHESIS",
+        hypothesis: locale === "es" ? "El riego causó el aumento del crecimiento." : "Irrigation caused the growth increase.",
+      });
+    }
+    if (judgeTransferChoice !== "controlled") {
+      const current = useLearningStore.getState().bloom;
+      if (current.phase === "investigate" && !current.comparisons.some((item) => item.sourceId === "before-after")) {
+        store.dispatchBloom({ type: "RUN_COMPARISON", experimentId: "before-after" });
+      }
+      setJudgeTransferGap(true);
+      setStatusMessage(locale === "es" ? "La rúbrica determinista requiere una comparación controlada." : "The deterministic rubric requires a controlled comparison.");
+      return;
+    }
+    const current = useLearningStore.getState().bloom;
+    if (current.phase === "investigate" && !current.comparisons.some((item) => item.sourceId === "isolate-irrigation")) {
+      store.dispatchBloom({ type: "RUN_COMPARISON", experimentId: "isolate-irrigation" });
+    }
+    if (useLearningStore.getState().bloom.phase === "investigate") {
+      store.dispatchBloom({ type: "BEGIN_CONCLUSION" });
+    }
+    if (useLearningStore.getState().bloom.phase === "conclude") {
+      store.dispatchBloom({
+        type: "SUBMIT_CONCLUSION",
+        conclusion: locale === "es"
+          ? "El riego contribuyó, pero antes/después no aísla la lluvia ni la zona de cultivo."
+          : "Irrigation contributed, but before-and-after does not isolate rainfall or growing zone.",
+        concepts: ["before_after_insufficient", "alternative_contributor", "remaining_uncertainty"],
+      });
+    }
+    const completedBloom = useLearningStore.getState().bloom;
+    if (!completedBloom.successful) return;
+    if (!store.dispatch({
+      type: "SUBMIT_TRANSFER",
+      evidenceChoice: "isolate-irrigation",
+      explanation: completedBloom.conclusion ?? judgeReplay.revisedBelief,
+    })) return;
+    setJudgeTransferGap(false);
+    setStatusMessage(locale === "es" ? "Transferencia respaldada. Escapaste de este WrongWorld." : "Transfer supported. You escaped this WrongWorld.");
+  };
+
   return (
     <div className={reduceMotion ? "appShell reduceMotion" : "appShell"}>
       <a className="skipLink" href="#main-content">
@@ -218,9 +372,9 @@ export function SignalCityExperience({ deterministicE2e = false }: SignalCityExp
       </a>
       <header className="siteHeader">
         <div className="brandLockup">
-          <p>{translate(locale, "brand.eyebrow")}</p>
-          <h1>{translate(locale, "brand.title")}</h1>
-          <span>{translate(locale, "brand.subtitle")}</span>
+          <p>{locale === "es" ? "Museo de Realidades Posibles" : "Museum of Possible Realities"}</p>
+          <h1>WrongWorlds</h1>
+          <span>{session.phase === "intro" ? (locale === "es" ? "Entrada" : "Entrance") : "Signal City · Exhibit 01"}</span>
         </div>
         <div className="accessControls">
           <fieldset className="viewSwitch">
@@ -265,45 +419,77 @@ export function SignalCityExperience({ deterministicE2e = false }: SignalCityExp
             />
             <span>{translate(locale, "motion.reduce")}</span>
           </label>
+          {session.phase !== "intro" && (
+            <button className="headerRestart" type="button" onClick={restartExperience}>
+              {locale === "es" ? "Reiniciar" : "Restart"}
+            </button>
+          )}
         </div>
       </header>
 
-      <ProgressRail phase={session.phase} locale={locale} />
+      {session.phase !== "intro" && <ProgressRail phase={session.phase} locale={locale} {...(journeyMode === "judge" ? { act: judgeAct } : {})} />}
 
       <main id="main-content" className="mainStage">
         <div className="ambientOrb ambientOrbOne" aria-hidden="true" />
         <div className="ambientOrb ambientOrbTwo" aria-hidden="true" />
 
         {session.phase === "intro" && (
-          <section className="heroPanel phasePanel" aria-labelledby="phase-heading">
+          <section className="heroPanel museumEntrance phasePanel" aria-labelledby="phase-heading" data-judge-entry={initialJudgeMode ? "ready" : "available"}>
             <div className="heroCopy">
-              <p className="kicker">{translate(locale, "intro.kicker")}</p>
+              <p className="kicker">Signal City / Exhibit 01</p>
               <h2 id="phase-heading" ref={phaseHeadingRef} tabIndex={-1}>
-                {translate(locale, "intro.heading")}
+                {locale === "es" ? "Tu respuesta equivocada se convierte en un mundo del que debes escapar." : "Your wrong answer becomes a world you must escape."}
               </h2>
-              <p className="lede">{translate(locale, "intro.body")}</p>
-              <p className="syntheticNote">{translate(locale, "intro.synthetic")}</p>
-              <button
-                className="primaryButton"
-                type="button"
-                onClick={() => dispatch({ type: "BEGIN_INVESTIGATION" })}
-              >
-                {translate(locale, "intro.begin")}
-              </button>
+              <p className="lede">{locale === "es" ? "Entra en una realidad donde tu creencia parece correcta; usa evidencia para romper sus leyes y reconstruir tu explicación." : "Enter a reality where your belief appears correct; use evidence to break its laws and rebuild your explanation."}</p>
+              <div className="entranceActions">
+                <button className="primaryButton museumPrimary" type="button" onClick={startJudgeDemo}>
+                  {locale === "es" ? "Entrar a Signal City" : "Enter Signal City"}
+                </button>
+                <button className="secondaryButton" type="button" onClick={startLiveBelief}>
+                  {locale === "es" ? "Probar tu propia creencia" : "Try your own belief"}
+                </button>
+              </div>
+              <a className="entranceEvidenceLink" href="/evidence">{locale === "es" ? "Ver evidencia verificada" : "View verified evidence"} ↗</a>
+              <p className="syntheticNote">{locale === "es" ? "Demo curado · replay verificado · sin llamada live" : "Curated demo · verified replay · no live call"}</p>
             </div>
             <div className="museumArtifact" aria-hidden="true">
               <div className="artifactRing ringOne" />
               <div className="artifactRing ringTwo" />
-              <div className="artifactCore">{formatSigned(readModel.caseComparison.outcomeDelta)}</div>
+              <div className="artifactCore">WW</div>
               <div className="artifactPlinth" />
             </div>
-            <ul className="valueRow">
-              <li><span>01</span>{translate(locale, "intro.value.commit")}</li>
-              <li><span>02</span>{translate(locale, "intro.value.compare")}</li>
-              <li><span>03</span>{translate(locale, "intro.value.trace")}</li>
-            </ul>
+            <p className="entranceThesis">{locale === "es" ? "No le digas al estudiante por qué se equivoca. Deja que entre en un mundo donde su respuesta es correcta." : "Don’t tell learners why they’re wrong. Let them enter a world where their wrong answer is right."}</p>
           </section>
         )}
+
+        {journeyMode === "judge" && session.phase !== "intro" && initialInterpretation && (
+          <JudgeExperience
+            locale={locale}
+            act={judgeAct}
+            session={session}
+            replay={judgeReplay}
+            initialInterpretation={initialInterpretation}
+            {...(revisedInterpretation ? { revisedInterpretation } : {})}
+            {...(reasoningChangeMap ? { reasoningChangeMap } : {})}
+            readModel={readModel}
+            viewMode={viewMode}
+            webglStatus={webglStatus}
+            reduceMotion={reduceMotion}
+            deterministicE2e={deterministicE2e}
+            evidenceSummary={evidenceSummary}
+            transferChoice={judgeTransferChoice}
+            transferGap={judgeTransferGap}
+            onTransferChoice={(choice) => { setJudgeTransferChoice(choice); setJudgeTransferGap(false); }}
+            onEnterWorld={enterWrongWorld}
+            onFracture={openJudgeFracture}
+            onRebuild={openJudgeRebuild}
+            onTransfer={judgeAct === 4 ? enterJudgeTransfer : completeJudgeTransfer}
+            onRestart={restartExperience}
+            onTryOwn={startLiveBelief}
+          />
+        )}
+
+        {journeyMode !== "judge" && <>
 
         {session.phase === "commit_belief" && (
           <section className="phasePanel formPanel" aria-labelledby="phase-heading">
@@ -380,7 +566,7 @@ export function SignalCityExperience({ deterministicE2e = false }: SignalCityExp
               {interpretationStatus === "loading" && <p>{locale === "es" ? "Interpretando la estructura de tu explicaci\u00f3n…" : "Interpreting the structure of your explanation…"}</p>}
               {initialInterpretation && <>
                 <p>{initialInterpretation.beliefModel.conciseMirror}</p>
-                <span className="modeBadge">{initialInterpretation.provenance.mode === "fixture" ? "DETERMINISTIC FIXTURE" : initialInterpretation.provenance.model}</span>
+                <span className="modeBadge">{initialInterpretation.provenance.mode === "fixture" ? "DETERMINISTIC E2E FIXTURE" : "LIVE GPT-5.6 INTERPRETATION"}</span>
               </>}
               {interpretationStatus === "error" && <>
                 <p>{locale === "es" ? "El servicio no respondi\u00f3. Ninguna acci\u00f3n ni evidencia se perdi\u00f3." : "The service did not respond. No action or evidence was lost."}</p>
@@ -745,6 +931,7 @@ export function SignalCityExperience({ deterministicE2e = false }: SignalCityExp
             </p>
           </section>
         )}
+        </>}
 
         {deterministicE2e && (
           <span

@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **MVP architecture baseline with Milestone 4.2 prompt calibration and benchmark-integrity contracts implemented**. Locked boundaries are identified below; internal module layout remains reversible.
+Status: **MVP architecture baseline with Milestone 5.1 Judge Mode presentation over the frozen Evidence Mode stack**. Locked boundaries are identified below; internal module layout remains reversible.
 
 ## Architectural goals
 
@@ -36,7 +36,10 @@ Implemented paths:
 - `src/core/evidence/` projects recorded session state; it does not infer missing evidence.
 - `src/experience/` and `src/i18n/` render/dispatch shared domain contracts.
 - `src/experience/adapters/experience-parity-adapter.ts` is the UI-to-domain bridge for both views. It delegates existing commands and experiments, and projects presentation-only state without causal arithmetic.
+- `src/experience/components/judge-experience.tsx` is a compressed presentation projection, not a parallel simulation. Its seven activations dispatch the existing learning/Bloom commands, use manifest-driven comparisons, and consume the same parity read model as the ordinary path.
 - `src/experience/immersive/` is dynamically loaded, renders the adapter read model, and imports no simulation engine, manifest, state machine, or evidence rule implementation.
+- `src/scenarios/signal-city/judge-replay.ts` contains exact bilingual interpretations preserved in the immutable final-development raw. A regression test pins the source raw SHA-256 and compares models, hashes, and latencies field-for-field; replay provenance is never labeled live.
+- `src/integrations/evidence/load-final-evaluation-summary.ts` runtime-validates and projects the compact homepage scorecard from the frozen final evaluation. UI components do not own benchmark values.
 - `src/integrations/contracts/` defines envelopes/read models without REST, MCP, or embed code.
 
 ## Target MVP system context and dependency direction
@@ -100,7 +103,7 @@ Owns:
 - Transfer Challenge definition/evaluation.
 - Learning Evidence Card projection.
 
-New interactive interpretations use prompt `belief-model.v2.1` with unchanged `BeliefModel@2.0.0`, then deterministic reconciliation combines them with recorded comparisons. Prompts v1 and v2 remain historical contracts for preserved fixtures and raw runs. Linguistic confidence is not evidential validity, explanatory variables exclude the `sales` effect, and structured selections/action rules still determine reconstruction and transfer; model output cannot unlock or grade.
+New interactive interpretations use frozen prompt `belief-model.v2.2` with unchanged `BeliefModel@2.0.0`, then deterministic reconciliation combines them with recorded comparisons. Prompts v1, v2, and v2.1 remain historical contracts for preserved fixtures and raw runs. Linguistic confidence is not evidential validity, explanatory variables exclude the `sales` effect, and structured selections/action rules still determine reconstruction and transfer; model output cannot unlock or grade. The own-belief server action accepts the explicitly configured live provider or returns a recoverable unavailable result; only deterministic E2E mode may use its clearly labeled fixture.
 
 ### 3. Experience UI — locked boundary
 

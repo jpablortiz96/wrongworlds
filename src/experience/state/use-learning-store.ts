@@ -48,6 +48,7 @@ interface LearningStore {
   beginInterpretation: () => void;
   receiveInterpretation: (stage: "initial" | "revised", result: BeliefInterpretationResult) => void;
   dispatchBloom: (command: BloomTransferCommand) => boolean;
+  reset: (locale?: Locale) => void;
 }
 
 function initialSession(locale: Locale = "en"): LearningSession {
@@ -147,4 +148,15 @@ export const useLearningStore = create<LearningStore>((set, get) => ({
       return false;
     }
   },
+  reset: (locale) => set((state) => ({
+    session: initialSession(locale ?? state.session.locale),
+    lastExperimentId: undefined,
+    errorCode: undefined,
+    initialInterpretation: undefined,
+    revisedInterpretation: undefined,
+    interpretationStatus: "idle",
+    interpretationError: undefined,
+    reasoningChangeMap: undefined,
+    bloom: createBloomTransferSession(),
+  })),
 }));

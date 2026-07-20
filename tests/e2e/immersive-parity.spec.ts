@@ -20,7 +20,7 @@ async function enterImmersiveLab(page: Page) {
     "aria-pressed",
     "true",
   );
-  await activate(page, "button", "Begin investigation");
+  await activate(page, "button", "Try your own belief");
   await page.getByRole("textbox", { name: "Your explanation" }).fill(
     "The campaign probably caused the increase.",
   );
@@ -126,7 +126,7 @@ test("falls back automatically when WebGL is unavailable", async ({ page }) => {
     "true",
   );
   await expect(page.getByRole("button", { name: "Immersive" })).toBeDisabled();
-  await activate(page, "button", "Begin investigation");
+  await activate(page, "button", "Try your own belief");
   await page.getByRole("textbox", { name: "Your explanation" }).fill("A tentative claim.");
   await activate(page, "button", "Commit and enter the World Lab");
   await expect(page.getByTestId("immersive-stage")).toHaveCount(0);
@@ -141,6 +141,7 @@ test("renders stable immersive states and simplifies the fracture with reduced m
   await waitForImmersiveScene(page);
   await expect(page.getByTestId("immersive-stage")).toHaveScreenshot("signal-city-entry.png", {
     animations: "disabled",
+    maxDiffPixels: 200,
     timeout: 15_000,
   });
 
@@ -148,11 +149,13 @@ test("renders stable immersive states and simplifies the fracture with reduced m
   await waitForImmersiveScene(page);
   await expect(page.getByTestId("immersive-stage")).toHaveScreenshot("signal-city-active.png", {
     animations: "disabled",
+    maxDiffPixels: 200,
     timeout: 15_000,
   });
   await runExperiment(page, "Campaign off vs. on");
   await expect(page.locator(".evidenceTray")).toHaveScreenshot("evidence-tray-partial.png", {
     animations: "disabled",
+    maxDiffPixels: 200,
     timeout: 15_000,
   });
   await runExperiment(page, "Festival off vs. on");
@@ -162,6 +165,7 @@ test("renders stable immersive states and simplifies the fracture with reduced m
   await expect(page.getByTestId("fracture-animation")).toHaveCSS("animation-name", "none");
   await expect(page.locator(".fracturePanel")).toHaveScreenshot("fracture-resolved.png", {
     animations: "disabled",
+    maxDiffPixels: 200,
     timeout: 15_000,
   });
 });

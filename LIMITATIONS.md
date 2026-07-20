@@ -1,6 +1,6 @@
 # Limitations and Non-Claims
 
-Status: Milestone 4.5 Evidence Mode closeout limitations. These are not release claims for the full MVP.
+Status: Milestone 5.1 Judge Mode over the immutable Evidence Mode closeout. These are not release claims for the full MVP.
 
 ## What the product does not claim
 
@@ -23,14 +23,14 @@ WrongWorlds does **not** claim that:
 
 ## Known limitations at this milestone
 
-- State is local in memory under a deterministic session ID. Refresh resets the journey; there is no resume, storage, deletion workflow, or multi-user isolation.
+- State is local in memory under a deterministic session ID. Refresh and the visible Restart action reset the journey; there is no resume, storage, deletion workflow, or multi-user isolation.
 - Immersive and accessible views share tested commands and state, but the diorama has been automated only with Playwright Chromium/SwiftShader on one Windows environment. No representative low-end GPU, Safari/WebKit, Firefox, battery, thermal, or memory profile has been measured.
 - WebGL absence falls back automatically to 2D. Context loss after successful startup and dynamic-chunk failure do not yet have dedicated recovery UI beyond browser/runtime failure behavior.
 - There is no PWA installation/offline behavior, embed route, REST API, or MCP server.
-- OpenAI interpretation runs only when both environment variables are configured. The verified default product path uses a visibly labeled deterministic fixture. Historical v1, v2, and v2.1 runs plus the final v2.2 development and single holdout runs are preserved as exploratory evidence; they do not establish general GPT-5.6 quality, availability, fairness, bilingual equivalence, or learning efficacy.
+- OpenAI interpretation runs only when both environment variables are configured. The curated product path uses exact final-development outputs visibly labeled as a verified replay; the own-belief path reports provider unavailability instead of silently using a fixture. Historical v1, v2, and v2.1 runs plus the final v2.2 development and single holdout runs are preserved as exploratory evidence; they do not establish general GPT-5.6 quality, availability, fairness, bilingual equivalence, or learning efficacy.
 - Signal City values, Bloom Station values, narrative, bilingual copy, fixture heuristics, and prompt behavior still require human subject-matter and fluent-language review.
 - Automated Playwright/axe checks ran in Chromium only. No manual NVDA, VoiceOver, forced-colors, 400% zoom, touch-device, or full WCAG 2.2 AA conformance audit has been completed.
-- Responsive CSS exists, but the mobile layout has not received a documented physical-device review.
+- Responsive Judge Mode is covered at 390 px by Playwright and deterministic screenshots, but it has not received a documented physical-device review.
 - The limited orbit camera is optional and progression uses DOM controls; pointer/touch camera ergonomics and canvas contrast still require manual review. Screenshot baselines are platform-specific (`chromium-win32`).
 - Development-mode R3F currently reports upstream `THREE.Clock` and `PCFSoftShadowMap` deprecations. They did not appear in the production-build E2E gate and were not changed without a behavior-preserving dependency path; cleanup remains a focused follow-up.
 - The evidence pack is local and repository-backed; it is not signed, independently hosted, externally audited, or protected by cryptographic attestations. The archive artifact route is a strict read-only allowlist, not a general public API.

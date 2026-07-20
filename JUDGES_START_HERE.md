@@ -2,9 +2,20 @@
 
 WrongWorlds turns a misconception into an explorable world. Instead of telling a learner why an answer is wrong, Signal City lets the learner test whether a campaign caused a sales spike, discover a confounder, reconstruct the explanation, and transfer the reasoning.
 
+## 90-second product route
+
+1. Run `npm run dev` and open `http://localhost:3000/?mode=judge`.
+2. Select **Enter Signal City**. The preserved output is explicitly a verified GPT-5.6 replay, never presented as live.
+3. Follow the five-act rail: **Belief → World → Fracture → Rebuild → Transfer**.
+4. In Bloom Station choose the comparison that turns irrigation off/on while holding rainfall and zone constant, then select **Test the transfer**.
+5. Confirm “You escaped this WrongWorld,” the deterministic transfer result, and the compact holdout scorecard. The reasoning-pattern F1 gate must remain visibly failed.
+6. Open **See the full evidence ledger** for `/evidence`.
+
+The path is seven activations including the transfer radio choice. Restart is visible after Act 1 and always returns to a clean in-memory session. The presenter/recovery script is in `docs/DEMO_RUNBOOK.md`.
+
 ## Current repository state
 
-**Milestone 4.5 formally closes Evidence Mode with a single frozen holdout and one visibly failed quality gate.** Signal City includes immersive and accessible views of a shared Belief Constellation, schema-bound bilingual interpretation, deterministic reconciliation, Bloom Station transfer, and a raw-first evidence archive. `BeliefModel@2.0.0` separates expressed linguistic confidence from deterministic evidential validity and explanatory variables from the sales effect. GPT-5.6 interprets learner language; deterministic engines retain authority over evidence, simulation and scoring.
+**Milestone 5.1 presents the closed Evidence Mode through a judge-first, five-act product path.** Signal City includes immersive and accessible views of one shared deterministic session, exact bilingual replay interpretations, deterministic reconciliation, Bloom Station transfer, and a raw-first evidence archive. `BeliefModel@2.0.0` separates expressed linguistic confidence from deterministic evidential validity and explanatory variables from the sales effect. GPT-5.6 interprets learner language; deterministic engines retain authority over evidence, simulation and scoring.
 
 ## Five-minute review path
 
@@ -28,9 +39,10 @@ WrongWorlds turns a misconception into an explorable world. Instead of telling a
 
 The opening observation moves from inland/no campaign/no festival at 100 sales units to coastal/campaign/festival at 170. The `+70` change combines campaign `+10`, festival `+40`, and coastal district `+20`. A controlled comparison shows the campaign contributed, but the temporal difference alone cannot estimate that contribution or establish it as the primary cause. The complete manifest and test oracles live in `docs/signal-city-spec.md`.
 
-## How to evaluate Milestone 4
+## How to evaluate the full product
 
-- Run `npm ci`, `npm run dev`, and open `http://localhost:3000`.
+- Run `npm ci`, `npm run dev`, and open `http://localhost:3000/?mode=judge` for the curated path.
+- Confirm the curated path makes no POST/model request and identifies run-backed output as **Verified GPT-5.6 replay** plus **Demo replay**. “Try your own belief” is separate: with valid server credentials it reports **Live GPT-5.6 interpretation**; without them it reports provider unavailability and offers manual retry rather than a fixture fallback.
 - Complete the golden path using only the keyboard; confirm the fixture indicator, watch the constellation respond to recorded comparisons, revise meaningfully, and complete Bloom Station.
 - Switch between Immersive and Accessible 2D after parsing a belief; the session, constellation, AI provenance, actions, and logical clock must remain unchanged.
 - In Bloom Station, first run before/after only: conclusion remains locked. Isolate irrigation, then submit a conclusion acknowledging the insufficiency of temporal evidence and an alternative contributor or uncertainty.

@@ -2,7 +2,7 @@
 
 > Don’t tell learners why they’re wrong. Let them explore a world where their wrong answer is right.
 
-WrongWorlds is a gamified Data & AI Literacy platform for OpenAI Build Week 2026. **Milestone 4.5: Close the Ledger** closes Evidence Mode with a raw-first, reproducible final development evaluation, one frozen holdout execution, and a public read-only archive that exposes its failed reasoning-pattern gate without giving AI authority over causal truth.
+WrongWorlds is a Museum of Possible Realities for OpenAI Build Week 2026. **Milestone 5.1: Make the Thesis Impossible to Miss** adds a deterministic, judge-first five-act presentation over the existing Signal City and Bloom Station product flow. Evidence Mode remains closed and immutable; the final scorecard still exposes its failed reasoning-pattern gate without giving AI authority over causal truth.
 
 ## Run locally
 
@@ -13,14 +13,16 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:3000/?mode=judge` for the stable curated demo or `http://localhost:3000` for the same museum entrance.
 
-By default the app visibly uses deterministic fixture interpretation. To enable the server-only OpenAI Responses integration, set both variables before starting; the configured model is never silently replaced:
+The primary demo uses exact preserved v2.2 outputs from final development run `ai-live-20260720T192203945Z-33656`, visibly labeled **Verified GPT-5.6 replay** and **Demo replay**. It performs no live call. “Try your own belief” uses the server-only OpenAI Responses integration only when both variables are set; otherwise it shows a recoverable unavailable state and never silently substitutes a fixture. The deterministic E2E fixture exists only under the explicit test flag.
 
 ```bash
 OPENAI_API_KEY=...
 OPENAI_MODEL=gpt-5.6
 ```
+
+For an explicit offline development session even when `.env.local` contains credentials, start with `WRONGWORLDS_DISABLE_LIVE=1`. The curated replay never needs this guard because it does not invoke the server action.
 
 Quality commands:
 
@@ -36,7 +38,15 @@ npm run evidence:verify
 npm run verify
 ```
 
-## Implemented through Milestone 4.5
+## Implemented through Milestone 5.1
+
+Judge Mode now adds:
+
+- A thesis-first museum entrance with one dominant “Enter Signal City” action, optional own-belief path, EN/ES control, and direct Evidence Archive link.
+- A stable `/?mode=judge` replay that starts in one action and completes Belief, World, Fracture, Rebuild, and Transfer in seven activations including the transfer answer.
+- Exact bilingual GPT-5.6 initial/revised replay interpretations anchored by tests to the immutable final-development raw hash.
+- A compact `ReasoningChangeMap`, automatic accessible 2D/WebGL fallback parity, restart from every active act, responsive presentation, and deterministic screenshot suite.
+- A final scorecard projected at runtime from `evidence/final/final-evaluation.v1.json`, including the failed `0.7857` reasoning-pattern F1 gate.
 
 - Next.js App Router, React, strict TypeScript, CSS, and Zustand client orchestration.
 - `ScenarioManifest@1.0.0` with runtime validation.
@@ -85,6 +95,7 @@ The AI and transfer additions preserve that direction: `src/core/ai/` performs p
 | Start with | Purpose |
 |---|---|
 | [`JUDGES_START_HERE.md`](JUDGES_START_HERE.md) | Short evaluation route |
+| [`docs/DEMO_RUNBOOK.md`](docs/DEMO_RUNBOOK.md) | Exact 60–90 second Judge Mode script and recovery |
 | [`PRODUCT_CONSTITUTION.md`](PRODUCT_CONSTITUTION.md) | Product and AI invariants |
 | [`SCOPE_LOCK.md`](SCOPE_LOCK.md) | Locked MVP boundaries |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Layer responsibilities and dependency direction |
@@ -99,4 +110,4 @@ The AI and transfer additions preserve that direction: `src/core/ai/` performs p
 
 ## Recommended next step — not started
 
-Prepare Judge Mode presentation and independent bilingual review around the frozen ledger without changing the prompt, dataset, holdout labels, metrics, raws, or final evaluation. Do not rerun the holdout.
+Deploy the verified commit to an approved host, configure no live credentials for the curated judge URL, and run the documented post-deploy smoke test. Public deployment is not part of this milestone. Do not rerun the holdout.
