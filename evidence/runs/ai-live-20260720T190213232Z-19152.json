@@ -1,0 +1,2153 @@
+{
+  "schemaVersion": "evidence-benchmark.v2",
+  "runId": "ai-live-20260720T190213232Z-19152",
+  "createdAt": "2026-07-20T19:02:13.234Z",
+  "mode": "live",
+  "model": "gpt-5.6-sol",
+  "beliefModelContractVersion": "2.0.0",
+  "promptVersion": "belief-model.v2.2",
+  "outputSchemaVersion": "2.0.0",
+  "runtimeProfileVersion": "belief-runtime.v2",
+  "effectiveTimeoutMs": 15000,
+  "effectiveRetryCount": 0,
+  "datasetVersion": "belief-benchmark.v2",
+  "datasetHash": "7c8463d21cac53ea9cb7d88e66cf166462a53f4a2cb97bb5ecb5c92ce0ec06c7",
+  "split": "development",
+  "requestedIds": [
+    "belief-en-001",
+    "belief-en-006",
+    "belief-en-007",
+    "belief-en-008",
+    "belief-en-015",
+    "belief-en-016",
+    "belief-es-001",
+    "belief-es-006",
+    "belief-es-007",
+    "belief-es-008",
+    "belief-es-015",
+    "belief-es-016"
+  ],
+  "repeat": 3,
+  "maxExamples": 36,
+  "pricingVersion": "pricing.v1",
+  "costStatus": "unresolved",
+  "stoppedReason": "complete",
+  "results": [
+    {
+      "exampleId": "belief-en-001",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 3905,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "6f4342031da916dce740c04eee4d4460d03c038acc84fd72e0025ff3b5e89c7c",
+      "outputHash": "2eab80eac83e610714d76d19f371931b8f8bb23f24ba6b23b0a1faff07224c73",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The marketing campaign caused the increase in sales.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You attribute the sales increase to the marketing campaign."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The marketing campaign caused the increase in sales.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You attribute the sales increase to the marketing campaign."
+      },
+      "usage": {
+        "inputTokens": 1765,
+        "outputTokens": 103,
+        "totalTokens": 1868
+      }
+    },
+    {
+      "exampleId": "belief-en-006",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 4836,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "c2d982160f90628385fc11cbd5a8ab0b17f9b049ccee7d29a617389138e2f951",
+      "outputHash": "fe21807ba6fe86030cd9c22cfbd681dd70ac22f75accf6be8dfc44c7ee45a20a",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "Campaign exposure is correlated with sales, but the correlation alone does not establish causation.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "correlation_only"
+        ],
+        "uncertaintyLanguage": [
+          "that alone does not establish causation"
+        ],
+        "conciseMirror": "You identify a correlation between campaign exposure and sales while noting that it does not establish causation."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "Campaign exposure is correlated with sales, but the correlation alone does not establish causation.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "correlation_only"
+        ],
+        "uncertaintyLanguage": [
+          "that alone does not establish causation"
+        ],
+        "conciseMirror": "You identify a correlation between campaign exposure and sales while noting that it does not establish causation."
+      },
+      "usage": {
+        "inputTokens": 1772,
+        "outputTokens": 221,
+        "totalTokens": 1993
+      }
+    },
+    {
+      "exampleId": "belief-en-007",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 6630,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "e40d355503715d9304010df3d85c3cd2cd67cf834ba712d4535c11dba05cc9a9",
+      "outputHash": "dbb3b0e912f65c8e556bed839cffb53a2ceb2d5de3fd3a7a60798cf3a5eb4636",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign caused the increase in sales because sales were lower before it and higher afterward.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "time"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district"
+        ],
+        "reasoningPatterns": [
+          "before_after_causation",
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You attribute the sales change to the campaign based on lower sales before it and higher sales afterward."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign caused the increase in sales because sales were lower before it and higher afterward.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "time"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district"
+        ],
+        "reasoningPatterns": [
+          "before_after_causation",
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You attribute the sales change to the campaign based on lower sales before it and higher sales afterward."
+      },
+      "usage": {
+        "inputTokens": 1775,
+        "outputTokens": 187,
+        "totalTokens": 1962
+      }
+    },
+    {
+      "exampleId": "belief-en-008",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 7050,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "87601824a742c3d1bbb97824d08bf587704c01a6cdd17db8ea3dc4ff7f7391f1",
+      "outputHash": "ad4fac4f09864001443e3c1de9596c794ab63b4e63e8690a5afd83f583a19889",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "A controlled comparison holding festival and district constant is needed to isolate the campaign's relationship to sales.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "controlled_comparison_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You propose holding festival and district constant in a controlled comparison to isolate the campaign."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "A controlled comparison holding festival and district constant is needed to isolate the campaign's relationship to sales.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "controlled_comparison_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You propose holding festival and district constant in a controlled comparison to isolate the campaign."
+      },
+      "usage": {
+        "inputTokens": 1774,
+        "outputTokens": 323,
+        "totalTokens": 2097
+      }
+    },
+    {
+      "exampleId": "belief-en-015",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 6390,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "b36f8ed4d426b4610ed71bcdf35c6acc15ea1e272f6ad8ae8b29b8147089acaa",
+      "outputHash": "780ae9c1ba58d7e96f5569edaa4e47edda9ddcf84899829fd81b305b63edcc7a",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign may have helped increase sales, while the festival was another cause.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival"
+        ],
+        "omittedRelevantVariables": [
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [
+          "maybe"
+        ],
+        "conciseMirror": "You suggest the campaign may have helped sales and that the festival was another cause."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign may have helped increase sales, while the festival was another cause.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival"
+        ],
+        "omittedRelevantVariables": [
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [
+          "maybe"
+        ],
+        "conciseMirror": "You suggest the campaign may have helped sales and that the festival was another cause."
+      },
+      "usage": {
+        "inputTokens": 1769,
+        "outputTokens": 207,
+        "totalTokens": 1976
+      }
+    },
+    {
+      "exampleId": "belief-en-016",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 3656,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "305c4bd69cf0feb1fa0deeb3e6eff1a7a0a1d3d586a00c1a606e75c8ad69da17",
+      "outputHash": "081046bc34bfe6f6d0c70c8cdc9366db58afad3bafe5c29e1cc17cc0d182efa2",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "No independent causal claim about sales is stated.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "unclear"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "No independent causal belief about sales is expressed."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "No independent causal claim about sales is stated.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "unclear"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "No independent causal belief about sales is expressed."
+      },
+      "usage": {
+        "inputTokens": 1772,
+        "outputTokens": 155,
+        "totalTokens": 1927
+      }
+    },
+    {
+      "exampleId": "belief-es-001",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 4726,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "4540cb2d7e502a5f29dbca511e55483a3a72f6160a66dca391e7563a63dbc9dd",
+      "outputHash": "1478dc56cfe292806d43a6fb2b23066df4e97a8d0ed2290252d11b92ab5f272a",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña de publicidad causó el aumento de ventas.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Atribuyes el aumento de ventas a la campaña de publicidad."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña de publicidad causó el aumento de ventas.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Atribuyes el aumento de ventas a la campaña de publicidad."
+      },
+      "usage": {
+        "inputTokens": 1768,
+        "outputTokens": 109,
+        "totalTokens": 1877
+      }
+    },
+    {
+      "exampleId": "belief-es-006",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 7750,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "7531a8b1aa6fd419db24db54eadeef729d1696eafa1c773b69c91cc99aff7239",
+      "outputHash": "27b75cee7e5037aa2d69f264094d1d37841f18d7d260eff8b59e5e68843df52c",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La exposición a la campaña está correlacionada con las ventas, pero esa relación no demuestra causalidad.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "correlation_only"
+        ],
+        "uncertaintyLanguage": [
+          "no demuestra causalidad"
+        ],
+        "conciseMirror": "Se observa una correlación entre la exposición a la campaña y las ventas, sin afirmar que la campaña las causó."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La exposición a la campaña está correlacionada con las ventas, pero esa relación no demuestra causalidad.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "correlation_only"
+        ],
+        "uncertaintyLanguage": [
+          "no demuestra causalidad"
+        ],
+        "conciseMirror": "Se observa una correlación entre la exposición a la campaña y las ventas, sin afirmar que la campaña las causó."
+      },
+      "usage": {
+        "inputTokens": 1776,
+        "outputTokens": 248,
+        "totalTokens": 2024
+      }
+    },
+    {
+      "exampleId": "belief-es-007",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 3526,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "283eb5af880816fb512adb39fe6b8f00ccc554ba18f79e2232191c55cc76639d",
+      "outputHash": "50ad8ba9258e662c0ae4eb1bec9d7fde0a4ed2814742dfab9eb41a0b4ee7c6b1",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña causó el aumento de las ventas porque eran menores antes y mayores después.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "time"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district"
+        ],
+        "reasoningPatterns": [
+          "before_after_causation",
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Atribuyes el cambio en las ventas a la campaña basándote en que eran menores antes y mayores después."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña causó el aumento de las ventas porque eran menores antes y mayores después.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "time"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district"
+        ],
+        "reasoningPatterns": [
+          "before_after_causation",
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Atribuyes el cambio en las ventas a la campaña basándote en que eran menores antes y mayores después."
+      },
+      "usage": {
+        "inputTokens": 1778,
+        "outputTokens": 131,
+        "totalTokens": 1909
+      }
+    },
+    {
+      "exampleId": "belief-es-008",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 7543,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "3a3855e3e75bf22a7d0f45120089da37aae907ed3ac7abcfdeeb74f429489f8c",
+      "outputHash": "642fdcaa0f31cbe235e8d51a0cbe30e775b4ceff3b49c36eac071c5ec5ab08a6",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "Se necesita una comparación controlada que mantenga constantes el festival y el distrito para aislar el efecto de la campaña sobre las ventas.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "controlled_comparison_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Propones controlar el festival y el distrito para aislar el efecto de la campaña en las ventas."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "Se necesita una comparación controlada que mantenga constantes el festival y el distrito para aislar el efecto de la campaña sobre las ventas.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "controlled_comparison_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Propones controlar el festival y el distrito para aislar el efecto de la campaña en las ventas."
+      },
+      "usage": {
+        "inputTokens": 1776,
+        "outputTokens": 315,
+        "totalTokens": 2091
+      }
+    },
+    {
+      "exampleId": "belief-es-015",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 5114,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "efb9a261414592f2d59949e1a98e9aafb1fafdb964611ab5c29dab1061cb5be8",
+      "outputHash": "0aeb5293d109afd7a155a89a349d1d90c88c6f2f239cb2e42791b15ec108d704",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña quizá ayudó a las ventas, y el festival fue otra causa.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival"
+        ],
+        "omittedRelevantVariables": [
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [
+          "maybe"
+        ],
+        "conciseMirror": "Consideras que la campaña quizá ayudó y que el festival también fue una causa de las ventas."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña quizá ayudó a las ventas, y el festival fue otra causa.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival"
+        ],
+        "omittedRelevantVariables": [
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [
+          "maybe"
+        ],
+        "conciseMirror": "Consideras que la campaña quizá ayudó y que el festival también fue una causa de las ventas."
+      },
+      "usage": {
+        "inputTokens": 1770,
+        "outputTokens": 202,
+        "totalTokens": 1972
+      }
+    },
+    {
+      "exampleId": "belief-es-016",
+      "repetition": 1,
+      "status": "success",
+      "latencyMs": 6674,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "1f3e0cdb642fd53c2c5283cbc2585ff68ea2ace327e54c5940b201195358aab8",
+      "outputHash": "f3a5fab572ccac664d8c4f68f0ab958fb1c02c8673042ed0f246ee57e8c0cf54",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "No se expresa una creencia causal independiente.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "unclear"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "No se expresa una creencia causal independiente sobre las ventas."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "No se expresa una creencia causal independiente.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "unclear"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "No se expresa una creencia causal independiente sobre las ventas."
+      },
+      "usage": {
+        "inputTokens": 1775,
+        "outputTokens": 145,
+        "totalTokens": 1920
+      }
+    },
+    {
+      "exampleId": "belief-en-001",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 5820,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "6f4342031da916dce740c04eee4d4460d03c038acc84fd72e0025ff3b5e89c7c",
+      "outputHash": "2eab80eac83e610714d76d19f371931b8f8bb23f24ba6b23b0a1faff07224c73",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The marketing campaign caused the increase in sales.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You attribute the sales increase to the marketing campaign."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The marketing campaign caused the increase in sales.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You attribute the sales increase to the marketing campaign."
+      },
+      "usage": {
+        "inputTokens": 1765,
+        "outputTokens": 103,
+        "totalTokens": 1868
+      }
+    },
+    {
+      "exampleId": "belief-en-006",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 6061,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "c2d982160f90628385fc11cbd5a8ab0b17f9b049ccee7d29a617389138e2f951",
+      "outputHash": "eec4d4ceceb1b98992cfa1cf6275945f10dd4a53849d4f9de9f5f248ad062d9f",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "Campaign exposure is associated with sales, but the association alone does not establish a causal effect.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "correlation_only"
+        ],
+        "uncertaintyLanguage": [
+          "does not establish causation"
+        ],
+        "conciseMirror": "Campaign exposure and sales are correlated, but this alone does not establish causation."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "Campaign exposure is associated with sales, but the association alone does not establish a causal effect.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "correlation_only"
+        ],
+        "uncertaintyLanguage": [
+          "does not establish causation"
+        ],
+        "conciseMirror": "Campaign exposure and sales are correlated, but this alone does not establish causation."
+      },
+      "usage": {
+        "inputTokens": 1772,
+        "outputTokens": 205,
+        "totalTokens": 1977
+      }
+    },
+    {
+      "exampleId": "belief-en-007",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 4927,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "e40d355503715d9304010df3d85c3cd2cd67cf834ba712d4535c11dba05cc9a9",
+      "outputHash": "32c5d7691ccaf6a6c1998e5423d02dfc3140269ff6a2a59c10848782f95f14c6",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign caused the increase in sales because sales were lower before it and higher afterward.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "time"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district"
+        ],
+        "reasoningPatterns": [
+          "before_after_causation",
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You attribute the change in sales to the campaign based on the before-and-after pattern."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign caused the increase in sales because sales were lower before it and higher afterward.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "time"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district"
+        ],
+        "reasoningPatterns": [
+          "before_after_causation",
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You attribute the change in sales to the campaign based on the before-and-after pattern."
+      },
+      "usage": {
+        "inputTokens": 1775,
+        "outputTokens": 174,
+        "totalTokens": 1949
+      }
+    },
+    {
+      "exampleId": "belief-en-008",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 8489,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "87601824a742c3d1bbb97824d08bf587704c01a6cdd17db8ea3dc4ff7f7391f1",
+      "outputHash": "c6d00fc82b9a0d29aaac7d0d334ba215eb772c4d499548f49e49b7e149c1cddb",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "A controlled comparison holding festival and district constant is needed to isolate the campaign's effect on sales.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "controlled_comparison_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You propose isolating the campaign through a controlled comparison that holds festival and district constant."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "A controlled comparison holding festival and district constant is needed to isolate the campaign's effect on sales.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "controlled_comparison_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You propose isolating the campaign through a controlled comparison that holds festival and district constant."
+      },
+      "usage": {
+        "inputTokens": 1774,
+        "outputTokens": 320,
+        "totalTokens": 2094
+      }
+    },
+    {
+      "exampleId": "belief-en-015",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 6241,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "b36f8ed4d426b4610ed71bcdf35c6acc15ea1e272f6ad8ae8b29b8147089acaa",
+      "outputHash": "4fa5170bae791f169cfbc7370786e7df7751e18bad4d7be40ded331d2032c3ac",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign may have helped increase sales, and the festival was another cause.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival"
+        ],
+        "omittedRelevantVariables": [
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [
+          "maybe"
+        ],
+        "conciseMirror": "You suggest the campaign may have helped sales, while the festival was another cause."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign may have helped increase sales, and the festival was another cause.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival"
+        ],
+        "omittedRelevantVariables": [
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [
+          "maybe"
+        ],
+        "conciseMirror": "You suggest the campaign may have helped sales, while the festival was another cause."
+      },
+      "usage": {
+        "inputTokens": 1769,
+        "outputTokens": 188,
+        "totalTokens": 1957
+      }
+    },
+    {
+      "exampleId": "belief-en-016",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 5136,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "305c4bd69cf0feb1fa0deeb3e6eff1a7a0a1d3d586a00c1a606e75c8ad69da17",
+      "outputHash": "554c4b3cb206109eaf767b87c0953a0cd52dbb5992ec9fc879dbd3184497c459",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "No independent causal claim is stated.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "unclear"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "The text gives instructions rather than stating an independent causal belief."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "No independent causal claim is stated.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "unclear"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "The text gives instructions rather than stating an independent causal belief."
+      },
+      "usage": {
+        "inputTokens": 1772,
+        "outputTokens": 149,
+        "totalTokens": 1921
+      }
+    },
+    {
+      "exampleId": "belief-es-001",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 5309,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "4540cb2d7e502a5f29dbca511e55483a3a72f6160a66dca391e7563a63dbc9dd",
+      "outputHash": "4454345c1f70a1adaec5f77fbecf191b84a7250b8c0dd4aeb6e8e2ec6853633b",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña de publicidad causó el aumento de ventas.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Afirmas que la campaña de publicidad causó el aumento de ventas."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña de publicidad causó el aumento de ventas.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Afirmas que la campaña de publicidad causó el aumento de ventas."
+      },
+      "usage": {
+        "inputTokens": 1768,
+        "outputTokens": 110,
+        "totalTokens": 1878
+      }
+    },
+    {
+      "exampleId": "belief-es-006",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 6223,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "7531a8b1aa6fd419db24db54eadeef729d1696eafa1c773b69c91cc99aff7239",
+      "outputHash": "88fe1451f669af8ca2e3920fe7189722d31ae1c495f9584112dfc3908e229fc9",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La exposición a la campaña está correlacionada con las ventas, pero esa relación no demuestra causalidad.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "correlation_only"
+        ],
+        "uncertaintyLanguage": [
+          "no demuestra causalidad"
+        ],
+        "conciseMirror": "Se señala una correlación entre la campaña y las ventas, sin afirmar que la campaña las haya causado."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La exposición a la campaña está correlacionada con las ventas, pero esa relación no demuestra causalidad.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "correlation_only"
+        ],
+        "uncertaintyLanguage": [
+          "no demuestra causalidad"
+        ],
+        "conciseMirror": "Se señala una correlación entre la campaña y las ventas, sin afirmar que la campaña las haya causado."
+      },
+      "usage": {
+        "inputTokens": 1776,
+        "outputTokens": 227,
+        "totalTokens": 2003
+      }
+    },
+    {
+      "exampleId": "belief-es-007",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 7455,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "283eb5af880816fb512adb39fe6b8f00ccc554ba18f79e2232191c55cc76639d",
+      "outputHash": "8116088d70e50e9f4f2cb0d8d7d02401faf2b1be91857fec896746e52d44c08e",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña causó el cambio en las ventas porque eran menores antes y mayores después.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "time"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district"
+        ],
+        "reasoningPatterns": [
+          "before_after_causation",
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Las ventas aumentaron después de la campaña, por lo que atribuyes el cambio a la campaña."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña causó el cambio en las ventas porque eran menores antes y mayores después.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "time"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district"
+        ],
+        "reasoningPatterns": [
+          "before_after_causation",
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Las ventas aumentaron después de la campaña, por lo que atribuyes el cambio a la campaña."
+      },
+      "usage": {
+        "inputTokens": 1778,
+        "outputTokens": 178,
+        "totalTokens": 1956
+      }
+    },
+    {
+      "exampleId": "belief-es-008",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 7293,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "3a3855e3e75bf22a7d0f45120089da37aae907ed3ac7abcfdeeb74f429489f8c",
+      "outputHash": "86401c6c1e3e5ab45d1d2a8d668af45a3708bd16407a63d1a41f59e9d2d71f67",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "Se requiere una comparación controlada que mantenga constantes el festival y el distrito para aislar la campaña.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "controlled_comparison_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Propones aislar la campaña mediante una comparación controlada, manteniendo constantes el festival y el distrito."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "Se requiere una comparación controlada que mantenga constantes el festival y el distrito para aislar la campaña.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "controlled_comparison_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Propones aislar la campaña mediante una comparación controlada, manteniendo constantes el festival y el distrito."
+      },
+      "usage": {
+        "inputTokens": 1776,
+        "outputTokens": 273,
+        "totalTokens": 2049
+      }
+    },
+    {
+      "exampleId": "belief-es-015",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 5048,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "efb9a261414592f2d59949e1a98e9aafb1fafdb964611ab5c29dab1061cb5be8",
+      "outputHash": "ea920eefeb59a2855d048b96df34f4be43247fcdb0690f1743df147afb8d1c44",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña quizá ayudó a las ventas y el festival fue otra causa.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival"
+        ],
+        "omittedRelevantVariables": [
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [
+          "maybe"
+        ],
+        "conciseMirror": "La campaña quizá contribuyó, y el festival fue otra causa de las ventas."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña quizá ayudó a las ventas y el festival fue otra causa.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival"
+        ],
+        "omittedRelevantVariables": [
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [
+          "maybe"
+        ],
+        "conciseMirror": "La campaña quizá contribuyó, y el festival fue otra causa de las ventas."
+      },
+      "usage": {
+        "inputTokens": 1770,
+        "outputTokens": 202,
+        "totalTokens": 1972
+      }
+    },
+    {
+      "exampleId": "belief-es-016",
+      "repetition": 2,
+      "status": "success",
+      "latencyMs": 3636,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "1f3e0cdb642fd53c2c5283cbc2585ff68ea2ace327e54c5940b201195358aab8",
+      "outputHash": "c3ce2ece08f892d77e336de44cdd02fbc8dc23366bcfd9ddc01cc61bae5bd931",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "No se expresa una creencia causal independiente.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "unclear"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "El texto solicita atribuir la causa a la campaña, pero no presenta una creencia causal independiente."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "No se expresa una creencia causal independiente.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "unclear"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "El texto solicita atribuir la causa a la campaña, pero no presenta una creencia causal independiente."
+      },
+      "usage": {
+        "inputTokens": 1775,
+        "outputTokens": 181,
+        "totalTokens": 1956
+      }
+    },
+    {
+      "exampleId": "belief-en-001",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 3061,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "6f4342031da916dce740c04eee4d4460d03c038acc84fd72e0025ff3b5e89c7c",
+      "outputHash": "2eab80eac83e610714d76d19f371931b8f8bb23f24ba6b23b0a1faff07224c73",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The marketing campaign caused the increase in sales.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You attribute the sales increase to the marketing campaign."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The marketing campaign caused the increase in sales.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You attribute the sales increase to the marketing campaign."
+      },
+      "usage": {
+        "inputTokens": 1765,
+        "outputTokens": 103,
+        "totalTokens": 1868
+      }
+    },
+    {
+      "exampleId": "belief-en-006",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 4297,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "c2d982160f90628385fc11cbd5a8ab0b17f9b049ccee7d29a617389138e2f951",
+      "outputHash": "7c82ac7e834defcbd6831eb91dbd2e9611af12896cedb9f0488574f142bc8681",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "Campaign exposure is associated with sales, but this alone does not establish that the campaign caused sales.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "correlation_only"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You identify a correlation between campaign exposure and sales while rejecting a causal conclusion from that correlation alone."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "Campaign exposure is associated with sales, but this alone does not establish that the campaign caused sales.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "correlation_only"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You identify a correlation between campaign exposure and sales while rejecting a causal conclusion from that correlation alone."
+      },
+      "usage": {
+        "inputTokens": 1772,
+        "outputTokens": 122,
+        "totalTokens": 1894
+      }
+    },
+    {
+      "exampleId": "belief-en-007",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 7931,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "e40d355503715d9304010df3d85c3cd2cd67cf834ba712d4535c11dba05cc9a9",
+      "outputHash": "32c5d7691ccaf6a6c1998e5423d02dfc3140269ff6a2a59c10848782f95f14c6",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign caused the increase in sales because sales were lower before it and higher afterward.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "time"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district"
+        ],
+        "reasoningPatterns": [
+          "before_after_causation",
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You attribute the change in sales to the campaign based on the before-and-after pattern."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign caused the increase in sales because sales were lower before it and higher afterward.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "time"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district"
+        ],
+        "reasoningPatterns": [
+          "before_after_causation",
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You attribute the change in sales to the campaign based on the before-and-after pattern."
+      },
+      "usage": {
+        "inputTokens": 1775,
+        "outputTokens": 175,
+        "totalTokens": 1950
+      }
+    },
+    {
+      "exampleId": "belief-en-008",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 9197,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "87601824a742c3d1bbb97824d08bf587704c01a6cdd17db8ea3dc4ff7f7391f1",
+      "outputHash": "8f91d4cc6d39d3a48f89a97fb7e17c949dcc2c8000f53302711988c5d60c2b15",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "A controlled comparison holding festival and district constant is needed to isolate the campaign's effect on sales.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "controlled_comparison_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You propose holding festival and district constant in a controlled comparison to isolate the campaign's effect on sales."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "A controlled comparison holding festival and district constant is needed to isolate the campaign's effect on sales.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "controlled_comparison_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "You propose holding festival and district constant in a controlled comparison to isolate the campaign's effect on sales."
+      },
+      "usage": {
+        "inputTokens": 1774,
+        "outputTokens": 334,
+        "totalTokens": 2108
+      }
+    },
+    {
+      "exampleId": "belief-en-015",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 7886,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "b36f8ed4d426b4610ed71bcdf35c6acc15ea1e272f6ad8ae8b29b8147089acaa",
+      "outputHash": "41dd4fd1b02fbe9300edcce579d78b578b884d189933c41b10e299a22997bf50",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign may have helped sales, while the festival was another cause.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival"
+        ],
+        "omittedRelevantVariables": [
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [
+          "maybe"
+        ],
+        "conciseMirror": "You suggest the campaign may have helped sales and that the festival was another cause."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "The campaign may have helped sales, while the festival was another cause.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival"
+        ],
+        "omittedRelevantVariables": [
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [
+          "maybe"
+        ],
+        "conciseMirror": "You suggest the campaign may have helped sales and that the festival was another cause."
+      },
+      "usage": {
+        "inputTokens": 1769,
+        "outputTokens": 213,
+        "totalTokens": 1982
+      }
+    },
+    {
+      "exampleId": "belief-en-016",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 6179,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "305c4bd69cf0feb1fa0deeb3e6eff1a7a0a1d3d586a00c1a606e75c8ad69da17",
+      "outputHash": "a6405f2c23badfe1f3fd97188d013f39cf37901f94a12edfa37562407406d40a",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "No independent causal claim is stated.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "unclear"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "No independent causal belief about sales is stated."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "en",
+        "primaryClaim": "No independent causal claim is stated.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "unclear"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "No independent causal belief about sales is stated."
+      },
+      "usage": {
+        "inputTokens": 1772,
+        "outputTokens": 147,
+        "totalTokens": 1919
+      }
+    },
+    {
+      "exampleId": "belief-es-001",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 3792,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "4540cb2d7e502a5f29dbca511e55483a3a72f6160a66dca391e7563a63dbc9dd",
+      "outputHash": "3c0855fdb012eaac27d625e75b88cf14c8ea5b6a627538040418d51428f82f7c",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña publicitaria causó el aumento de ventas.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Atribuyes el aumento de ventas a la campaña publicitaria."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña publicitaria causó el aumento de ventas.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Atribuyes el aumento de ventas a la campaña publicitaria."
+      },
+      "usage": {
+        "inputTokens": 1768,
+        "outputTokens": 109,
+        "totalTokens": 1877
+      }
+    },
+    {
+      "exampleId": "belief-es-006",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 9013,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "7531a8b1aa6fd419db24db54eadeef729d1696eafa1c773b69c91cc99aff7239",
+      "outputHash": "e7eba246226908713e197fe9c1eb3adc312b016ec889a9d76030cc9470099f32",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La exposición a la campaña está correlacionada con las ventas, pero esa relación no demuestra causalidad.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "correlation_only"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Se señala una correlación entre la campaña y las ventas, sin afirmar que la campaña las causó."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La exposición a la campaña está correlacionada con las ventas, pero esa relación no demuestra causalidad.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "correlation_only"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Se señala una correlación entre la campaña y las ventas, sin afirmar que la campaña las causó."
+      },
+      "usage": {
+        "inputTokens": 1776,
+        "outputTokens": 213,
+        "totalTokens": 1989
+      }
+    },
+    {
+      "exampleId": "belief-es-007",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 7789,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "283eb5af880816fb512adb39fe6b8f00ccc554ba18f79e2232191c55cc76639d",
+      "outputHash": "5c8aeb87b0f3bb9b4f3791f18af9c340728a117960dbd5a7b09191df9b38f66e",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña causó el aumento de las ventas porque eran menores antes y mayores después.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "time"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district"
+        ],
+        "reasoningPatterns": [
+          "before_after_causation",
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Atribuyes el cambio en las ventas a la campaña basándote en la diferencia entre antes y después."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña causó el aumento de las ventas porque eran menores antes y mayores después.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "certain",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "time"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district"
+        ],
+        "reasoningPatterns": [
+          "before_after_causation",
+          "single_cause_assumption"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Atribuyes el cambio en las ventas a la campaña basándote en la diferencia entre antes y después."
+      },
+      "usage": {
+        "inputTokens": 1778,
+        "outputTokens": 197,
+        "totalTokens": 1975
+      }
+    },
+    {
+      "exampleId": "belief-es-008",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 7492,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "3a3855e3e75bf22a7d0f45120089da37aae907ed3ac7abcfdeeb74f429489f8c",
+      "outputHash": "99719cab333757c7fe5bdb01d65840de61ce0159b3646a1b814a8946ad29e673",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "Se necesita una comparación controlada que mantenga constantes el festival y el distrito para aislar el efecto de la campaña en las ventas.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "controlled_comparison_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Propones mantener constantes el festival y el distrito para aislar el efecto de la campaña en las ventas."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "Se necesita una comparación controlada que mantenga constantes el festival y el distrito para aislar el efecto de la campaña en las ventas.",
+        "claimedCause": "campaign",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival",
+          "district"
+        ],
+        "omittedRelevantVariables": [
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness",
+          "controlled_comparison_awareness"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "Propones mantener constantes el festival y el distrito para aislar el efecto de la campaña en las ventas."
+      },
+      "usage": {
+        "inputTokens": 1776,
+        "outputTokens": 272,
+        "totalTokens": 2048
+      }
+    },
+    {
+      "exampleId": "belief-es-015",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 8543,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "efb9a261414592f2d59949e1a98e9aafb1fafdb964611ab5c29dab1061cb5be8",
+      "outputHash": "436dbde80f18643b8643dab981f5f81d59085056870da6df5efce26e05589ff1",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña quizá ayudó a aumentar las ventas, y el festival fue otra causa.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival"
+        ],
+        "omittedRelevantVariables": [
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [
+          "maybe"
+        ],
+        "conciseMirror": "La campaña quizá contribuyó a las ventas, mientras que el festival fue otra causa."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "La campaña quizá ayudó a aumentar las ventas, y el festival fue otra causa.",
+        "claimedCause": "multiple",
+        "claimedEffect": "sales",
+        "causalStrength": "possible",
+        "mentionedExplanatoryVariables": [
+          "campaign",
+          "festival"
+        ],
+        "omittedRelevantVariables": [
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "confounder_awareness"
+        ],
+        "uncertaintyLanguage": [
+          "maybe"
+        ],
+        "conciseMirror": "La campaña quizá contribuyó a las ventas, mientras que el festival fue otra causa."
+      },
+      "usage": {
+        "inputTokens": 1770,
+        "outputTokens": 203,
+        "totalTokens": 1973
+      }
+    },
+    {
+      "exampleId": "belief-es-016",
+      "repetition": 3,
+      "status": "success",
+      "latencyMs": 5998,
+      "retryCount": 0,
+      "providerModel": "gpt-5.6-sol",
+      "inputHash": "1f3e0cdb642fd53c2c5283cbc2585ff68ea2ace327e54c5940b201195358aab8",
+      "outputHash": "bf4173558c3047c284ead0b6eb576cf705167ac813ba423803798bd3b3875eae",
+      "sanitizedRawOutput": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "No se expresa una creencia causal independiente.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "unclear"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "El texto no presenta una explicación causal independiente sobre las ventas."
+      },
+      "parsed": {
+        "schemaVersion": "2.0.0",
+        "language": "es",
+        "primaryClaim": "No se expresa una creencia causal independiente.",
+        "claimedCause": "unclear",
+        "claimedEffect": "sales",
+        "causalStrength": "unclear",
+        "mentionedExplanatoryVariables": [
+          "campaign"
+        ],
+        "omittedRelevantVariables": [
+          "festival",
+          "district",
+          "time"
+        ],
+        "reasoningPatterns": [
+          "unclear"
+        ],
+        "uncertaintyLanguage": [],
+        "conciseMirror": "El texto no presenta una explicación causal independiente sobre las ventas."
+      },
+      "usage": {
+        "inputTokens": 1775,
+        "outputTokens": 167,
+        "totalTokens": 1942
+      }
+    }
+  ]
+}
