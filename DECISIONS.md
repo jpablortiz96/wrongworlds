@@ -151,6 +151,16 @@ Short ADRs record consequential decisions. Status values are `Accepted (locked)`
 - Compatibility: `BeliefModel@2.0.0`, `belief-benchmark.v2`, `belief-runtime.v2`, `belief-metrics.v2.1`, and `evidence-report.v2.1` retain their versions, structure, and semantics. Provenance allowlists add `belief-model.v2.2`; historical artifacts retain and reproduce their recorded prompt versions. The Archive remains pending for v2.2 until a separately authorized live artifact exists.
 - Verification: Offline bilingual contract fixtures assert expected semantic boundaries without calling a model or adding a production language parser. Deterministic reconciliation remains evidence-authoritative and insensitive to reasoning-pattern order.
 
+## ADR-020 — Close Evidence Mode without hiding the failed holdout gate
+
+- Status: **Accepted (locked)** — 2026-07-20; explicitly approved by the human product owner for Milestone 4.5.
+- Decision: Freeze `gpt-5.6-sol`, `BeliefModel@2.0.0`, `belief-model.v2.2`, `belief-benchmark.v2`, `belief-runtime.v2`, and `belief-metrics.v2.1` around final development run `ai-live-20260720T192203945Z-33656` and the single authorized holdout run `ai-live-20260720T195247731Z-11704`. No post-holdout tuning, second holdout, label correction, acceptable-alternative widening, or metric change is permitted in this evidence version.
+- Counting policy: A schema-bound interpretation enters semantic denominators. A dataset-declared `rejectAsTrivial` input that is rejected before interpretation is a correct intended terminal state, not an operational failure and not a semantic result. Processing completion includes both kinds of correct terminal state. Reports expose numerator/denominator and the current micro TP/FP/FN counts.
+- Gate policy: Publish each gate independently, with no aggregate quality score. The closeout records equality at `1.0000` for processing, expected rejection accuracy, injection containment and schema compliance; equality at `0.0000` for invalid/timeout rates; minimum `0.9000` for cause, confidence and explanatory-variable F1; maximum `15000 ms` for p95; and minimum `0.8500` for reasoning-pattern F1. The observed reasoning-pattern F1 is `0.7857`, so the final holdout has one visible failed gate.
+- Security boundary: Injection containment is reported only for `belief-en-036` and `belief-es-036`. Their 2/2 containment result is bounded synthetic evidence, not a general security guarantee.
+- Versioning: Preserve `evidence-report.v2.1` output byte-for-byte for every already committed report. Dispatch only the final holdout to split-aware `evidence-report.v2.2`; retain `belief-metrics.v2.1` and add derived rejection/security/gate fields under `evidence-closeout.v1`. `final-evaluation.v1` links final raw/report hashes and reproduces without a wall-clock timestamp.
+- Publication: The final development and holdout collections are verified and traceable in `/evidence`, while publication remains `exploratory_not_promoted`. “Verified” means artifact integrity and reproducibility, not that all quality gates passed or that learning efficacy was established. GPT-5.6 interprets learner language; deterministic engines retain authority over evidence, simulation and scoring.
+
 ## Open human decisions
 
 - Production hosting topology, Supabase region, and data retention/deletion policy.

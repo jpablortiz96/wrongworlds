@@ -2,7 +2,8 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { aiBenchmarkRunSchema, aiBenchmarkRunV2Schema, beliefBenchmarkExampleSchema, beliefBenchmarkExampleV2Schema, transferBenchmarkExampleSchema, transferBenchmarkRunSchema } from "../../src/core/benchmark/schemas";
-import { buildAiReportArtifacts, buildAiReportArtifactsV2, buildTransferReportArtifacts, type ReportArtifacts } from "../../src/core/benchmark/report";
+import { FINAL_HOLDOUT_RUN_ID } from "../../src/core/benchmark/closeout";
+import { buildAiReportArtifacts, buildAiReportArtifactsV2, buildFinalHoldoutReportArtifactsV22, buildTransferReportArtifacts, type ReportArtifacts } from "../../src/core/benchmark/report";
 import { isMain, parseArguments, readJsonLines, repositoryRoot, writeText } from "./lib";
 
 export async function buildArtifactsForRun(relativeRunPath: string): Promise<ReportArtifacts> {
@@ -12,6 +13,9 @@ export async function buildArtifactsForRun(relativeRunPath: string): Promise<Rep
   const aiV2 = aiBenchmarkRunV2Schema.safeParse(raw);
   if (aiV2.success) {
     const examples = await readJsonLines("evidence/datasets/belief-benchmark.v2.jsonl", beliefBenchmarkExampleV2Schema);
+    if (aiV2.data.runId === FINAL_HOLDOUT_RUN_ID) {
+      return buildFinalHoldoutReportArtifactsV22(aiV2.data, examples, rawRunSha256);
+    }
     return buildAiReportArtifactsV2(aiV2.data, examples, rawRunSha256);
   }
   const ai = aiBenchmarkRunSchema.safeParse(raw);

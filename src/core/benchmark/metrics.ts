@@ -269,6 +269,34 @@ function calculateV2Group(rows: readonly EvaluatedResultV2[]) {
   };
 }
 
+export function buildBeliefMetricCountsV2(
+  run: AiBenchmarkRunV2,
+  examples: readonly BeliefBenchmarkExampleV2[],
+) {
+  const byId = new Map(examples.map((example) => [example.id, example]));
+  const rows: EvaluatedResultV2[] = run.results.map((result) => {
+    const example = byId.get(result.exampleId);
+    if (!example) throw new Error(`Run references unknown belief example ${result.exampleId}.`);
+    return { example, result, parsed: result.parsed };
+  });
+  const successful = rows.filter((row) => row.parsed !== undefined);
+  return {
+    evaluationPopulation: successful.length,
+    causeAcceptableMatches: successful.filter((row) => row.parsed !== undefined && exactOrAcceptable(
+      row.parsed.claimedCause,
+      row.example.expected.claimedCause,
+      row.example.acceptableAlternatives.claimedCause,
+    )).length,
+    linguisticConfidenceAcceptableMatches: successful.filter((row) => row.parsed !== undefined && exactOrAcceptable(
+      row.parsed.causalStrength,
+      row.example.expected.causalStrength,
+      row.example.acceptableAlternatives.causalStrength,
+    )).length,
+    reasoningPatterns: aggregateV2Sets(successful, "reasoningPatterns"),
+    explanatoryVariables: aggregateV2Sets(successful, "mentionedExplanatoryVariables"),
+  } as const;
+}
+
 function stableStructuredLabel(model: BeliefModelV2 | undefined): string | undefined {
   return model === undefined ? undefined : JSON.stringify({
     claimedCause: model.claimedCause,

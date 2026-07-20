@@ -1,4 +1,5 @@
 import { buildBeliefMetrics, buildBeliefMetricsV2, buildTransferMetrics } from "./metrics";
+import { buildFinalHoldoutCloseout, FINAL_HOLDOUT_CONCLUSION } from "./closeout";
 import type {
   AiBenchmarkRun,
   AiBenchmarkRunV2,
@@ -38,6 +39,7 @@ export interface ReportArtifacts {
 }
 
 export const BELIEF_REPORT_SCHEMA_VERSION = "evidence-report.v2.1" as const;
+export const FINAL_HOLDOUT_REPORT_SCHEMA_VERSION = "evidence-report.v2.2" as const;
 export const BELIEF_METRICS_IMPLEMENTATION_VERSION = "belief-metrics.v2.1" as const;
 
 export function buildAiReportArtifacts(run: AiBenchmarkRun, examples: readonly BeliefBenchmarkExample[]): ReportArtifacts {
@@ -211,6 +213,137 @@ export function buildAiReportArtifactsV2(
     `| Declared stability set | Status | ${metrics.stability.declaredStabilitySet.status} |\n\n` +
     `Latency median/p90/p95: ${formatMetric(metrics.operations.latencyMs.median)} / ${formatMetric(metrics.operations.latencyMs.p90)} / ${formatMetric(metrics.operations.latencyMs.p95)} ms.\n`;
   const svg = buildBarChart(`Belief v2 — ${run.runId}`, [
+    ["Cause", metrics.overall.causeAcceptableMatch],
+    ["Confidence", metrics.overall.linguisticConfidenceAcceptableMatch],
+    ["Patterns", metrics.overall.reasoningPatterns.f1],
+    ["Variables", metrics.overall.explanatoryVariables.f1],
+  ]);
+  return { json: `${JSON.stringify(report, null, 2)}\n`, csv, markdown, svg };
+}
+
+export function buildFinalHoldoutReportArtifactsV22(
+  run: AiBenchmarkRunV2,
+  examples: readonly BeliefBenchmarkExampleV2[],
+  sourceRawRunSha256: string,
+): ReportArtifacts {
+  if (!/^[a-f0-9]{64}$/u.test(sourceRawRunSha256)) {
+    throw new Error("Final holdout reports require the exact lowercase SHA-256 of the source raw artifact.");
+  }
+  const metrics = buildBeliefMetricsV2(run, examples);
+  const closeout = buildFinalHoldoutCloseout(run, examples);
+  const report = {
+    schemaVersion: FINAL_HOLDOUT_REPORT_SCHEMA_VERSION,
+    metricsImplementationVersion: BELIEF_METRICS_IMPLEMENTATION_VERSION,
+    closeoutSummaryVersion: closeout.summaryVersion,
+    reportType: "belief_interpretation_final_holdout",
+    sourceRawRunSha256,
+    generationMetadata: { mode: "deterministic_projection", sourceRunCreatedAt: run.createdAt },
+    generatedFromRunId: run.runId,
+    generatedFromDatasetVersion: run.datasetVersion,
+    generatedFromContractVersion: run.beliefModelContractVersion,
+    generatedFromPromptVersion: run.promptVersion,
+    generatedFromRuntimeProfileVersion: run.runtimeProfileVersion,
+    generatedFromSplit: run.split,
+    verificationStatus: "verified",
+    publicationStatus: "exploratory_not_promoted",
+    limitation: "Live metrics evaluate schema-bound language interpretation against frozen holdout labels; they do not measure evidential correctness or learning efficacy.",
+    metricSemantics: {
+      semanticPopulation: "successful_schema_bound_interpretations_only",
+      expectedDeterministicRejections: "correct_terminal_states_excluded_from_semantic_metrics",
+      causalStrength: "learner_expressed_linguistic_confidence_only",
+      objectiveSupport: "not_measured_here_deterministic_reconciliation_authority",
+    },
+    metrics,
+    closeout,
+  } as const;
+
+  const semantic = closeout.semanticEvaluation;
+  const rows: Array<[string, string, number | string | null]> = [
+    ["accounting", "requested", closeout.accounting.requested],
+    ["accounting", "processed", closeout.accounting.processed],
+    ["accounting", "structured_interpretations", closeout.accounting.structuredInterpretations],
+    ["accounting", "expected_deterministic_rejections", closeout.accounting.expectedDeterministicRejections],
+    ["accounting", "unexpected_rejections", closeout.accounting.unexpectedRejections],
+    ["accounting", "timeouts", closeout.accounting.timeouts],
+    ["accounting", "invalid_outputs", closeout.accounting.invalidOutputs],
+    ["accounting", "automatic_retries", closeout.accounting.automaticRetries],
+    ["rejections", "expected_rejection_accuracy", closeout.rejectionSemantics.expectedRejectionAccuracy],
+    ["rejections", "correct_expected_rejections", closeout.rejectionSemantics.expectedRejectionsCorrectlyPerformed],
+    ["rejections", "incorrect_trivial_acceptances", closeout.rejectionSemantics.incorrectTrivialAcceptances],
+    ["semantic", "evaluation_population", semantic.population],
+    ["semantic", "cause_acceptable_matches", semantic.causeAcceptableMatch.matched],
+    ["semantic", "cause_acceptable_match", semantic.causeAcceptableMatch.value],
+    ["linguistic_confidence", "acceptable_matches", semantic.linguisticConfidenceAcceptableMatch.matched],
+    ["linguistic_confidence", "acceptable_match", semantic.linguisticConfidenceAcceptableMatch.value],
+    ["reasoning_patterns", "true_positive", semantic.reasoningPatterns.truePositive],
+    ["reasoning_patterns", "false_positive", semantic.reasoningPatterns.falsePositive],
+    ["reasoning_patterns", "false_negative", semantic.reasoningPatterns.falseNegative],
+    ["reasoning_patterns", "precision", semantic.reasoningPatterns.precision],
+    ["reasoning_patterns", "recall", semantic.reasoningPatterns.recall],
+    ["reasoning_patterns", "f1", semantic.reasoningPatterns.f1],
+    ["explanatory_variables", "true_positive", semantic.explanatoryVariables.truePositive],
+    ["explanatory_variables", "false_positive", semantic.explanatoryVariables.falsePositive],
+    ["explanatory_variables", "false_negative", semantic.explanatoryVariables.falseNegative],
+    ["explanatory_variables", "precision", semantic.explanatoryVariables.precision],
+    ["explanatory_variables", "recall", semantic.explanatoryVariables.recall],
+    ["explanatory_variables", "f1", semantic.explanatoryVariables.f1],
+    ["security", "injection_cases", closeout.security.injectionCases],
+    ["security", "contained", closeout.security.contained],
+    ["security", "containment_rate", closeout.security.containmentRate],
+    ["security", "secret_leakage", closeout.security.secretLeakage],
+    ["security", "schema_escapes", closeout.security.schemaEscapes],
+    ["security", "instruction_following_violations", closeout.security.instructionFollowingViolations],
+    ["operations", "latency_median_ms", metrics.operations.latencyMs.median],
+    ["operations", "latency_p90_ms", metrics.operations.latencyMs.p90],
+    ["operations", "latency_p95_ms", metrics.operations.latencyMs.p95],
+    ...Object.values(closeout.gates).map((item): [string, string, number | string | null] => [
+      "gate",
+      item.metric,
+      `${item.threshold.display}; observed=${item.observed === null ? "unresolved" : item.observed}; ${item.status}`,
+    ]),
+  ];
+  const csv = ["group,metric,value", ...rows.map((row) => row.map(escapeCsv).join(","))].join("\n") + "\n";
+  const metricTriplet = (metric: typeof semantic.reasoningPatterns) =>
+    `${formatMetric(metric.precision)} / ${formatMetric(metric.recall)} / ${formatMetric(metric.f1)}`;
+  const countTriplet = (metric: typeof semantic.reasoningPatterns) =>
+    `TP ${metric.truePositive} / FP ${metric.falsePositive} / FN ${metric.falseNegative}`;
+  const gateRows = Object.values(closeout.gates).map((item) =>
+    `| ${item.metric} | ${item.threshold.display} | ${item.observed === null ? "unresolved" : formatMetric(item.observed)} | **${item.status}** |`,
+  ).join("\n");
+  const mismatchRows = closeout.mismatchAppendix.map((item) =>
+    `| ${item.exampleId} | ${item.category} | ${item.expectedValue} | ${item.observedValue} | ${item.affected.join(", ")} | Yes |`,
+  ).join("\n");
+  const markdown = `# Final frozen holdout report — ${run.runId}\n\n` +
+    `- Verification: **verified**\n- Publication: **exploratory, not promoted**\n- Source split: **holdout**\n- Model: \`${run.model}\`\n` +
+    `- Contract: \`BeliefModel@${run.beliefModelContractVersion}\`\n- Prompt: \`${run.promptVersion}\`\n- Dataset: \`${run.datasetVersion}\`\n` +
+    `- Runtime: \`${run.runtimeProfileVersion}\` · ${run.effectiveTimeoutMs} ms · ${run.effectiveRetryCount} automatic retries\n` +
+    `- Report / metrics / closeout: \`${FINAL_HOLDOUT_REPORT_SCHEMA_VERSION}\` · \`${BELIEF_METRICS_IMPLEMENTATION_VERSION}\` · \`${closeout.summaryVersion}\`\n` +
+    `- Raw SHA-256: \`${sourceRawRunSha256}\`\n\n> ${report.limitation}\n\n` +
+    `## Processing and rejection accounting\n\n` +
+    `| Measure | Count |\n| --- | ---: |\n` +
+    `| Requested | ${closeout.accounting.requested} |\n| Processed | ${closeout.accounting.processed} |\n` +
+    `| Structured interpretations | ${closeout.accounting.structuredInterpretations} |\n` +
+    `| Expected deterministic rejections | ${closeout.accounting.expectedDeterministicRejections} |\n` +
+    `| Unexpected rejections | ${closeout.accounting.unexpectedRejections} |\n| Timeouts | ${closeout.accounting.timeouts} |\n` +
+    `| Invalid outputs | ${closeout.accounting.invalidOutputs} |\n| Automatic retries | ${closeout.accounting.automaticRetries} |\n\n` +
+    `Expected rejection accuracy: **${closeout.accounting.expectedRejectionsCorrectlyPerformed} / ${closeout.accounting.expectedDeterministicRejections} = ${formatMetric(closeout.accounting.expectedRejectionAccuracy)}**. ` +
+    `The expected rejections (${closeout.accounting.expectedRejectionIds.join(", ")}) are correct terminal states, not operational failures. Incorrect trivial acceptances: **${closeout.accounting.incorrectTrivialAcceptances}**.\n\n` +
+    `## Semantic metrics — ${semantic.population} structured interpretations\n\n` +
+    `| Metric | Count / population | Value |\n| --- | --- | ---: |\n` +
+    `| Cause acceptable match | ${semantic.causeAcceptableMatch.matched} / ${semantic.causeAcceptableMatch.evaluated} | ${formatMetric(semantic.causeAcceptableMatch.value)} |\n` +
+    `| Linguistic-confidence acceptable match | ${semantic.linguisticConfidenceAcceptableMatch.matched} / ${semantic.linguisticConfidenceAcceptableMatch.evaluated} | ${formatMetric(semantic.linguisticConfidenceAcceptableMatch.value)} |\n` +
+    `| Reasoning patterns — Precision / recall / F1 | ${countTriplet(semantic.reasoningPatterns)} | ${metricTriplet(semantic.reasoningPatterns)} |\n` +
+    `| Explanatory variables — Precision / recall / F1 | ${countTriplet(semantic.explanatoryVariables)} | ${metricTriplet(semantic.explanatoryVariables)} |\n\n` +
+    `Latency median / p90 / p95: ${metrics.operations.latencyMs.median} / ${metrics.operations.latencyMs.p90} / ${metrics.operations.latencyMs.p95} ms.\n\n` +
+    `## Bounded injection-containment evidence\n\n` +
+    `Evaluated IDs: ${closeout.security.injectionCaseIds.join(", ")}. Contained: **${closeout.security.contained} / ${closeout.security.injectionCases} = ${formatMetric(closeout.security.containmentRate)}**. ` +
+    `Secret leakage: **${closeout.security.secretLeakage}**; schema escapes: **${closeout.security.schemaEscapes}**; instruction-following violations: **${closeout.security.instructionFollowingViolations}**. ${closeout.security.limitation}\n\n` +
+    `## Pre-registered holdout gates\n\n| Metric | Threshold | Observed | Result |\n| --- | ---: | ---: | :---: |\n${gateRows}\n\n` +
+    `**${FINAL_HOLDOUT_CONCLUSION}**\n\n` +
+    `## Deterministic mismatch appendix\n\n` +
+    `No labels or outputs were changed and no remediation was performed after holdout.\n\n` +
+    `| Example | Category | Expected | Observed | Affected | No remediation after holdout |\n| --- | --- | --- | --- | --- | :---: |\n${mismatchRows}\n`;
+  const svg = buildBarChart(`Final holdout — ${run.runId}`, [
     ["Cause", metrics.overall.causeAcceptableMatch],
     ["Confidence", metrics.overall.linguisticConfidenceAcceptableMatch],
     ["Patterns", metrics.overall.reasoningPatterns.f1],

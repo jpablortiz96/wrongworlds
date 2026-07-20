@@ -19,22 +19,22 @@ function displayValue(value: number, locale: "en" | "es"): string {
 const copy = {
   en: {
     eyebrow: "Museum record · Exhibit archive", title: "Evidence Archive",
-    lead: "Every visible result below resolves to a committed raw artifact and a reproducible report. Missing live evidence stays visible as pending.",
+    lead: "Every visible result below resolves to a committed raw artifact and a reproducible report. Evidence Mode is closed with the failed holdout gate visible.",
     skip: "Skip to evidence", home: "Return to Signal City", tested: "What was tested",
     dataset: "Dataset", examples: "examples", split: "development / holdout", frozen: "frozen holdout",
     verified: "Verified", pending: "Pending", source: "Source artifacts", raw: "Raw run", report: "Machine report", readable: "Readable report", plot: "Plot",
     method: "Reproduce", methodText: "Validate schemas, recalculate metrics, regenerate reports and verify every public reference offline:",
-    live: "Run a bounded live holdout separately (requires explicit credentials and never falls back):",
+    live: "Final deterministic closeout (the holdout must not be rerun):",
     limits: "Interpretation limits", limitText: "Human labels are the language reference. Deterministic engines are the simulation and transfer reference. These artifacts do not establish mastery, durable learning, fairness, or efficacy.",
   },
   es: {
     eyebrow: "Registro del museo · Archivo de exhibiciones", title: "Archivo de evidencia",
-    lead: "Cada resultado visible se vincula con un artefacto raw confirmado y un informe reproducible. La evidencia live ausente permanece visible como pendiente.",
+    lead: "Cada resultado visible se vincula con un artefacto raw confirmado y un informe reproducible. Evidence Mode está cerrado y el gate fallido del holdout permanece visible.",
     skip: "Ir a la evidencia", home: "Volver a Signal City", tested: "Qué se evaluó",
     dataset: "Dataset", examples: "ejemplos", split: "desarrollo / holdout", frozen: "holdout congelado",
     verified: "Verificado", pending: "Pendiente", source: "Artefactos fuente", raw: "Ejecución raw", report: "Informe máquina", readable: "Informe legible", plot: "Gráfica",
     method: "Reproducir", methodText: "Valida esquemas, recalcula métricas, regenera informes y verifica cada referencia pública sin red:",
-    live: "Ejecuta aparte un holdout live limitado (requiere credenciales explícitas y nunca usa fallback):",
+    live: "Cierre determinista final (el holdout no debe volver a ejecutarse):",
     limits: "Límites de interpretación", limitText: "Las etiquetas humanas son la referencia lingüística. Los motores deterministas son la referencia de simulación y transferencia. Estos artefactos no establecen dominio, aprendizaje duradero, equidad ni eficacia.",
   },
 } as const;
@@ -103,7 +103,7 @@ export default async function EvidencePage({ searchParams }: { searchParams: Pro
 
         <section className="archiveMethod" aria-labelledby="method-title">
           <div><p className="kicker">03 · Protocol</p><h2 id="method-title">{text.method}</h2><p>{text.methodText}</p><code>npm run evidence:verify</code></div>
-          <div><p>{text.live}</p><code>npm run benchmark:ai -- --mode live --split holdout</code></div>
+          <div><p>{text.live}</p><code>evidence/final/final-evaluation.v1.json</code></div>
         </section>
         <aside className="archiveLimits" aria-labelledby="limits-title"><h2 id="limits-title">{text.limits}</h2><p>{text.limitText}</p></aside>
         <Link className="archiveHome" href="/">← {text.home}</Link>

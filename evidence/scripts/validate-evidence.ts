@@ -17,6 +17,7 @@ import {
 } from "../../src/core/benchmark/selection";
 import { evaluateTransferExample } from "./run-transfer-benchmark";
 import { buildArtifactsForRun } from "./build-report";
+import { buildFinalEvaluation } from "./build-final-evaluation";
 import { readJsonLines, repositoryRoot, sha256 } from "./lib";
 import { runReplays } from "./run-replays";
 
@@ -99,6 +100,8 @@ export async function validateEvidence(): Promise<string[]> {
     "ai-live-20260719T015829469Z-22428.json": "c008da1aba6e4bcfdc04ed3415bdc2c806647b346f3a5dc8804ad81f332bb1d3",
     "ai-live-20260719T195109823Z-24680.json": "940de840c360a3ceeacf90393cd25aa18d6ab2dc4739dc153668f55688b071b4",
     "ai-live-20260720T162933063Z-24792.json": "63901d07b7c6430fbc11245850fcc693a221f6f96f4d2c703b5580989038b9d3",
+    "ai-live-20260720T192203945Z-33656.json": "c30159f55dfe088a05cfca997f6fda37677a0f21abb54d805b1b6e3da7002e1f",
+    "ai-live-20260720T195247731Z-11704.json": "d752bb5b10e5893f44ce21be9d2c3ca1fef9f14173f594a24afe79676d30339d",
   };
   for (const [file, expectedHash] of Object.entries(preservedLiveHashes)) {
     const bytes = await readFile(path.join(repositoryRoot, "evidence/runs", file));
@@ -134,12 +137,10 @@ export async function validateEvidence(): Promise<string[]> {
   }
   checks.push(`archive: ${archive.collections.filter((item) => item.verificationStatus === "verified").length} verified, ${archive.collections.filter((item) => item.verificationStatus === "pending").length} pending`);
 
-  for (const runId of [
-    "ai-fixture-contract-v2",
-    "ai-live-20260719T015829469Z-22428",
-    "ai-live-20260719T195109823Z-24680",
-    "ai-live-20260720T162933063Z-24792",
-  ]) {
+  const reportJsonFiles = (await readdir(path.join(repositoryRoot, "evidence/reports")))
+    .filter((file) => file.endsWith(".json") && runFiles.includes(file));
+  for (const reportJsonFile of reportJsonFiles) {
+    const runId = reportJsonFile.replace(/\.json$/u, "");
     const regenerated = await buildArtifactsForRun(`evidence/runs/${runId}.json`);
     const committed = {
       json: await readFile(path.join(repositoryRoot, `evidence/reports/${runId}.json`), "utf8"),
@@ -150,10 +151,19 @@ export async function validateEvidence(): Promise<string[]> {
     if (JSON.stringify(regenerated) !== JSON.stringify(committed)) throw new Error(`Generated artifacts drifted for ${runId}.`);
   }
 
+  const finalEvaluation = await buildFinalEvaluation();
+  const committedFinalEvaluation = {
+    json: await readFile(path.join(repositoryRoot, "evidence/final/final-evaluation.v1.json"), "utf8"),
+    markdown: await readFile(path.join(repositoryRoot, "evidence/final/final-evaluation.v1.md"), "utf8"),
+  };
+  if (JSON.stringify(finalEvaluation) !== JSON.stringify(committedFinalEvaluation)) {
+    throw new Error("Final evaluation artifacts do not regenerate byte-for-byte.");
+  }
+
   const replayReport = await runReplays(false);
   const committedReplay = await readFile(path.join(repositoryRoot, "evidence/reports/session-replays-v1.json"), "utf8");
   if (replayReport !== committedReplay) throw new Error("Session replay report cannot be regenerated exactly.");
-  checks.push("reports: metrics, CSV, Markdown, SVG, and replay projections regenerate byte-for-byte");
+  checks.push(`reports: ${reportJsonFiles.length} historical/current report quartets plus final evaluation and replay projections regenerate byte-for-byte`);
 
   const reportFiles = [
     ...(await readdir(path.join(repositoryRoot, "evidence/reports"))).map((file) => `evidence/reports/${file}`),
@@ -161,7 +171,14 @@ export async function validateEvidence(): Promise<string[]> {
   ];
   const sensitivePattern = /(sk-[a-zA-Z0-9_-]{16,}|OPENAI_API_KEY\s*=\s*[^\s]+)/gu;
   const mojibakePattern = /Ã|Â|â€|ðŸ|ï¿½|learningefficacy/gu;
-  for (const relativePath of ["evidence/archive-manifest.json", selectionRelativePath, ...runFiles.map((file) => `evidence/runs/${file}`), ...reportFiles]) {
+  for (const relativePath of [
+    "evidence/archive-manifest.json",
+    "evidence/final/final-evaluation.v1.json",
+    "evidence/final/final-evaluation.v1.md",
+    selectionRelativePath,
+    ...runFiles.map((file) => `evidence/runs/${file}`),
+    ...reportFiles,
+  ]) {
     const bytes = await readFile(path.join(repositoryRoot, relativePath));
     const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     if (sensitivePattern.test(text)) throw new Error(`Potential credential found in ${relativePath}.`);

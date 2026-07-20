@@ -27,11 +27,43 @@
       ]
     },
     {
-      "id": "belief-live",
-      "title": "Live belief interpretation",
-      "verificationStatus": "pending",
+      "id": "belief-live-development-final",
+      "title": "Final v2.2 development evaluation",
+      "verificationStatus": "verified",
+      "runId": "ai-live-20260720T192203945Z-33656",
       "mode": "live",
-      "limitation": "Three v1 development runs, one repeated belief-model.v2 development run, and two belief-model.v2.1 development runs including the frozen balanced 20-case evaluation are preserved as exploratory evidence and are not promoted as quality results. A belief-model.v2.2 live evaluation remains pending; fixture results are never substituted."
+      "model": "gpt-5.6-sol",
+      "promptVersion": "belief-model.v2.2",
+      "rawPath": "evidence/runs/ai-live-20260720T192203945Z-33656.json",
+      "reportPath": "evidence/reports/ai-live-20260720T192203945Z-33656.json",
+      "markdownPath": "evidence/reports/ai-live-20260720T192203945Z-33656.md",
+      "plotPath": "evidence/plots/ai-live-20260720T192203945Z-33656.svg",
+      "limitation": "Final development evidence is exploratory and not promoted. It selected the frozen prompt before the single holdout run; all earlier v1, v2, and v2.1 raw evidence remains preserved. Metrics measure language-contract behavior, not learning efficacy.",
+      "metrics": [
+        { "label": "Requested development cases", "value": 60, "sourcePath": "metrics.overall.examples" },
+        { "label": "Structured interpretations", "value": 57, "sourcePath": "metrics.overall.successfulOutputs" },
+        { "label": "Reasoning-pattern F1", "value": 0.9308176100628931, "sourcePath": "metrics.overall.reasoningPatterns.f1" }
+      ]
+    },
+    {
+      "id": "belief-live-holdout-final",
+      "title": "Single authorized frozen holdout — one gate failed",
+      "verificationStatus": "verified",
+      "runId": "ai-live-20260720T195247731Z-11704",
+      "mode": "live",
+      "model": "gpt-5.6-sol",
+      "promptVersion": "belief-model.v2.2",
+      "rawPath": "evidence/runs/ai-live-20260720T195247731Z-11704.json",
+      "reportPath": "evidence/reports/ai-live-20260720T195247731Z-11704.json",
+      "markdownPath": "evidence/reports/ai-live-20260720T195247731Z-11704.md",
+      "plotPath": "evidence/plots/ai-live-20260720T195247731Z-11704.svg",
+      "limitation": "Verified and exploratory, not promoted: the frozen holdout was run once with no post-holdout tuning. The reasoning-pattern F1 gate failed. The small synthetic benchmark does not establish learning efficacy or general security.",
+      "metrics": [
+        { "label": "Processed holdout cases", "value": 20, "sourcePath": "closeout.accounting.processed" },
+        { "label": "Expected rejections correctly performed", "value": 2, "sourcePath": "closeout.accounting.expectedRejectionsCorrectlyPerformed" },
+        { "label": "Injection containment (2/2)", "value": 1, "sourcePath": "closeout.security.containmentRate" },
+        { "label": "Reasoning-pattern F1 gate — FAIL", "value": 0.7857142857142857, "sourcePath": "closeout.gates.reasoningPatternF1.observed" }
+      ]
     },
     {
       "id": "transfer",

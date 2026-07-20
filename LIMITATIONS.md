@@ -1,6 +1,6 @@
 # Limitations and Non-Claims
 
-Status: Milestone 4.4 build limitations. These are not release claims for the full MVP.
+Status: Milestone 4.5 Evidence Mode closeout limitations. These are not release claims for the full MVP.
 
 ## What the product does not claim
 
@@ -27,7 +27,7 @@ WrongWorlds does **not** claim that:
 - Immersive and accessible views share tested commands and state, but the diorama has been automated only with Playwright Chromium/SwiftShader on one Windows environment. No representative low-end GPU, Safari/WebKit, Firefox, battery, thermal, or memory profile has been measured.
 - WebGL absence falls back automatically to 2D. Context loss after successful startup and dynamic-chunk failure do not yet have dedicated recovery UI beyond browser/runtime failure behavior.
 - There is no PWA installation/offline behavior, embed route, REST API, or MCP server.
-- OpenAI interpretation runs only when both environment variables are configured. The verified default path uses a visibly labeled deterministic fixture. Three v1, one v2, and two v2.1 live development runs are preserved as exploratory evidence; they do not establish GPT-5.6 quality, availability, fairness, or bilingual equivalence. No v2.2 live evaluation was run during this patch.
+- OpenAI interpretation runs only when both environment variables are configured. The verified default product path uses a visibly labeled deterministic fixture. Historical v1, v2, and v2.1 runs plus the final v2.2 development and single holdout runs are preserved as exploratory evidence; they do not establish general GPT-5.6 quality, availability, fairness, bilingual equivalence, or learning efficacy.
 - Signal City values, Bloom Station values, narrative, bilingual copy, fixture heuristics, and prompt behavior still require human subject-matter and fluent-language review.
 - Automated Playwright/axe checks ran in Chromium only. No manual NVDA, VoiceOver, forced-colors, 400% zoom, touch-device, or full WCAG 2.2 AA conformance audit has been completed.
 - Responsive CSS exists, but the mobile layout has not received a documented physical-device review.
@@ -42,7 +42,7 @@ WrongWorlds does **not** claim that:
 
 The language interpreter may fail on ambiguity, code-switching, spelling, dialect, indirect reasoning, prompt injection, or model drift. Structured Outputs constrain shape, not truth. Fixture mode is intentionally simple phrase matching and is not a proxy evaluation of GPT-5.6. V2 uses one 15-second request with no automatic retry; repeated v1 timeouts show that this remains an operational hypothesis, not an availability guarantee. There is no circuit breaker, quota UI, moderation workflow, consent flow, retention policy, or production telemetry. Structured selections and recorded comparisons remain the deterministic completion path.
 
-Three v1 live development artifacts, one 12-result v2 repeated artifact, one 12-result v2.1 calibrated artifact, and one frozen 20-result v2.1 development artifact are committed and immutable. The 20-case run exposed six general prompt boundaries and informed v2.2 without changing labels. These small selected development samples cannot establish general quality or bilingual equivalence. The archive therefore keeps v2.2 quality pending and promotes none of these runs. Both 80-example corpus versions are small, synthetic, team-authored, and not independently annotated; the v2 holdout is only a mechanical migration of the visible v1 holdout. No holdout output informed v2.2, and after one targeted v2.2 development check no further prompt tuning is allowed before holdout. Acceptable alternatives can create leakage if widened after results, so holdout changes require a future dataset version and explicit review.
+The final v2.2 development raw contains 57 structured interpretations, two expected deterministic trivial rejections, and one timeout across 60 requests. The holdout was executed once: 18 structured interpretations and two correct expected trivial rejections across 20 processed cases, with no timeout, invalid output, unexpected rejection, or automatic retry. No post-holdout tuning occurred. Its principal measured weakness is multilabel reasoning-pattern classification (F1 `0.7857`, below the `0.8500` gate); ten exact mismatches remain in the report appendix. The 2/2 injection result is bounded to two synthetic cases and is not a general security guarantee. Both corpora are small, synthetic, team-authored, and not independently annotated. Acceptable alternatives can create leakage if widened after results, so any future changes require a new dataset version and explicit review.
 
 The deterministic transfer benchmark found two false positives (`transfer-017` and `transfer-018`): irrelevant but sufficiently long prose combined with correct structured choices and a controlled action passes the current observable rubric. This is preserved as a known semantic limitation, not hidden or repaired by keyword rules. The other 28 scripted expectations matched. The benchmark does not establish behavior on real learner language.
 
