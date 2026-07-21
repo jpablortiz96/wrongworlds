@@ -5,6 +5,7 @@ if (!/^\d{1,5}$/u.test(e2ePort) || Number(e2ePort) > 65_535 || Number(e2ePort) <
   throw new Error("WRONGWORLDS_E2E_PORT must be an integer from 1 through 65535.");
 }
 const e2eUrl = `http://127.0.0.1:${e2ePort}`;
+const offlineReplayVerification = process.env.WRONGWORLDS_E2E_OFFLINE === "1";
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -26,7 +27,9 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npm run start -- -p ${e2ePort}`,
     env: {
-      WRONGWORLDS_E2E_MODE: "deterministic",
+      ...(offlineReplayVerification
+        ? { WRONGWORLDS_DISABLE_LIVE: "1" }
+        : { WRONGWORLDS_E2E_MODE: "deterministic" }),
     },
     url: e2eUrl,
     reuseExistingServer: false,

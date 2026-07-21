@@ -1,59 +1,58 @@
 # Judges: Start Here
 
-WrongWorlds turns a misconception into an explorable world. Instead of telling a learner why an answer is wrong, Signal City lets the learner test whether a campaign caused a sales spike, discover a confounder, reconstruct the explanation, and transfer the reasoning.
+WrongWorlds turns a misconception into an explorable world: **your wrong answer becomes a world you must escape.**
 
-## 90-second product route
+## Judge URL
 
-1. Run `npm run dev` and open `http://localhost:3000/?mode=judge`.
-2. Select **Enter Signal City**. The preserved output is explicitly a verified GPT-5.6 replay, never presented as live.
-3. Follow the five-act rail: **Belief → World → Fracture → Rebuild → Transfer**.
-4. In Bloom Station choose the comparison that turns irrigation off/on while holding rainfall and zone constant, then select **Test the transfer**.
-5. Confirm “You escaped this WrongWorld,” the deterministic transfer result, and the compact holdout scorecard. The reasoning-pattern F1 gate must remain visibly failed.
-6. Open **See the full evidence ledger** for `/evidence`.
+- Public Judge Mode: `PUBLIC_JUDGE_URL_PENDING_DEPLOYMENT_AUTHORIZATION`
+- Public Evidence Archive: `PUBLIC_EVIDENCE_URL_PENDING_DEPLOYMENT_AUTHORIZATION`
+- Deployment status: prepared and production-equivalent verified; publication awaits the single authorization command documented in [`docs/DEPLOYMENT_VERIFICATION.md`](docs/DEPLOYMENT_VERIFICATION.md).
 
-The path is seven activations including the transfer radio choice. Restart is visible after Act 1 and always returns to a clean in-memory session. The presenter/recovery script is in `docs/DEMO_RUNBOOK.md`.
+Until publication, run `npm ci`, set `WRONGWORLDS_DISABLE_LIVE=1`, run `npm run dev`, and open `http://localhost:3000/?mode=judge`.
 
-## Current repository state
+## Exact seven-action flow — approximately 67 seconds
 
-**Milestone 5.1 presents the closed Evidence Mode through a judge-first, five-act product path.** Signal City includes immersive and accessible views of one shared deterministic session, exact bilingual replay interpretations, deterministic reconciliation, Bloom Station transfer, and a raw-first evidence archive. `BeliefModel@2.0.0` separates expressed linguistic confidence from deterministic evidential validity and explanatory variables from the sales effect. GPT-5.6 interprets learner language; deterministic engines retain authority over evidence, simulation and scoring.
+| Action | Expected visual state |
+|---:|---|
+| 1. Select **Enter Signal City** | **Act 1 · Belief.** A campaign-only belief and **Verified GPT-5.6 replay / Demo replay** provenance appear. |
+| 2. Select **Enter the wrong world** | **Act 2 · World.** Campaign is ON, festival is OFF, district is inland, and sales are 110; the belief has become the world’s law. |
+| 3. Select **Run the controlled fracture** | **Act 3 · Fracture.** The observed `+70` separates into campaign `+10`, festival `+40`, and district `+20`; reduced motion removes the fracture animation without removing its meaning. |
+| 4. Select **Rebuild with the evidence** | **Act 4 · Rebuild.** The original campaign-only explanation remains beside a deterministic ReasoningChangeMap and revised multi-cause explanation. |
+| 5. Select **Carry this reasoning to Bloom Station** | **Act 5 · Transfer.** The city is replaced by a distinct plant-growth exhibit with the same causal reasoning test. |
+| 6. Choose **Turn irrigation off and on while holding rainfall and zone constant** | The controlled-comparison choice is visibly selected; no score is assigned yet. |
+| 7. Select **Test the transfer** | **Escape + scorecard.** Deterministic transfer support appears, followed by the immutable holdout summary and the visible failed reasoning-pattern gate. |
 
-## Five-minute review path
+This is seven activations including the radio choice. The 67-second figure is one paced local presenter rehearsal, not an educational metric or performance guarantee.
 
-1. Read `PRODUCT_CONSTITUTION.md` for the learning and AI authority invariants.
-2. Read `SCOPE_LOCK.md` for exactly what will and will not be built.
-3. Read `docs/signal-city-spec.md` for the deterministic causal truth and test oracles.
-4. Read `ARCHITECTURE.md` for layer boundaries and the system diagram.
-5. Read `docs/golden-path.md` for the intended learner demonstration.
-6. Open `/evidence`, then read `evidence/README.md` and `LIMITATIONS.md` for raw artifacts, reproduction, and honest non-claims.
+## What is replayed, live, and deterministic
 
-## What is locked
+- **Verified GPT-5.6 replay:** exact bilingual structured output preserved in final development run `ai-live-20260720T192203945Z-33656`. The curated route makes no GPT request and Playwright verifies zero POST requests.
+- **Optional live GPT-5.6:** **Try your own belief** is separate. It requires server-only `OPENAI_API_KEY` plus `OPENAI_MODEL=gpt-5.6-sol`, displays live provenance, and fails visibly without a fixture fallback. The initial public deployment keeps it disabled.
+- **Deterministic systems:** the Signal City manifest and pure Simulation Engine own `+10 / +40 / +20`; Learning rules own Fracture eligibility; the Bloom Station rubric owns transfer support.
+- **Benchmark evidence:** the Archive reports bounded language-contract and software results. It is not proof of learning efficacy.
 
-- One finished bilingual world: Signal City.
-- One installable web PWA with immersive and equivalent accessible views.
-- A deterministic engine owns mathematical truth and correctness constraints.
-- AI is schema-bound and may interpret/sequence feedback, never alter truth or independently grade.
-- Embed, REST, and basic read-only MCP are the complete MVP integration scope.
-- Evidence comes from traceable actions and reproducible artifacts, never invented scores.
+**GPT-5.6 interprets learner language. Deterministic engines retain authority over evidence, simulation and scoring.**
 
-## Signal City truth in one paragraph
+## Evidence to inspect
 
-The opening observation moves from inland/no campaign/no festival at 100 sales units to coastal/campaign/festival at 170. The `+70` change combines campaign `+10`, festival `+40`, and coastal district `+20`. A controlled comparison shows the campaign contributed, but the temporal difference alone cannot estimate that contribution or establish it as the primary cause. The complete manifest and test oracles live in `docs/signal-city-spec.md`.
+Open the Evidence Archive and confirm:
 
-## How to evaluate the full product
+- the final development and single frozen holdout records are verified and `exploratory_not_promoted`;
+- the holdout reached 20/20 intended terminal states;
+- reasoning-pattern F1 is `0.7857`, below its `0.8500` gate;
+- the failed gate is visible rather than averaged into a composite score;
+- artifacts resolve to allowlisted raw, JSON, Markdown, and SVG files.
 
-- Run `npm ci`, `npm run dev`, and open `http://localhost:3000/?mode=judge` for the curated path.
-- Confirm the curated path makes no POST/model request and identifies run-backed output as **Verified GPT-5.6 replay** plus **Demo replay**. “Try your own belief” is separate: with valid server credentials it reports **Live GPT-5.6 interpretation**; without them it reports provider unavailability and offers manual retry rather than a fixture fallback.
-- Complete the golden path using only the keyboard; confirm the fixture indicator, watch the constellation respond to recorded comparisons, revise meaningfully, and complete Bloom Station.
-- Switch between Immersive and Accessible 2D after parsing a belief; the session, constellation, AI provenance, actions, and logical clock must remain unchanged.
-- In Bloom Station, first run before/after only: conclusion remains locked. Isolate irrigation, then submit a conclusion acknowledging the insufficiency of temporal evidence and an alternative contributor or uncertainty.
-- Repeat identical interventions and verify identical results.
-- Inspect the Evidence Card: every statement should cite an action/fact, and no mastery score should appear.
-- Run `npm run verify` to execute lint, typecheck, unit tests, production build, Playwright keyboard tests, reduced-motion verification, and axe scans.
-- Open `/evidence`; verify five records are marked verified, the final development and single holdout runs are visible, publication remains exploratory, and “Reasoning-pattern F1 gate — FAIL” is explicit. Follow any visible metric to its raw/report source.
-- Run `npm run evidence:verify`; it validates both 80-example belief datasets, the frozen development selection, 30 transfer sessions, 10 replays, every immutable live hash, all historical/current report quartets, the final evaluation, UTF-8 integrity, archive references, and credential scanning offline.
+The small synthetic benchmark does not establish mastery, learning efficacy, fairness, general security, or bilingual equivalence. Injection containment is bounded to 2/2 declared synthetic cases. No holdout rerun or post-holdout prompt tuning is authorized.
 
-The final development run requested 60 cases: 57 structured interpretations, two expected deterministic trivial rejections, and one timeout. The holdout was executed once after the prompt freeze: 18 structured interpretations plus two expected trivial rejections reached 20/20 intended terminal states. No post-holdout tuning occurred. The holdout passed ten operational, safety and semantic gates but failed the multilabel reasoning-pattern F1 gate (`0.7857 < 0.8500`). The ten mismatches are preserved without remediation, and injection containment is bounded to 2/2 synthetic cases. The deterministic transfer benchmark still exposes two false positives. No learner pilot has been run, and this benchmark does not establish learning efficacy.
+## Recovery and restart
 
-Read `evidence/final/final-evaluation.v1.md` for the judge-readable ledger and `evidence/reports/ai-live-20260720T195247731Z-11704.md` for exact denominators, gates, bounded security evidence, and the mismatch appendix. Do not rerun the holdout or use its outputs for prompt tuning.
+- **Restart** is visible after entry and returns to a clean in-memory museum entrance.
+- Refreshing `/?mode=judge` preserves the direct Judge Mode URL and intentionally starts a clean session.
+- If WebGL is unavailable, **Accessible 2D** activates automatically with identical state, controls, values, and completion path. It can also be selected manually.
+- If optional live interpretation fails, deterministic work remains intact. Retry is manual only when live mode is enabled; otherwise use **Restart** and the curated replay.
+- If the local port is occupied, run `npm run dev -- -p 3100` and use `http://localhost:3100/?mode=judge`.
 
-Automated accessibility checks do not establish WCAG conformance; manual assistive-technology review remains required.
+## Browser note
+
+The automated release path passed in desktop and 390-pixel mobile Chromium on Windows, including keyboard operation, reduced motion, accessible 2D, no horizontal overflow, and axe-core serious/critical checks. Chromium is therefore the only browser recommendation supported by actual release testing. Safari/WebKit, Firefox, physical devices, and manual screen readers remain unverified.

@@ -161,6 +161,15 @@ Short ADRs record consequential decisions. Status values are `Accepted (locked)`
 - Versioning: Preserve `evidence-report.v2.1` output byte-for-byte for every already committed report. Dispatch only the final holdout to split-aware `evidence-report.v2.2`; retain `belief-metrics.v2.1` and add derived rejection/security/gate fields under `evidence-closeout.v1`. `final-evaluation.v1` links final raw/report hashes and reproduces without a wall-clock timestamp.
 - Publication: The final development and holdout collections are verified and traceable in `/evidence`, while publication remains `exploratory_not_promoted`. “Verified” means artifact integrity and reproducibility, not that all quality gates passed or that learning efficacy was established. GPT-5.6 interprets learner language; deterministic engines retain authority over evidence, simulation and scoring.
 
+## ADR-021 — Accept Judge Mode for release with a documented process deviation
+
+- Status: **Accepted (reversible)** — 2026-07-20; explicitly approved by the human product owner for Milestone 5.2 after review of Milestone 5.1.
+- Decision: “Judge Mode was technically verified and accepted for release with one documented process deviation. Two non-benchmark interactive GPT-5.6 calls occurred during optional-path verification before the offline implementation guard existed. They did not alter frozen evidence or evaluation claims. WRONGWORLDS_DISABLE_LIVE=1 now prevents recurrence.”
+- Affected milestone: Milestone 5.1 “Make the Thesis Impossible to Miss” and its release decision only. The original FAIL report remains unchanged as the historical record.
+- Guard provenance: commit `4af60ee6169c6c527600585f36f85deb59972e0d` introduced `WRONGWORLDS_DISABLE_LIVE=1` and the regression that gives it precedence over configured credentials.
+- Evidence impact: none. The calls were not benchmark executions, created no evidence artifact, and changed no raw run, prompt, dataset, label, metric, report, final evaluation, or Archive publication status.
+- Consequence: the human release approval waives this process-only failure for shipping; it does not authorize another live call, another holdout, evidence mutation, or broader product claim.
+
 ## Open human decisions
 
 - Production hosting topology, Supabase region, and data retention/deletion policy.

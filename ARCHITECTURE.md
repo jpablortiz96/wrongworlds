@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **MVP architecture baseline with Milestone 5.1 Judge Mode presentation over the frozen Evidence Mode stack**. Locked boundaries are identified below; internal module layout remains reversible.
+Status: **MVP architecture baseline with Milestone 5.2 deployment preparation over Judge Mode and the frozen Evidence Mode stack**. Locked boundaries are identified below; internal module layout remains reversible.
 
 ## Architectural goals
 
@@ -201,3 +201,7 @@ Benchmark code may observe integration diagnostics, but it cannot mutate a learn
 ## Deployment shape (reversible)
 
 A single Next.js web deployment may host UI and REST routes; a separate TypeScript process may host MCP where transport requirements demand it. Both consume shared application/domain packages. Supabase provides PostgreSQL. Exact hosting, regions, authentication, retention, and topology remain open human decisions.
+
+Milestone 5.2 prepares the existing single Next.js application for an initial Vercel deployment without introducing persistence or infrastructure code. `outputFileTracingIncludes` packages the immutable final-evaluation input, Archive manifest, and allowlisted evidence files read by server-rendered routes. They are read-only deployment inputs, not mutable runtime state. The homepage projects only `enabled`, `disabled`, or `unavailable` live-mode status to the client; API keys remain inside the server action/provider boundary.
+
+The required first-deployment profile is `WRONGWORLDS_DISABLE_LIVE=1`. It takes precedence over configured credentials, keeps the curated replay independent, and makes optional live unavailability explicit. A later human-authorized live profile requires server-only `OPENAI_API_KEY` and `OPENAI_MODEL=gpt-5.6-sol`; interactive results still cannot write benchmark evidence. No public deployment, host project, domain, authentication, paid resource, or production retention decision is claimed until deployment authorization is completed.

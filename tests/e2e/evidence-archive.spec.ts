@@ -14,6 +14,7 @@ test("publishes traceable final evidence and the visible failed holdout gate", a
   const rawResponse = await page.request.get("/evidence/artifacts/runs/ai-fixture-baseline-v1.json");
   expect(rawResponse.ok()).toBe(true);
   expect((await rawResponse.json()).runId).toBe("ai-fixture-baseline-v1");
+  await expect(page.getByRole("link", { name: "Final evaluation (Markdown)" })).toHaveAttribute("href", "/evidence/artifacts/final/final-evaluation.v1.md");
   expect((await page.request.get("/evidence/artifacts/../PRODUCT_CONSTITUTION.md")).status()).toBe(404);
 
   const accessibility = await new AxeBuilder({ page }).analyze();

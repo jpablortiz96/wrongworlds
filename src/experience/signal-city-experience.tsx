@@ -13,6 +13,7 @@ import { requiredReconstructionConcepts } from "../core/learning/types";
 import type { BehaviorId } from "../core/evidence/types";
 import type { ComparisonClassification } from "../core/simulation/types";
 import type { JudgeEvidenceSummary } from "../integrations/evidence/load-final-evaluation-summary";
+import type { InteractiveModeStatus } from "../integrations/openai/interactive-policy";
 import {
   runSignalCityExperiment,
   signalCityExperimentIds,
@@ -65,6 +66,7 @@ interface SignalCityExperienceProps {
   readonly deterministicE2e?: boolean;
   readonly initialJudgeMode?: boolean;
   readonly evidenceSummary: JudgeEvidenceSummary;
+  readonly liveModeStatus: InteractiveModeStatus;
 }
 
 type JourneyMode = "entrance" | "judge" | "live";
@@ -74,6 +76,7 @@ export function SignalCityExperience({
   deterministicE2e = false,
   initialJudgeMode = false,
   evidenceSummary,
+  liveModeStatus,
 }: SignalCityExperienceProps) {
   const session = useLearningStore((state) => state.session);
   const errorCode = useLearningStore((state) => state.errorCode);
@@ -366,7 +369,7 @@ export function SignalCityExperience({
   };
 
   return (
-    <div className={reduceMotion ? "appShell reduceMotion" : "appShell"}>
+    <div className={reduceMotion ? "appShell reduceMotion" : "appShell"} data-live-mode={liveModeStatus}>
       <a className="skipLink" href="#main-content">
         {translate(locale, "skip.main")}
       </a>
@@ -445,10 +448,23 @@ export function SignalCityExperience({
                 <button className="primaryButton museumPrimary" type="button" onClick={startJudgeDemo}>
                   {locale === "es" ? "Entrar a Signal City" : "Enter Signal City"}
                 </button>
-                <button className="secondaryButton" type="button" onClick={startLiveBelief}>
+                <button className="secondaryButton" type="button" onClick={startLiveBelief} aria-describedby="live-mode-status">
                   {locale === "es" ? "Probar tu propia creencia" : "Try your own belief"}
                 </button>
               </div>
+              <p className={`liveModeNotice liveModeNotice--${liveModeStatus}`} id="live-mode-status">
+                {liveModeStatus === "disabled"
+                  ? (locale === "es"
+                    ? "La interpretación live está deshabilitada en este despliegue. Tu respuesta se conservará, pero no se enviará a GPT-5.6."
+                    : "Live interpretation is disabled on this deployment. Your response will be preserved, but it will not be sent to GPT-5.6.")
+                  : liveModeStatus === "unavailable"
+                    ? (locale === "es"
+                      ? "La interpretación live no está configurada. El replay curado sigue disponible sin GPT."
+                      : "Live interpretation is not configured. The curated replay remains available without GPT.")
+                  : (locale === "es"
+                      ? "La interpretación live está disponible solo en la ruta opcional de creencia propia."
+                      : "Live interpretation is available only in the optional own-belief path.")}
+              </p>
               <a className="entranceEvidenceLink" href="/evidence">{locale === "es" ? "Ver evidencia verificada" : "View verified evidence"} ↗</a>
               <p className="syntheticNote">{locale === "es" ? "Demo curado · replay verificado · sin llamada live" : "Curated demo · verified replay · no live call"}</p>
             </div>
@@ -497,6 +513,18 @@ export function SignalCityExperience({
             <h2 id="phase-heading" ref={phaseHeadingRef} tabIndex={-1}>
               {translate(locale, "commit.heading")}
             </h2>
+            {journeyMode === "live" && liveModeStatus !== "enabled" && (
+              <aside className="aiStatus error" role="status">
+                <strong>{locale === "es" ? "Interpretación live no disponible" : "Live interpretation unavailable"}</strong>
+                <p>{liveModeStatus === "disabled"
+                  ? (locale === "es"
+                    ? "WRONGWORLDS_DISABLE_LIVE=1 bloquea cualquier solicitud a GPT-5.6. Puedes volver al replay curado con Reiniciar."
+                    : "WRONGWORLDS_DISABLE_LIVE=1 blocks every GPT-5.6 request. You can return to the curated replay with Restart.")
+                  : (locale === "es"
+                    ? "Este despliegue no tiene la configuración live requerida. Puedes volver al replay curado con Reiniciar."
+                    : "This deployment does not have the required live configuration. You can return to the curated replay with Restart.")}</p>
+              </aside>
+            )}
             <div className="caseFile">
               <span className="caseBefore">{readModel.caseComparison.left.outcome.value}</span>
               <span className="caseArrow" aria-hidden="true">→</span>
@@ -569,10 +597,12 @@ export function SignalCityExperience({
                 <span className="modeBadge">{initialInterpretation.provenance.mode === "fixture" ? "DETERMINISTIC E2E FIXTURE" : "LIVE GPT-5.6 INTERPRETATION"}</span>
               </>}
               {interpretationStatus === "error" && <>
-                <p>{locale === "es" ? "El servicio no respondi\u00f3. Ninguna acci\u00f3n ni evidencia se perdi\u00f3." : "The service did not respond. No action or evidence was lost."}</p>
-                <button type="button" className="secondaryButton" onClick={() => session.initialBelief && void requestInterpretation("initial", session.initialBelief.text)}>
+                <p>{liveModeStatus === "disabled"
+                  ? (locale === "es" ? "La interpretación live está deshabilitada. Ninguna solicitud GPT fue enviada y tu trabajo se conservó." : "Live interpretation is disabled. No GPT request was sent, and your work was preserved.")
+                  : (locale === "es" ? "El servicio no respondi\u00f3. Ninguna acci\u00f3n ni evidencia se perdi\u00f3." : "The service did not respond. No action or evidence was lost.")}</p>
+                {(liveModeStatus === "enabled" || deterministicE2e) && <button type="button" className="secondaryButton" onClick={() => session.initialBelief && void requestInterpretation("initial", session.initialBelief.text)}>
                   {locale === "es" ? "Reintentar interpretaci\u00f3n" : "Retry interpretation"}
-                </button>
+                </button>}
                 <small>{interpretationError?.status === "error" ? interpretationError.code : ""}</small>
               </>}
             </aside>

@@ -1,6 +1,6 @@
 # Limitations and Non-Claims
 
-Status: Milestone 5.1 Judge Mode over the immutable Evidence Mode closeout. These are not release claims for the full MVP.
+Status: Milestone 5.2 deployment preparation over Judge Mode and the immutable Evidence Mode closeout. These are not release claims for the full MVP.
 
 ## What the product does not claim
 
@@ -37,6 +37,8 @@ WrongWorlds does **not** claim that:
 - Hosting topology, authentication, Supabase, row-level security, rate limits, privacy notice, consent, telemetry, retention/deletion, and threat model remain unimplemented and undecided.
 - Deterministic FNV-1a IDs support replay/traceability but are not cryptographic integrity proofs and must not be used for security.
 - There has been no learner research, controlled study, psychometric validation, production deployment, or production security assessment.
+- Public deployment remains blocked on host authorization. The repository has no Git remote, linked Vercel project, or public URL; Azure has no existing authorized web resource, and no paid resource was created. Production-equivalent local Chromium QA is not public-host, uptime, CDN, cold-start, or domain verification.
+- The initial deployment is intentionally offline with `WRONGWORLDS_DISABLE_LIVE=1`. Optional live enablement requires a separate human decision, server-only credentials, redeployment, and one explicitly authorized synthetic smoke test; it was not executed during Milestone 5.2.
 
 ## Model-related limitations
 

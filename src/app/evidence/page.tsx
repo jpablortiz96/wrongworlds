@@ -25,6 +25,7 @@ const copy = {
     verified: "Verified", pending: "Pending", source: "Source artifacts", raw: "Raw run", report: "Machine report", readable: "Readable report", plot: "Plot",
     method: "Reproduce", methodText: "Validate schemas, recalculate metrics, regenerate reports and verify every public reference offline:",
     live: "Final deterministic closeout (the holdout must not be rerun):",
+    finalJson: "Final evaluation (JSON)", finalReadable: "Final evaluation (Markdown)",
     limits: "Interpretation limits", limitText: "Human labels are the language reference. Deterministic engines are the simulation and transfer reference. These artifacts do not establish mastery, durable learning, fairness, or efficacy.",
   },
   es: {
@@ -35,6 +36,7 @@ const copy = {
     verified: "Verificado", pending: "Pendiente", source: "Artefactos fuente", raw: "Ejecución raw", report: "Informe máquina", readable: "Informe legible", plot: "Gráfica",
     method: "Reproducir", methodText: "Valida esquemas, recalcula métricas, regenera informes y verifica cada referencia pública sin red:",
     live: "Cierre determinista final (el holdout no debe volver a ejecutarse):",
+    finalJson: "Evaluación final (JSON)", finalReadable: "Evaluación final (Markdown)",
     limits: "Límites de interpretación", limitText: "Las etiquetas humanas son la referencia lingüística. Los motores deterministas son la referencia de simulación y transferencia. Estos artefactos no establecen dominio, aprendizaje duradero, equidad ni eficacia.",
   },
 } as const;
@@ -103,7 +105,13 @@ export default async function EvidencePage({ searchParams }: { searchParams: Pro
 
         <section className="archiveMethod" aria-labelledby="method-title">
           <div><p className="kicker">03 · Protocol</p><h2 id="method-title">{text.method}</h2><p>{text.methodText}</p><code>npm run evidence:verify</code></div>
-          <div><p>{text.live}</p><code>evidence/final/final-evaluation.v1.json</code></div>
+          <div>
+            <p>{text.live}</p>
+            <div className="archiveSources">
+              <a href={artifactHref("evidence/final/final-evaluation.v1.json")}>{text.finalJson}</a>
+              <a href={artifactHref("evidence/final/final-evaluation.v1.md")}>{text.finalReadable}</a>
+            </div>
+          </div>
         </section>
         <aside className="archiveLimits" aria-labelledby="limits-title"><h2 id="limits-title">{text.limits}</h2><p>{text.limitText}</p></aside>
         <Link className="archiveHome" href="/">← {text.home}</Link>

@@ -103,6 +103,7 @@ button {
 .archiveSources { display: flex; flex-wrap: wrap; gap: .75rem 1.2rem; align-items: center; padding-top: 1rem; border-top: 1px solid var(--line); }
 .archiveMethod { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 3rem 0; padding: clamp(1.5rem, 4vw, 3rem); border-radius: var(--radius-lg); background: #e9e4d6; color: #111a22; }
 .archiveMethod .kicker { color: #12697a; }
+.archiveMethod .archiveSources a { color: #075466; }
 .archiveMethod code { display: block; max-width: 100%; padding: .8rem; border-radius: .6rem; background: #111a22; color: var(--cyan); overflow-wrap: anywhere; white-space: pre-wrap; }
 .archiveLimits { max-width: 78ch; padding: 2rem 0 3rem; }
 .archiveLimits p { color: var(--muted); }
@@ -417,6 +418,20 @@ button {
   margin: 1.75rem 0;
   color: #9fb1b5;
   font-size: 0.9rem;
+}
+
+.liveModeNotice {
+  max-width: 62ch;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.liveModeNotice--disabled,
+.liveModeNotice--unavailable {
+  padding-left: 0.85rem;
+  border-left: 3px solid var(--coral);
+  color: var(--ivory);
 }
 
 .primaryButton,
