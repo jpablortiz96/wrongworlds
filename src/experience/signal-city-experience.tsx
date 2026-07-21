@@ -14,6 +14,9 @@ import type { BehaviorId } from "../core/evidence/types";
 import type { ComparisonClassification } from "../core/simulation/types";
 import type { JudgeEvidenceSummary } from "../integrations/evidence/load-final-evaluation-summary";
 import type { InteractiveModeStatus } from "../integrations/openai/interactive-policy";
+import type { GamefrontAssetId } from "./gamefront/gamefront-assets";
+import type { GamefrontFragmentId, JudgeAct, TransferChoice } from "./gamefront/gamefront-view-model";
+import { JudgeGamefrontController } from "./gamefront/judge-gamefront-controller";
 import {
   runSignalCityExperiment,
   signalCityExperimentIds,
@@ -30,7 +33,6 @@ import { CityScene } from "./components/city-scene";
 import { BeliefConstellation } from "./components/belief-constellation";
 import { BloomStationTransfer } from "./components/bloom-station-transfer";
 import { ProgressRail } from "./components/progress-rail";
-import { JudgeExperience } from "./components/judge-experience";
 import {
   accessibleExperienceAdapter,
   immersiveExperienceAdapter,
@@ -67,16 +69,17 @@ interface SignalCityExperienceProps {
   readonly initialJudgeMode?: boolean;
   readonly evidenceSummary: JudgeEvidenceSummary;
   readonly liveModeStatus: InteractiveModeStatus;
+  readonly availableGamefrontAssets: readonly GamefrontAssetId[];
 }
 
 type JourneyMode = "entrance" | "judge" | "live";
-type JudgeTransferChoice = "temporal" | "controlled" | "opinion";
 
 export function SignalCityExperience({
   deterministicE2e = false,
   initialJudgeMode = false,
   evidenceSummary,
   liveModeStatus,
+  availableGamefrontAssets,
 }: SignalCityExperienceProps) {
   const session = useLearningStore((state) => state.session);
   const errorCode = useLearningStore((state) => state.errorCode);
@@ -110,8 +113,8 @@ export function SignalCityExperience({
   const [statusMessage, setStatusMessage] = useState("");
   const [fractureSequence, setFractureSequence] = useState(true);
   const [journeyMode, setJourneyMode] = useState<JourneyMode>("entrance");
-  const [judgeAct, setJudgeAct] = useState(1);
-  const [judgeTransferChoice, setJudgeTransferChoice] = useState<JudgeTransferChoice>();
+  const [judgeAct, setJudgeAct] = useState<JudgeAct>(1);
+  const [judgeTransferChoice, setJudgeTransferChoice] = useState<TransferChoice>();
   const [judgeTransferGap, setJudgeTransferGap] = useState(false);
   const judgeReplay = getJudgeReplay(locale);
   const constellation = createBeliefConstellation(
@@ -280,20 +283,30 @@ export function SignalCityExperience({
   const enterWrongWorld = () => {
     if (!dispatch({
       type: "RECORD_EXPERIMENT",
-      comparison: runSignalCityExperiment("isolate-campaign", "before"),
+      comparison: runSignalCityExperiment("before-after"),
     })) return;
     setJudgeAct(2);
     setStatusMessage(locale === "es" ? "Acto 2 de 5: Mundo." : "Act 2 of 5: World.");
   };
 
-  const openJudgeFracture = () => {
+  const collectJudgeFragment = (id: GamefrontFragmentId) => {
+    const experiments = {
+      campaign: "isolate-campaign",
+      festival: "isolate-festival",
+      district: "compare-district",
+    } as const;
     const store = useLearningStore.getState();
-    for (const comparison of [
-      runSignalCityExperiment("before-after"),
-      runSignalCityExperiment("isolate-festival", "before"),
-      runSignalCityExperiment("compare-district", "before"),
-    ]) {
-      if (!store.dispatch({ type: "RECORD_EXPERIMENT", comparison })) return;
+    const experimentId = experiments[id];
+    if (store.session.experiments.some((record) => record.comparison.sourceId === experimentId)) return;
+    if (!store.dispatch({
+      type: "RECORD_EXPERIMENT",
+      comparison: runSignalCityExperiment(experimentId, "before"),
+    })) return;
+    const recordedSources = new Set(useLearningStore.getState().session.experiments.map((record) => record.comparison.sourceId));
+    const collectedAll = Object.values(experiments).every((sourceId) => recordedSources.has(sourceId));
+    if (!collectedAll) {
+      setStatusMessage(locale === "es" ? "Fragmento de evidencia recogido." : "Evidence fragment collected.");
+      return;
     }
     if (!store.dispatch({ type: "OPEN_FRACTURE" })) return;
     setFractureSequence(true);
@@ -368,6 +381,39 @@ export function SignalCityExperience({
     setStatusMessage(locale === "es" ? "Transferencia respaldada. Escapaste de este WrongWorld." : "Transfer supported. You escaped this WrongWorld.");
   };
 
+  if (journeyMode === "judge" || (initialJudgeMode && journeyMode === "entrance")) {
+    return (
+      <JudgeGamefrontController
+        started={journeyMode === "judge"}
+        locale={locale}
+        act={judgeAct}
+        session={session}
+        replay={judgeReplay}
+        {...(reasoningChangeMap ? { reasoningChangeMap } : {})}
+        readModel={readModel}
+        viewMode={viewMode}
+        reduceMotion={reduceMotion}
+        liveModeStatus={liveModeStatus}
+        availableAssets={availableGamefrontAssets}
+        evidenceSummary={evidenceSummary}
+        {...(judgeTransferChoice ? { transferChoice: judgeTransferChoice } : {})}
+        transferGap={judgeTransferGap}
+        onStart={startJudgeDemo}
+        onTryOwn={startLiveBelief}
+        onEnterWorld={enterWrongWorld}
+        onCollectFragment={collectJudgeFragment}
+        onAcknowledgeFracture={openJudgeRebuild}
+        onSubmitRebuild={enterJudgeTransfer}
+        onTransferChoice={(choice) => { setJudgeTransferChoice(choice); setJudgeTransferGap(false); }}
+        onSubmitTransfer={completeJudgeTransfer}
+        onRestart={restartExperience}
+        onSetViewMode={setViewMode}
+        onToggleMotion={() => setReduceMotion((current) => !current)}
+        onSetLocale={changeLanguage}
+      />
+    );
+  }
+
   return (
     <div className={reduceMotion ? "appShell reduceMotion" : "appShell"} data-live-mode={liveModeStatus}>
       <a className="skipLink" href="#main-content">
@@ -430,7 +476,7 @@ export function SignalCityExperience({
         </div>
       </header>
 
-      {session.phase !== "intro" && <ProgressRail phase={session.phase} locale={locale} {...(journeyMode === "judge" ? { act: judgeAct } : {})} />}
+      {session.phase !== "intro" && <ProgressRail phase={session.phase} locale={locale} />}
 
       <main id="main-content" className="mainStage">
         <div className="ambientOrb ambientOrbOne" aria-hidden="true" />
@@ -478,34 +524,7 @@ export function SignalCityExperience({
           </section>
         )}
 
-        {journeyMode === "judge" && session.phase !== "intro" && initialInterpretation && (
-          <JudgeExperience
-            locale={locale}
-            act={judgeAct}
-            session={session}
-            replay={judgeReplay}
-            initialInterpretation={initialInterpretation}
-            {...(revisedInterpretation ? { revisedInterpretation } : {})}
-            {...(reasoningChangeMap ? { reasoningChangeMap } : {})}
-            readModel={readModel}
-            viewMode={viewMode}
-            webglStatus={webglStatus}
-            reduceMotion={reduceMotion}
-            deterministicE2e={deterministicE2e}
-            evidenceSummary={evidenceSummary}
-            transferChoice={judgeTransferChoice}
-            transferGap={judgeTransferGap}
-            onTransferChoice={(choice) => { setJudgeTransferChoice(choice); setJudgeTransferGap(false); }}
-            onEnterWorld={enterWrongWorld}
-            onFracture={openJudgeFracture}
-            onRebuild={openJudgeRebuild}
-            onTransfer={judgeAct === 4 ? enterJudgeTransfer : completeJudgeTransfer}
-            onRestart={restartExperience}
-            onTryOwn={startLiveBelief}
-          />
-        )}
-
-        {journeyMode !== "judge" && <>
+        <>
 
         {session.phase === "commit_belief" && (
           <section className="phasePanel formPanel" aria-labelledby="phase-heading">
@@ -961,7 +980,7 @@ export function SignalCityExperience({
             </p>
           </section>
         )}
-        </>}
+        </>
 
         {deterministicE2e && (
           <span

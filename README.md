@@ -1,16 +1,10 @@
 # WrongWorlds
 
-> **Your wrong answer becomes a world you must escape.**
+> Your wrong answer becomes a world you must escape.
 
-**Don’t tell learners why they’re wrong. Let them enter a world where their wrong answer is right.** WrongWorlds is a Museum of Possible Realities for OpenAI Build Week 2026. The current exhibit, Signal City, turns an initial campaign explanation into a five-act causal investigation and then tests transfer at Bloom Station.
-
-**GPT-5.6 interprets learner language. Deterministic engines retain authority over evidence, simulation and scoring.**
-
-The curated judge experience takes approximately 60–90 seconds (a paced local rehearsal took 67 seconds), works without an OpenAI credential, and never invokes the live interpretation path.
+WrongWorlds is a Museum of Possible Realities for OpenAI Build Week 2026. Instead of telling learners why an explanation is wrong, Signal City makes that explanation the law of a world they must investigate, fracture, rebuild, and escape.
 
 ## Public demo
-
-The verified offline-first release is publicly deployed on Vercel. Live GPT interpretation remains disabled for this initial production release.
 
 | Destination | URL |
 |---|---|
@@ -18,19 +12,74 @@ The verified offline-first release is publicly deployed on Vercel. Live GPT inte
 | Judge Mode | [wrongworlds.vercel.app/?mode=judge](https://wrongworlds.vercel.app/?mode=judge) |
 | Evidence Archive | [wrongworlds.vercel.app/evidence](https://wrongworlds.vercel.app/evidence) |
 
-The deployed commit, environment policy, HTTP checks, and public Chromium results are recorded in [`docs/DEPLOYMENT_VERIFICATION.md`](docs/DEPLOYMENT_VERIFICATION.md).
+The deployed release remains the previously verified offline-first build. The visual package shown below has final human approval for a feature-branch Preview; the stable production deployment remains unchanged pending separate public QA approval.
 
-## 67-second exhibit
+![WrongWorlds reality fracture showing an observed increase of 70 decomposed into three contributions](public/submission/v1/wrongworlds-hero-fracture.webp)
 
-Open `/?mode=judge`, select **Enter Signal City**, and follow five acts:
+## The thesis
 
-1. **Belief** — a preserved, verified GPT-5.6 interpretation mirrors the campaign-only belief.
-2. **World** — that belief becomes the law of a synthetic city.
-3. **Fracture** — controlled comparisons separate the observed `+70` into campaign `+10`, festival `+40`, and coastal district `+20`.
-4. **Rebuild** — the initial and revised explanations remain visible in a deterministic ReasoningChangeMap.
-5. **Transfer** — Bloom Station asks for the controlled comparison needed in a different surface story.
+**Don't tell learners why they're wrong. Let them enter a world where their wrong answer is right.** The current exhibit turns a campaign-only belief into a five-act causal investigation, then tests whether the learner can carry the comparison strategy into Bloom Station.
 
-The final scorecard links to the reproducible Evidence Archive and keeps the failed holdout reasoning-pattern F1 gate (`0.7857 < 0.8500`) visible. The benchmark does not establish learning efficacy, mastery, fairness, general security, or bilingual equivalence.
+**GPT-5.6 interprets learner language. Deterministic engines retain authority over evidence, simulation, and scoring.** The curated judge replay works without an OpenAI credential and makes zero live GPT requests.
+
+![The WrongWorlds journey from entering a false world through causal fracture to escape](public/submission/v1/wrongworlds-journey.webp)
+
+## Five-act experience
+
+1. **Belief** — commit to the campaign explanation before hidden factors are revealed.
+2. **Investigate** — enter Signal City and inspect the campaign, festival, and commercial district through the real state machine.
+3. **Fracture** — see the observed `+70` separate into campaign `+10`, festival `+40`, and coastal district `+20`.
+4. **Rebuild** — connect evidence fragments to a deterministic ReasoningChangeMap that can hold multiple causes and uncertainty.
+5. **Escape** — transfer the comparison strategy to Bloom Station and finish with a transparent evidence scorecard.
+
+## Visual gallery
+
+<table>
+  <tr>
+    <td><img src="public/submission/v1/01-portal-of-belief.webp" alt="Act 1 Portal of Belief with Echo and the Signal City portal" width="100%"><br><strong>Portal of Belief.</strong> The learner's explanation becomes an explorable law.</td>
+    <td><img src="public/submission/v1/02-signal-city-investigation.webp" alt="Act 2 Signal City investigation with three inspectable causal factors" width="100%"><br><strong>Signal City.</strong> Three inspectable causes share one observed increase.</td>
+  </tr>
+  <tr>
+    <td><img src="public/submission/v1/04-reality-fracture.webp" alt="Act 3 fracture revealing campaign, festival, and district contributions" width="100%"><br><strong>Reality fracture.</strong> The apparent cause breaks into three contributions.</td>
+    <td><img src="public/submission/v1/05-rebuild-constellation.webp" alt="Act 4 rebuild scene with the ReasoningChangeMap constellation" width="100%"><br><strong>Rebuild.</strong> Evidence fragments form a more defensible explanation.</td>
+  </tr>
+  <tr>
+    <td><img src="public/submission/v1/06-bloom-station-transfer.webp" alt="Act 5 Bloom Station transfer challenge" width="100%"><br><strong>Bloom Station.</strong> A different surface story tests the same reasoning move.</td>
+    <td><img src="public/submission/v1/07-world-escaped.webp" alt="World Escaped finale with portal and evidence scorecard" width="100%"><br><strong>World escaped.</strong> The learner leaves with evidence, not a memorized answer.</td>
+  </tr>
+</table>
+
+## Architecture
+
+```text
+Experience UI
+    -> typed intents and read models
+Learning Engine ---> deterministic Evidence Card
+    ->
+Simulation Engine <- validated ScenarioManifest
+
+Integration Layer: server-only GPT adapter + read-only evidence projection
+```
+
+- `src/core/simulation/` owns pure, manifest-driven mathematical truth.
+- `src/core/learning/` owns the state machine, action log, reveal rules, and deterministic rubrics.
+- `src/experience/` renders bilingual immersive and accessible 2D projections of the same state.
+- `src/integrations/` contains the server-only AI adapter, schemas, and evidence readers.
+- `src/scenarios/` contains Signal City and Bloom Station data; React owns no causal arithmetic.
+
+Signal City uses `ScenarioManifest@1.0.0`; identical manifests, seeds, and actions produce identical output. Live language interpretation is advisory and schema-bound. It cannot unlock Fracture or grade transfer.
+
+## Evidence and limitations
+
+Evidence Mode is closed. The single frozen holdout reached 20/20 intended terminal states; ten gates passed and multilabel reasoning-pattern F1 failed at `0.7857` against its `0.8500` gate. Publication remains `exploratory_not_promoted`. The benchmark does not establish mastery, learning efficacy, fairness, general security, or bilingual equivalence.
+
+```bash
+npm run evidence:verify
+```
+
+This offline command validates schemas and frozen hashes, recalculates metrics, regenerates reports in memory, replays deterministic sessions, checks Archive references, and scans public artifacts for credential-like values. See [evidence/README.md](evidence/README.md), [the final evaluation](evidence/final/final-evaluation.v1.md), and [LIMITATIONS.md](LIMITATIONS.md).
+
+State is in memory and resets on refresh. There is no authentication, persistence, telemetry, production privacy flow, PWA, public REST API, embed, or MCP deployment. Safari, Firefox, physical-device, independent bilingual, and manual screen-reader review remain pending.
 
 ## Run locally
 
@@ -38,103 +87,34 @@ Requirements: Node.js 24+ and npm 11+.
 
 ```bash
 npm ci
+$env:WRONGWORLDS_DISABLE_LIVE='1' # PowerShell
 npm run dev
 ```
 
-Open:
+Open `http://localhost:3000/?mode=judge` for the curated replay, `/evidence` for the read-only Evidence Archive, or `/` for the museum entrance. On a POSIX shell, use `WRONGWORLDS_DISABLE_LIVE=1 npm run dev`.
 
-- `http://localhost:3000/?mode=judge` — curated judge replay;
-- `http://localhost:3000/evidence` — read-only Evidence Archive;
-- `http://localhost:3000` — museum entrance.
-
-### Reliable replay mode
-
-The first public deployment and every automated release check use:
+The optional live path additionally requires a server-only `OPENAI_API_KEY`, `OPENAI_MODEL=gpt-5.6-sol`, and an explicit human decision to remove the guard. It is not used by the curated replay or submission capture.
 
 ```bash
-WRONGWORLDS_DISABLE_LIVE=1
-```
-
-The curated replay remains fully functional. **Try your own belief** explicitly says live interpretation is disabled; no GPT request or silent fixture fallback occurs. On PowerShell, set `$env:WRONGWORLDS_DISABLE_LIVE='1'` before starting Next.js. See [`.env.example`](.env.example).
-
-### Optional live product mode
-
-Live interpretation requires these server-only values and an explicit human decision to remove the offline guard:
-
-```text
-OPENAI_API_KEY=<server-only secret>
-OPENAI_MODEL=gpt-5.6-sol
-WRONGWORLDS_DISABLE_LIVE=<unset>
-```
-
-The secret is never passed to client code. The UI shows **Live GPT-5.6 interpretation**, preserves deterministic work on failure, and offers a manual retry. Interactive results are not written into benchmark evidence. Do not place secrets in committed files or command output.
-
-## Architecture
-
-```text
-Experience UI
-    ↓ typed intents/read models
-Learning Engine ──→ deterministic Evidence Card
-    ↓
-Simulation Engine ← validated ScenarioManifest
-
-Integration Layer: server-only GPT adapter + read-only evidence projection
-```
-
-- `src/core/simulation/` — pure manifest-driven mathematical truth.
-- `src/core/learning/` — state machine, action log, reveal and rubric rules.
-- `src/experience/` — bilingual immersive and accessible 2D projections of one state.
-- `src/integrations/` — server-only AI adapter, contracts, and evidence readers.
-- `src/scenarios/` — Signal City and Bloom Station data; no React-owned causal arithmetic.
-
-Signal City uses `ScenarioManifest@1.0.0`; identical manifests, seeds, and actions produce identical output. The exact GPT replay is pinned to immutable final-development raw `ai-live-20260720T192203945Z-33656`. Live language interpretation is advisory and schema-bound; it cannot unlock Fracture or grade transfer.
-
-## Evidence
-
-Evidence Mode is closed. The single frozen holdout was executed once, reached 20/20 intended terminal states, and received no post-holdout tuning. Ten gates passed; multilabel reasoning-pattern F1 failed at `0.7857` against `0.8500`. Publication remains `exploratory_not_promoted`.
-
-```bash
-npm run evidence:verify
-```
-
-That offline command validates schemas and hashes, recalculates metrics, regenerates reports in memory, replays deterministic sessions, checks Archive references, and scans public artifacts for credential-like values. See [`evidence/README.md`](evidence/README.md), [`evidence/final/final-evaluation.v1.md`](evidence/final/final-evaluation.v1.md), and [`LIMITATIONS.md`](LIMITATIONS.md).
-
-## Verify the release
-
-```bash
-npm run lint
-npm run typecheck
-npm test
-npm run build
-npm run evidence:verify
+npm run submission:capture
+npm run submission:verify
 npm run verify
 ```
 
-Playwright uses production Next.js, serialized Chromium, axe-core, keyboard operation, mobile width, reduced motion, and accessible 2D parity. Automated checks are not a WCAG conformance claim; manual assistive-technology and physical-device review remain outstanding.
+The submission capture runs against production Next.js with live interpretation disabled, checks zero POST requests, and regenerates the deterministic package at `public/submission/v1/`.
 
-## Codex collaboration
+## Built with Codex
 
-Codex implemented and verified the repository under the product constitution, scope lock, deterministic authority boundaries, human-reviewed milestones, and immutable evidence policy. GPT-5.6 served two distinct roles: schema-bound learner-language interpretation in the product and bounded language-contract evaluation in frozen evidence runs. It never owned simulation truth or scoring.
+Codex implemented and verified the repository under the product constitution, scope lock, deterministic authority boundaries, human-reviewed milestones, and immutable evidence policy. GPT-5.6 served two bounded roles: schema-bound learner-language interpretation and language-contract evaluation in frozen evidence runs. It never owned simulation truth or scoring.
 
-The hackathon form requires a human to capture the session identifier from the Codex session where most core work occurred:
+The hackathon form still requires a human to run `/feedback` in the Codex session where most core work occurred and copy the resulting session ID. Current placeholder: `CODEX_SESSION_ID_PENDING_HUMAN_CAPTURE`.
 
-1. Run `/feedback` in that same Codex session.
-2. Copy the resulting Codex Session ID.
-3. Add it to the final submission form.
-4. Store it in a submission document only if it contains no sensitive information.
+## Judge and submission documents
 
-Current placeholder: `CODEX_SESSION_ID_PENDING_HUMAN_CAPTURE`.
-
-## Submission and documentation
-
-- [`JUDGES_START_HERE.md`](JUDGES_START_HERE.md) — exact seven-action judge path.
-- [`docs/DEMO_RUNBOOK.md`](docs/DEMO_RUNBOOK.md) — presenter and recovery procedure.
-- [`docs/DEPLOYMENT_VERIFICATION.md`](docs/DEPLOYMENT_VERIFICATION.md) — host blocker, environment policy, and release QA.
-- [`submission/DEVPOST_SUBMISSION.md`](submission/DEVPOST_SUBMISSION.md) — prepared submission copy.
-- [`submission/VIDEO_SCRIPT.md`](submission/VIDEO_SCRIPT.md) — 2:42 narrated script.
-- [`submission/ASSET_INDEX.md`](submission/ASSET_INDEX.md) — evidence and media inventory.
-- [`PRODUCT_CONSTITUTION.md`](PRODUCT_CONSTITUTION.md), [`SCOPE_LOCK.md`](SCOPE_LOCK.md), and [`ARCHITECTURE.md`](ARCHITECTURE.md) — binding boundaries.
-
-## Current limitations
-
-State is in-memory and resets on refresh; there is no authentication, persistence, telemetry, production privacy flow, PWA, public REST, embed, or MCP deployment. The immersive path is automated in Chromium on Windows; Safari, Firefox, physical-device, independent bilingual, and manual screen-reader review remain pending. These omissions and all evidence non-claims are detailed in [`LIMITATIONS.md`](LIMITATIONS.md).
+- [JUDGES_START_HERE.md](JUDGES_START_HERE.md) — shortest verified product path.
+- [docs/DEMO_RUNBOOK.md](docs/DEMO_RUNBOOK.md) — presenter and recovery procedure.
+- [docs/DEPLOYMENT_VERIFICATION.md](docs/DEPLOYMENT_VERIFICATION.md) — deployed environment and public QA record.
+- [submission/DEVPOST_SUBMISSION.md](submission/DEVPOST_SUBMISSION.md) — prepared submission copy.
+- [submission/VIDEO_SCRIPT.md](submission/VIDEO_SCRIPT.md) and [shot list](submission/VIDEO_SHOT_LIST.md) — final video plan.
+- [submission/ASSET_INDEX.md](submission/ASSET_INDEX.md) — canonical media inventory and publication status.
+- [PRODUCT_CONSTITUTION.md](PRODUCT_CONSTITUTION.md), [SCOPE_LOCK.md](SCOPE_LOCK.md), and [ARCHITECTURE.md](ARCHITECTURE.md) — binding boundaries.
