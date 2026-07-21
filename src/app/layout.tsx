@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import { siteMetadata } from "./site-metadata";
 
-export const metadata: Metadata = {
-  title: "WrongWorlds — Signal City",
-  description: "A deterministic causal reasoning investigation.",
-};
+export const metadata: Metadata = siteMetadata;
 
 export const viewport: Viewport = {
   width: "device-width",

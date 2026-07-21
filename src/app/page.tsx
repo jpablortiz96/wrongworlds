@@ -1,5 +1,6 @@
 import { SignalCityExperience } from "@/experience/signal-city-experience";
 import { loadFinalEvaluationSummary } from "@/integrations/evidence/load-final-evaluation-summary";
+import { loadAvailableGamefrontAssets } from "@/integrations/gamefront/load-gamefront-assets";
 import { resolveAiRuntimeConfig } from "@/integrations/openai/belief-interpreter";
 import { resolveInteractiveModeStatus } from "@/integrations/openai/interactive-policy";
 import { isDeterministicE2eMode } from "@/integrations/testing/deterministic-e2e-mode";
@@ -14,9 +15,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     resolveAiRuntimeConfig(process.env),
     process.env.WRONGWORLDS_DISABLE_LIVE === "1",
   );
-  const [params, evidenceSummary] = await Promise.all([
+  const [params, evidenceSummary, availableGamefrontAssets] = await Promise.all([
     searchParams,
     loadFinalEvaluationSummary(),
+    loadAvailableGamefrontAssets(),
   ]);
   return (
     <SignalCityExperience
@@ -24,6 +26,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       initialJudgeMode={params.mode === "judge"}
       evidenceSummary={evidenceSummary}
       liveModeStatus={liveModeStatus}
+      availableGamefrontAssets={availableGamefrontAssets}
     />
   );
 }

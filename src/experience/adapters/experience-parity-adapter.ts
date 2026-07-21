@@ -21,6 +21,7 @@ import {
   runSignalCityExperiment,
   type SignalCityExperimentId,
 } from "../../scenarios/signal-city/experiments";
+import { runBloomExperiment } from "../../scenarios/bloom-station/experiments";
 
 export type ExperienceSurface = "accessible" | "immersive";
 
@@ -46,6 +47,7 @@ export interface ExperienceReadModel {
     readonly confidence: Confidence;
   };
   readonly caseComparison: ScenarioComparison;
+  readonly bloomCaseComparison: ScenarioComparison;
   readonly latestComparison?: ScenarioComparison;
   readonly worldObservation: ScenarioObservation;
   readonly worldState: ScenarioState;
@@ -97,6 +99,7 @@ function readSession(
   augmentations: ExperienceAugmentations = {},
 ): ExperienceReadModel {
   const caseComparison = runSignalCityExperiment("before-after");
+  const bloomCaseComparison = runBloomExperiment("before-after");
   const latestComparison = session.experiments.at(-1)?.comparison;
   const worldObservation = latestComparison?.right ?? caseComparison.left;
   const completed =
@@ -114,6 +117,7 @@ function readSession(
     logicalClock: session.logicalClock,
     ...(session.initialBelief ? { initialBelief: session.initialBelief } : {}),
     caseComparison,
+    bloomCaseComparison,
     ...(latestComparison ? { latestComparison } : {}),
     worldObservation,
     worldState: worldObservation.state,
