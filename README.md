@@ -10,15 +10,15 @@ The curated judge experience takes approximately 60–90 seconds (a paced local 
 
 ## Public demo
 
-Deployment is prepared but not published because no authorized Vercel session or existing host project is available.
+The verified offline-first release is publicly deployed on Vercel. Live GPT interpretation remains disabled for this initial production release.
 
 | Destination | URL |
 |---|---|
-| Public museum | `PUBLIC_BASE_URL_PENDING_DEPLOYMENT_AUTHORIZATION` |
-| Judge Mode | `PUBLIC_JUDGE_URL_PENDING_DEPLOYMENT_AUTHORIZATION` |
-| Evidence Archive | `PUBLIC_EVIDENCE_URL_PENDING_DEPLOYMENT_AUTHORIZATION` |
+| Public museum | [wrongworlds.vercel.app](https://wrongworlds.vercel.app/) |
+| Judge Mode | [wrongworlds.vercel.app/?mode=judge](https://wrongworlds.vercel.app/?mode=judge) |
+| Evidence Archive | [wrongworlds.vercel.app/evidence](https://wrongworlds.vercel.app/evidence) |
 
-The exact authorization blocker and production-equivalent results are recorded in [`docs/DEPLOYMENT_VERIFICATION.md`](docs/DEPLOYMENT_VERIFICATION.md). Judges can run the identical build locally now.
+The deployed commit, environment policy, HTTP checks, and public Chromium results are recorded in [`docs/DEPLOYMENT_VERIFICATION.md`](docs/DEPLOYMENT_VERIFICATION.md).
 
 ## 67-second exhibit
 

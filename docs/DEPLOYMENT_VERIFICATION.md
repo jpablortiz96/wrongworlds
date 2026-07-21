@@ -1,46 +1,43 @@
 # Deployment Verification
 
-Status: **BLOCKED — deployment authorization required.** Repository preparation and production-equivalent QA can complete without a live GPT request; no public deployment or URL is claimed here.
+Status: **PASS — public offline-first production deployment verified.** No live GPT request, benchmark, holdout, or evidence mutation occurred during deployment or public QA.
 
-## Deployment target
+## Production deployment
 
-| Field | Value |
+| Field | Verified value |
 |---|---|
-| Selected host | Vercel |
-| Project | Not created or linked |
-| Public base URL | `PUBLIC_BASE_URL_PENDING_DEPLOYMENT_AUTHORIZATION` |
-| Public Judge Mode URL | `PUBLIC_JUDGE_URL_PENDING_DEPLOYMENT_AUTHORIZATION` |
-| Public Evidence Archive URL | `PUBLIC_EVIDENCE_URL_PENDING_DEPLOYMENT_AUTHORIZATION` |
-| Deployed commit | Not available; deployment has not occurred |
+| Host | Vercel |
+| Project | `jpablortiz96s-projects/wrongworlds` |
+| Public base URL | [https://wrongworlds.vercel.app/](https://wrongworlds.vercel.app/) |
+| Public Judge Mode URL | [https://wrongworlds.vercel.app/?mode=judge](https://wrongworlds.vercel.app/?mode=judge) |
+| Public Evidence Archive URL | [https://wrongworlds.vercel.app/evidence](https://wrongworlds.vercel.app/evidence) |
+| Immutable deployment URL | `https://wrongworlds-ochpebcby-jpablortiz96s-projects.vercel.app` |
+| Deployment ID | `dpl_2Nn76ULjmaN6ckdgWiEt4tvJUMuK` |
+| Source commit at deployment | `9a235867d64664a7f9ea736d9813cdb265f83955` |
+| Vercel status / target | `READY` / `production` |
+| Deployment metadata time | `Mon Jul 20 2026 19:10:49 GMT-0500 (America/Bogota)` |
 | Initial live status | Disabled with `WRONGWORLDS_DISABLE_LIVE=1` |
-| Deployment metadata time | Not available; no deployment exists |
 
-Vercel is the shortest compatible path because the application uses Next.js App Router, server actions, server-rendered evidence projections, and allowlisted Node.js artifact reads. No Vercel CLI installation, login, linked project, Git remote, or existing web deployment was found. Azure CLI is authenticated, but no existing Static Web App or App Service exists; creating one could incur cost and was not authorized.
+`npx vercel@latest whoami` returned `jpablortiz96`. Vercel created and linked only the project above. The deployment used the existing local repository at clean commit `9a23586`; there was no Git remote to infer or alter.
 
-### Single authorization action
+## Environment policy and observed configuration
 
-Run this interactive command once from `D:\wrongworlds`:
-
-```powershell
-npx vercel@latest login
-```
-
-This is the exact human blocker. Do not paste a token into chat or commit it. After login, a release operator may link/create the project and deploy; those state-changing steps are intentionally not run before authorization.
-
-## Environment policy
-
-### Offline / reliable replay — required first deployment
+### Offline / reliable replay — active production mode
 
 ```text
 WRONGWORLDS_DISABLE_LIVE=1
 ```
 
+`vercel env ls` showed exactly this encrypted variable in Preview and Production. No `OPENAI_API_KEY`, `OPENAI_MODEL`, `NEXT_PUBLIC_OPENAI_*`, or other application environment variable was configured in Vercel.
+
 - The curated Judge Mode replay completes without credentials or GPT traffic.
 - **Try your own belief** visibly reports that live interpretation is disabled.
-- The server action rejects live use even if a local or host credential also exists.
-- No deterministic fixture is silently substituted.
+- The server guard takes precedence even if a credential exists elsewhere.
+- No deterministic fixture is silently substituted in production.
 
-### Optional live product mode — human enablement only
+### Optional live product mode — not enabled
+
+A later human-authorized release would require server-only:
 
 ```text
 OPENAI_API_KEY=<server-only secret>
@@ -48,81 +45,81 @@ OPENAI_MODEL=gpt-5.6-sol
 WRONGWORLDS_DISABLE_LIVE=<unset>
 ```
 
-The key must be configured in server-side host settings, never in a `NEXT_PUBLIC_*` variable, client bundle, repository file, deployment log, or command argument. The curated replay remains independent. A successful optional interpretation displays **Live GPT-5.6 interpretation**; a timeout/provider failure preserves deterministic work and offers an explicit manual retry. Product interactions never write to `evidence/`.
+The key must never enter a `NEXT_PUBLIC_*` variable, client bundle, repository file, command output, or evidence artifact. A human must authorize one synthetic, non-benchmark production smoke request before describing live mode as production-verified. Product interactions never write to `evidence/`.
 
-## Safe deployment sequence after authorization
+## Deployment sequence executed
 
-1. Run `npx vercel@latest link` and select a new or explicitly authorized WrongWorlds project; do not attach an unrelated domain.
-2. Add `WRONGWORLDS_DISABLE_LIVE=1` to Preview and Production through Vercel environment settings. Do not add `OPENAI_API_KEY` for the initial deployment.
-3. Run `npx vercel@latest deploy` for Preview.
-4. Run the 12-item public replay smoke test below against the returned HTTPS URL.
-5. Only after a clean Preview, run `npx vercel@latest deploy --prod` and repeat the smoke test.
-6. Replace the three pending URL placeholders and prepared commit in README, judge guide, submission documents, and this file with returned deployment data. Commit that metadata separately.
+1. Confirmed Vercel identity, clean Git state, and source commit.
+2. Confirmed `.env.local` and credentials were untracked; only safe `.env.example` was versioned.
+3. Created and linked `jpablortiz96s-projects/wrongworlds`.
+4. Added only `WRONGWORLDS_DISABLE_LIVE=1` to Preview and Production.
+5. Deployed Production from the already fully verified commit with `npx vercel@latest deploy --prod --yes`.
+6. Vercel completed the Next.js 16.2.10 production build and returned READY plus the stable alias.
+7. Ran direct HTTP, offline-profile, Judge Mode, Archive, mobile, reduced-motion, and accessibility checks against the public alias.
 
-Vercel’s documented CLI flow returns the deployment URL; no URL should be inferred before that response.
+No Preview deployment was needed because the exact source commit had already passed production-equivalent local QA and the authorized task requested the first production release with the guard active.
 
-## Public replay smoke test
+## Public HTTP verification
 
-With live still disabled, verify:
+| Public resource | Result |
+|---|---|
+| `/` | `200 text/html; charset=utf-8` |
+| `/?mode=judge` | `200 text/html; charset=utf-8` |
+| `/evidence` | `200 text/html; charset=utf-8` |
+| Final evaluation Markdown | `200 text/markdown; charset=utf-8` |
+| Museum entrance PNG | `200 image/png` |
 
-1. Museum entrance renders.
-2. **Enter Signal City** opens Judge Mode in one action.
-3. All five acts complete through the exact seven activations.
-4. Provenance says **Verified GPT-5.6 replay / Demo replay**.
-5. The curated route produces zero POST requests.
-6. Bloom Station’s controlled comparison reaches deterministic transfer support.
-7. The final scorecard shows the failed `0.7857 < 0.8500` reasoning-pattern gate.
-8. `/evidence` and one allowlisted Markdown artifact return HTTP 200.
-9. Restart returns a clean entrance.
-10. A 390×844 viewport has no horizontal overflow or broken image.
-11. Accessible 2D completes with the same values and state.
-12. Refreshing `/?mode=judge` keeps the direct URL and returns a clean entrance.
+## Public Chromium QA
 
-Also confirm reduced-motion behavior, no path-blocking console error, no benchmark mutation, and no credential-like content in tracked/public artifacts.
-
-## Production-equivalent local QA
-
-The targeted command is:
-
-```powershell
-$env:WRONGWORLDS_E2E_OFFLINE='1'
-$env:WRONGWORLDS_E2E_PORT='PORT_SELECTED_AFTER_VALIDATION'
-npx playwright test tests/e2e/deployment-readiness.spec.ts
-```
+The public-only Playwright configuration started no local server and targeted `https://wrongworlds.vercel.app` directly.
 
 | Check | Result |
 |---|---|
-| Offline replay / zero curated POST | PASS — targeted Chromium profile |
-| Five acts and scorecard | PASS — exact seven activations |
-| Evidence Archive and artifact | PASS — `/evidence` plus allowlisted Markdown returned 200 |
-| Mobile / no overflow | PASS — 390×844 viewport |
-| Accessible 2D / reduced motion | PASS |
-| Live mode | Disabled; no live smoke test authorized |
+| Live mode status | PASS — DOM reports `disabled` |
+| Museum entrance / one-click entry | PASS |
+| Exactly five acts / seven activations | PASS |
+| Verified replay provenance | PASS |
+| Curated replay POST requests | PASS — zero |
+| Controlled fracture and Bloom transfer | PASS |
+| Final scorecard / visible failed gate | PASS |
+| Evidence Archive and allowlisted artifacts | PASS |
+| Restart / direct refresh | PASS |
+| Mobile 390×844 / no horizontal overflow | PASS |
+| Accessible 2D fallback | PASS |
+| Reduced motion | PASS |
+| Broken images / blocking console errors | PASS — none observed |
+| English/Spanish critical Judge copy | PASS |
+| axe serious/critical findings on tested state | PASS — zero |
 
-Final targeted execution on validated free port 3221: `2 passed` in 33.9 seconds. The command built and served production Next.js with `WRONGWORLDS_DISABLE_LIVE=1`, then verified the final evaluation and release screenshot allowlist over HTTP. Output traces contained the final-evaluation source for `/`, the Archive inputs for `/evidence`, and the evidence bundle for the strict artifact route. This is production-equivalent local QA, not public-host QA.
+Results:
 
-## Optional one-call production smoke test
+- Public offline deployment suite: `2/2 passed` in 19.6 seconds.
+- Public Judge Mode plus Evidence Archive suites: `9/9 passed` in 17.5 seconds.
 
-This is a future human-controlled action, not part of automated deployment:
+The integrated in-app browser could not initialize because the host omitted required sandbox metadata. Per the documented fallback, standalone Playwright Chromium exercised the public HTTPS deployment; this tooling limitation did not affect the application or network assertions.
+
+## Production-equivalent local baseline
+
+Before public deployment, the same offline profile passed `2/2` on a local production server, and the full repository gate passed lint, strict typecheck, 4/4 fixtures, evidence verification, 136/136 Vitest tests, production build, and 21/21 ordinary Playwright tests. Public QA re-used those committed tests without changing product code.
+
+## Optional one-call live smoke test — human action only
 
 1. Obtain explicit approval for one interactive, non-benchmark production request.
-2. Add `OPENAI_API_KEY` and `OPENAI_MODEL=gpt-5.6-sol` as server-only Production variables.
+2. Add `OPENAI_API_KEY` and `OPENAI_MODEL=gpt-5.6-sol` as server-only Production values.
 3. Remove `WRONGWORLDS_DISABLE_LIVE` only from the intended environment and redeploy.
-4. Open **Try your own belief**, submit one synthetic belief, and confirm **Live GPT-5.6 interpretation** provenance or the visible recoverable error.
+4. Open **Try your own belief**, submit one synthetic belief, and confirm **Live GPT-5.6 interpretation** or the visible recoverable error.
 5. Confirm no file under `evidence/` changed and no benchmark command ran.
-6. Restore `WRONGWORLDS_DISABLE_LIVE=1` unless the human release owner explicitly approves continued live availability.
+6. Restore `WRONGWORLDS_DISABLE_LIVE=1` unless continued live availability receives explicit human approval.
 
-Do not run that smoke test from automation and do not reuse holdout text.
+Do not reuse holdout text or run that smoke test through automated release QA.
 
 ## Known limitations
 
-No public-host QA, uptime, latency, CDN behavior, cold-start behavior, Safari/WebKit, Firefox, physical-device, manual screen-reader, or production security claim exists until those checks are actually performed. The evidence files are repository-backed immutable inputs, not mutable runtime state; in-memory learner state resets on refresh.
+Public Chromium confirms the requested flow at one point in time; it is not an uptime, latency, CDN, cold-start, capacity, production-security, or browser-compatibility claim. Safari/WebKit, Firefox, physical devices, manual screen readers, and an independent bilingual review remain outstanding. In-memory learner state intentionally resets on refresh. Live GPT remains unverified and disabled.
 
 ## Integrity snapshot
 
-The release-preparation verification preserved these source hashes:
-
-| Artifact | SHA-256 |
+| Artifact | SHA-256 before and after deployment |
 |---|---|
 | Final v2.2 development raw | `c30159f55dfe088a05cfca997f6fda37677a0f21abb54d805b1b6e3da7002e1f` |
 | Single frozen holdout raw | `d752bb5b10e5893f44ce21be9d2c3ca1fef9f14173f594a24afe79676d30339d` |
@@ -130,4 +127,4 @@ The release-preparation verification preserved these source hashes:
 | Final evaluation JSON | `183bf696b2e2429e8ca37e4fdafef31411cf8346b06cd7f581db943cb03c69c8` |
 | Final evaluation Markdown | `719fb2493ab1aea55978fd54db8614caafc57d7df485896c08515137aee3c797` |
 
-`git diff` was empty for raw runs, datasets, generated reports/plots, final evaluation, Archive manifest, and prompts. Publication remained `exploratory_not_promoted`. Repository-wide credential-pattern scanning found zero likely secrets; `.env.local` remained ignored and untracked. Two Judge Mode entrance screenshots changed only to capture the new truthful runtime-status notice; screenshots are presentation assets, not metric sources.
+Protected evidence and prompt diff remained empty. Publication stayed `exploratory_not_promoted`. Repository and evidence credential-pattern scans found zero likely secrets; local `.env.local` and Vercel link metadata remained ignored and untracked.

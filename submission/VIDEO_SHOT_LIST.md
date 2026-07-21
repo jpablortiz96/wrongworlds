@@ -18,7 +18,7 @@ Total target: **2:42**, matching [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md). All produ
 
 ## Capture checklist
 
-- [ ] Public URL replaces `PUBLIC_JUDGE_URL_PENDING_DEPLOYMENT_AUTHORIZATION` before recording.
+- [x] Public Judge URL is `https://wrongworlds.vercel.app/?mode=judge`.
 - [ ] `WRONGWORLDS_DISABLE_LIVE=1` is active and visible status is correct.
 - [ ] Network log contains zero POST requests during the curated take.
 - [ ] Browser chrome, notifications, secrets, personal tabs, and local paths are cropped out.

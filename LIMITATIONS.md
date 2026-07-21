@@ -36,9 +36,9 @@ WrongWorlds does **not** claim that:
 - The evidence pack is local and repository-backed; it is not signed, independently hosted, externally audited, or protected by cryptographic attestations. The archive artifact route is a strict read-only allowlist, not a general public API.
 - Hosting topology, authentication, Supabase, row-level security, rate limits, privacy notice, consent, telemetry, retention/deletion, and threat model remain unimplemented and undecided.
 - Deterministic FNV-1a IDs support replay/traceability but are not cryptographic integrity proofs and must not be used for security.
-- There has been no learner research, controlled study, psychometric validation, production deployment, or production security assessment.
-- Public deployment remains blocked on host authorization. The repository has no Git remote, linked Vercel project, or public URL; Azure has no existing authorized web resource, and no paid resource was created. Production-equivalent local Chromium QA is not public-host, uptime, CDN, cold-start, or domain verification.
-- The initial deployment is intentionally offline with `WRONGWORLDS_DISABLE_LIVE=1`. Optional live enablement requires a separate human decision, server-only credentials, redeployment, and one explicitly authorized synthetic smoke test; it was not executed during Milestone 5.2.
+- There has been no learner research, controlled study, psychometric validation, or production security assessment.
+- The offline-first Vercel deployment at `https://wrongworlds.vercel.app` passed the documented public Chromium journey and artifact checks. That point-in-time smoke test is not an uptime, latency, CDN, cold-start, capacity, cross-browser, or security guarantee; no telemetry or operational SLO is claimed.
+- Production is intentionally offline with `WRONGWORLDS_DISABLE_LIVE=1`. Optional live enablement requires a separate human decision, server-only credentials, redeployment, and one explicitly authorized synthetic smoke test; it was not executed during Milestone 5.2.
 
 ## Model-related limitations
 

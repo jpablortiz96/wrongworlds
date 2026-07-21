@@ -4,11 +4,11 @@ WrongWorlds turns a misconception into an explorable world: **your wrong answer 
 
 ## Judge URL
 
-- Public Judge Mode: `PUBLIC_JUDGE_URL_PENDING_DEPLOYMENT_AUTHORIZATION`
-- Public Evidence Archive: `PUBLIC_EVIDENCE_URL_PENDING_DEPLOYMENT_AUTHORIZATION`
-- Deployment status: prepared and production-equivalent verified; publication awaits the single authorization command documented in [`docs/DEPLOYMENT_VERIFICATION.md`](docs/DEPLOYMENT_VERIFICATION.md).
+- Public Judge Mode: [https://wrongworlds.vercel.app/?mode=judge](https://wrongworlds.vercel.app/?mode=judge)
+- Public Evidence Archive: [https://wrongworlds.vercel.app/evidence](https://wrongworlds.vercel.app/evidence)
+- Deployment status: Vercel Production READY from commit `9a235867d64664a7f9ea736d9813cdb265f83955`, with live interpretation disabled and public Chromium QA complete. See [`docs/DEPLOYMENT_VERIFICATION.md`](docs/DEPLOYMENT_VERIFICATION.md).
 
-Until publication, run `npm ci`, set `WRONGWORLDS_DISABLE_LIVE=1`, run `npm run dev`, and open `http://localhost:3000/?mode=judge`.
+For a local equivalent, run `npm ci`, set `WRONGWORLDS_DISABLE_LIVE=1`, run `npm run dev`, and open `http://localhost:3000/?mode=judge`.
 
 ## Exact seven-action flow — approximately 67 seconds
 

@@ -108,9 +108,9 @@ These synthetic, team-authored benchmarks measure a bounded language contract an
 
 ## Links
 
-- Public demo: `PUBLIC_BASE_URL_PENDING_DEPLOYMENT_AUTHORIZATION`
-- Judge Mode: `PUBLIC_JUDGE_URL_PENDING_DEPLOYMENT_AUTHORIZATION`
-- Evidence Archive: `PUBLIC_EVIDENCE_URL_PENDING_DEPLOYMENT_AUTHORIZATION`
+- Public demo: https://wrongworlds.vercel.app/
+- Judge Mode: https://wrongworlds.vercel.app/?mode=judge
+- Evidence Archive: https://wrongworlds.vercel.app/evidence
 - Repository: `REPOSITORY_URL_PENDING_HUMAN_PUBLICATION`
 - Video: `VIDEO_URL_PENDING_HUMAN_UPLOAD`
 
